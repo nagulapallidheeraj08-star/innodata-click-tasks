@@ -1,0 +1,10 @@
+{
+  "test_default_epilog_is_indented": "Default epilog should be indented",
+  "test_epilog_indent_false_no_indentation": "epilog_indent=False should remove indentation",
+  "test_epilog_indent_true_explicit": "epilog_indent=True should indent (explicit default)",
+  "test_epilog_indent_in_to_info_dict": "epilog_indent should be included in to_info_dict",
+  "test_epilog_indent_default_in_to_info_dict": "Default epilog_indent should be True in to_info_dict",
+  "test_group_epilog_indent": "Group should also support epilog_indent",
+  "test_multiline_epilog_indent_false": "Multiline epilog with indent=False should have no indentation",
+  "test_multiline_epilog_indent_true": "Multiline epilog with indent=True should have indentation"
+}

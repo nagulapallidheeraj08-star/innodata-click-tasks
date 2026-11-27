@@ -1,0 +1,13 @@
+{
+  "test_multiple_true_adds_ellipsis": "multiple=True should add ellipsis to metavar",
+  "test_multiple_true_with_explicit_metavar": "multiple=True with explicit metavar should add ellipsis",
+  "test_multiple_true_with_metavar_ending_in_ellipsis": "multiple=True with metavar already ending in ... should not add another",
+  "test_nargs_greater_than_one_still_works": "nargs > 1 should still add ellipsis",
+  "test_multiple_and_nargs_combined": "multiple=True with nargs > 1 should add ellipsis",
+  "test_no_multiple_no_nargs_no_ellipsis": "Without multiple or nargs > 1, no ellipsis should be added",
+  "test_argument_multiple_adds_ellipsis": "Argument with multiple=True (nargs=-1) should add ellipsis",
+  "test_argument_nargs_adds_ellipsis": "Argument with nargs > 1 should add ellipsis",
+  "test_choice_type_with_multiple": "Choice type with multiple=True should add ellipsis",
+  "test_int_type_with_multiple": "INT type with multiple=True should add ellipsis",
+  "test_custom_type_with_multiple": "Custom type with multiple=True should add ellipsis"
+}

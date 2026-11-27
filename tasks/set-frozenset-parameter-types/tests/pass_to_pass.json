@@ -1,0 +1,12 @@
+{
+  "test_string_param_type": "STRING param type works",
+  "test_int_param_type": "INT param type works",
+  "test_float_param_type": "FLOAT param type works",
+  "test_bool_param_type": "BOOL param type works",
+  "test_uuid_param_type": "UUID param type works",
+  "test_tuple_param_type": "Tuple param type works",
+  "test_choice_param_type": "Choice param type works",
+  "test_datetime_param_type": "DateTime param type works",
+  "test_file_param_type": "File param type works",
+  "test_path_param_type": "Path param type works"
+}

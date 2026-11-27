@@ -1,0 +1,6 @@
+{
+  "test_help_formatting": "Help formatting works",
+  "test_command_creation": "Command creation works",
+  "test_group_creation": "Group creation works",
+  "test_epilog_basic": "Basic epilog functionality works"
+}

@@ -1,0 +1,7 @@
+{
+  "test_basic_option_parsing": "Basic option parsing works",
+  "test_basic_argument_parsing": "Basic argument parsing works",
+  "test_nargs_parsing": "nargs parsing works",
+  "test_multiple_parsing": "multiple parsing works",
+  "test_help_output": "Help output formatting works"
+}

@@ -1,0 +1,6 @@
+{
+  "test_command_creation": "Command creation works",
+  "test_group_creation": "Group creation works",
+  "test_info_dict_basic": "Basic info_dict functionality works",
+  "test_get_usage_method": "get_usage method works"
+}

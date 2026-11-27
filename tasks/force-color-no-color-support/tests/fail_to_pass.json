@@ -1,0 +1,14 @@
+{
+  "test_no_color_disables_color": "NO_COLOR=1 should disable color output",
+  "test_no_color_empty_value_disables_color": "NO_COLOR= (empty) should disable color output",
+  "test_force_color_enables_color": "FORCE_COLOR=1 should enable color output even in non-TTY",
+  "test_force_color_true_enables_color": "FORCE_COLOR=true should enable color output",
+  "test_force_color_non_zero_enables_color": "FORCE_COLOR=2 should enable color output (any non-zero, non-empty)",
+  "test_force_color_zero_disables_color": "FORCE_COLOR=0 should disable color output",
+  "test_no_color_precedence_over_force_color": "NO_COLOR should take precedence over FORCE_COLOR",
+  "test_no_color_empty_precedence_over_force_color": "NO_COLOR= (empty) should take precedence over FORCE_COLOR",
+  "test_auto_detect_no_tty_strips_color": "Without env vars, non-TTY should strip color (auto-detect)",
+  "test_explicit_color_overrides_env": "Explicit color=True/False should override environment variables",
+  "test_echo_respects_env_vars": "click.echo should respect FORCE_COLOR/NO_COLOR",
+  "test_style_always_generates_codes": "click.style should always generate ANSI codes (not affected by env)"
+}

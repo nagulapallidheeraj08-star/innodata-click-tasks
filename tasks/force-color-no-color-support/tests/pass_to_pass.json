@@ -1,0 +1,7 @@
+{
+  "test_echo_color_flag": "Existing echo color flag test",
+  "test_styling": "Existing style tests",
+  "test_styling_invalid_color": "Existing invalid color tests",
+  "test_unstyle_exception_message": "Existing unstyle test",
+  "test_unstyle_other_ansi": "Existing unstyle ANSI test"
+}
