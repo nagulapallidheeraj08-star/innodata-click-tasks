@@ -1,0 +1,58 @@
+diff --git a/src/click/globals.py b/src/click/globals.py
+index a2f9172..647a04c 100644
+--- a/src/click/globals.py
++++ b/src/click/globals.py
+@@ -1,5 +1,6 @@
+ from __future__ import annotations
+ 
++import os
+ import typing as t
+ from threading import local
+ 
+@@ -51,10 +52,37 @@ def pop_context() -> None:
+     _local.stack.pop()
+ 
+ 
++def _get_env_color() -> bool | None:
++    """Check FORCE_COLOR and NO_COLOR environment variables.
++    
++    Returns:
++        True if color should be forced on, False if color should be forced off,
++        None if no forcing (use auto-detection).
++    
++    Precedence: NO_COLOR > FORCE_COLOR > auto-detect
++    
++    See https://force-color.org/ and https://no-color.org/
++    """
++    # NO_COLOR takes precedence - any value (including empty) means no color
++    if "NO_COLOR" in os.environ:
++        return False
++    
++    # FORCE_COLOR - non-empty and not "0" means force color on
++    force_color = os.environ.get("FORCE_COLOR")
++    if force_color is not None and force_color != "" and force_color != "0":
++        return True
++    
++    # FORCE_COLOR=0 means force color off
++    if force_color == "0":
++        return False
++    
++    return None
++
++
+ def resolve_color_default(color: bool | None = None) -> bool | None:
+     """Internal helper to get the default value of the color flag.  If a
+     value is passed it's returned unchanged, otherwise it's looked up from
+-    the current context.
++    the current context, then from FORCE_COLOR/NO_COLOR environment variables.
+     """
+     if color is not None:
+         return color
+@@ -64,4 +92,5 @@ def resolve_color_default(color: bool | None = None) -> bool | None:
+     if ctx is not None:
+         return ctx.color
+ 
+-    return None
++    # Check environment variables for color forcing
++    return _get_env_color()
+\ No newline at end of file

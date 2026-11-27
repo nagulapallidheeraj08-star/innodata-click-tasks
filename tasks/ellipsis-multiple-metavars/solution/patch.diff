@@ -1,0 +1,104 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..e2b7597 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1025,6 +1025,7 @@ class Command:
+     params: list[Parameter]
+     help: str | None
+     epilog: str | None
++    epilog_indent: bool
+     options_metavar: str | None
+     short_help: str | None
+     add_help_option: bool
+@@ -1041,6 +1042,7 @@ class Command:
+         params: list[Parameter] | None = None,
+         help: str | None = None,
+         epilog: str | None = None,
++        epilog_indent: bool = True,
+         short_help: str | None = None,
+         options_metavar: str | None = "[OPTIONS]",
+         add_help_option: bool = True,
+@@ -1069,6 +1071,7 @@ class Command:
+         self.params = params or []
+         self.help = help
+         self.epilog = epilog
++        self.epilog_indent = epilog_indent
+         self.options_metavar = options_metavar
+         self.short_help = short_help
+         self.add_help_option = add_help_option
+@@ -1083,6 +1086,8 @@ class Command:
+             "params": [param.to_info_dict() for param in self.get_params(ctx)],
+             "help": self.help,
+             "epilog": self.epilog,
++            "epilog_indent": self.epilog_indent,
++            "usage": self.get_usage(ctx),
+             "short_help": self.short_help,
+             "hidden": self.hidden,
+             "deprecated": self.deprecated,
+@@ -1324,7 +1329,10 @@ class Command:
+             epilog = inspect.cleandoc(self.epilog)
+             formatter.write_paragraph()
+ 
+-            with formatter.indentation():
++            if self.epilog_indent:
++                with formatter.indentation():
++                    formatter.write_text(epilog)
++            else:
+                 formatter.write_text(epilog)
+ 
+     def make_context(
+@@ -2457,15 +2465,18 @@ class Parameter(ABC):
+ 
+     def make_metavar(self, ctx: Context) -> str:
+         if self.metavar is not None:
+-            return self.metavar
+-
+-        metavar = self.type.get_metavar(param=self, ctx=ctx)
++            metavar = self.metavar
++        else:
++            metavar = self.type.get_metavar(param=self, ctx=ctx)
+ 
+-        if metavar is None:
+-            metavar = self.type.name.upper()
++            if metavar is None:
++                metavar = self.type.name.upper()
+ 
+-        if self.nargs != 1:
+-            metavar += "..."
++        if self.nargs != 1 or self.multiple:
++            # Append ellipsis to indicate multiple values accepted
++            # (either via nargs > 1 or multiple=True)
++            if not metavar.endswith("..."):
++                metavar += "..."
+ 
+         return metavar
+ 
+@@ -3740,10 +3751,11 @@ class Argument(Parameter):
+ 
+     def make_metavar(self, ctx: Context) -> str:
+         if self.metavar is not None:
+-            return self.metavar
+-        var = self.type.get_metavar(param=self, ctx=ctx)
+-        if not var:
+-            var = self.name.upper()
++            var = self.metavar
++        else:
++            var = self.type.get_metavar(param=self, ctx=ctx)
++            if not var:
++                var = self.name.upper()
+         # Types like ``Choice`` and ``DateTime`` already surround their metavar
+         # with square brackets to enumerate the allowed values. Reuse those
+         # outer brackets as the optional-argument indicator instead of wrapping
+@@ -3753,8 +3765,10 @@ class Argument(Parameter):
+             var += "!"
+         if not self.required and not already_bracketed:
+             var = f"[{var}]"
+-        if self.nargs != 1:
+-            var += "..."
++        if self.nargs != 1 or self.multiple:
++            # Append ellipsis to indicate multiple values accepted
++            if not var.endswith("..."):
++                var += "..."
+         return var
+ 
+     def _parse_decls(

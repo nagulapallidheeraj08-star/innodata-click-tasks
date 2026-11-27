@@ -30,11 +30,13 @@ logs/
 # Docker
 .docker/
 
-# Build artifacts
+# Build artifacts (except solution patches)
 *.diff
 *.patch
 *.orig
 *.rej
+!tasks/*/solution/*.diff
+!tasks/*/solution/*.patch
 
 # Temporary files
 *.tmp
