@@ -1,13 +1,17 @@
-{
-  "test_command_has_usage_in_info_dict": "Command.to_info_dict should include usage field",
-  "test_command_usage_matches_get_usage": "usage in info_dict should match get_usage() output",
-  "test_group_has_usage_in_info_dict": "Group.to_info_dict should include usage field",
-  "test_group_commands_have_usage_in_info_dict": "Subcommands in Group.to_info_dict should include usage field",
-  "test_subcommand_usage_matches_get_usage": "Subcommand usage should match its get_usage() output",
-  "test_command_with_no_args_has_usage": "Command with no arguments should still have usage",
-  "test_command_with_multiple_options_has_usage": "Command with multiple options should have usage",
-  "test_usage_is_string": "usage field should be a string",
-  "test_usage_includes_command_name": "usage should include the command name",
-  "test_usage_includes_options_metavar": "usage should include options metavar",
-  "test_usage_includes_arguments": "usage should include arguments"
-}
+[
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_has_usage_in_info_dict",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_usage_matches_get_usage",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_multiple_options_has_usage",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_no_args_has_usage",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_commands_have_usage_in_info_dict",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_has_usage_in_info_dict",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_subcommand_usage_matches_get_usage",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_arguments",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_command_name",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_options_metavar",
+  "test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_is_string",
+  "tests/test_info_dict.py::test_command[Command]",
+  "tests/test_info_dict.py::test_command[Group]",
+  "tests/test_info_dict.py::test_command[Nested Group]",
+  "tests/test_info_dict.py::test_context"
+]

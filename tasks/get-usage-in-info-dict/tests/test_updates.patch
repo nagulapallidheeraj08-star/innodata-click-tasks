@@ -1,0 +1,56 @@
+diff --git a/tests/test_info_dict.py b/tests/test_info_dict.py
+index 58babcc..f2316c7 100644
+--- a/tests/test_info_dict.py
++++ b/tests/test_info_dict.py
+@@ -71,6 +71,7 @@ HELLO_COMMAND = (
+         "params": [NUMBER_OPTION[1], HELP_OPTION[1]],
+         "help": None,
+         "epilog": None,
++        "usage": "Usage:  [OPTIONS]",
+         "short_help": None,
+         "hidden": False,
+         "deprecated": False,
+@@ -83,10 +84,13 @@ HELLO_GROUP = (
+         "params": [HELP_OPTION[1]],
+         "help": None,
+         "epilog": None,
++        "usage": "Usage:  [OPTIONS] COMMAND [ARGS]...",
+         "short_help": None,
+         "hidden": False,
+         "deprecated": False,
+-        "commands": {"hello": HELLO_COMMAND[1]},
++        "commands": {
++            "hello": {**HELLO_COMMAND[1], "usage": "Usage: hello [OPTIONS]"}
++        },
+         "chain": False,
+     },
+ )
+@@ -229,16 +233,27 @@ def test_parameter(obj, expect):
+                 "params": [HELP_OPTION[1]],
+                 "help": None,
+                 "epilog": None,
++                "usage": "Usage:  [OPTIONS] COMMAND [ARGS]...",
+                 "short_help": None,
+                 "hidden": False,
+                 "deprecated": False,
+                 "commands": {
+-                    "cli": HELLO_GROUP[1],
++                    "cli": {
++                        **HELLO_GROUP[1],
++                        "usage": "Usage: cli [OPTIONS] COMMAND [ARGS]...",
++                        "commands": {
++                            "hello": {
++                                **HELLO_COMMAND[1],
++                                "usage": "Usage: cli hello [OPTIONS]",
++                            }
++                        },
++                    },
+                     "test": {
+                         "name": "test",
+                         "params": [NAME_ARGUMENT[1], HELP_OPTION[1]],
+                         "help": None,
+                         "epilog": None,
++                        "usage": "Usage: test [OPTIONS] NAME",
+                         "short_help": None,
+                         "hidden": False,
+                         "deprecated": False,

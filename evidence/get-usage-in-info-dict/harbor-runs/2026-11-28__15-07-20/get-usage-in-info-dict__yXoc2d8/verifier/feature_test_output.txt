@@ -1,0 +1,82 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 11 items
+
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_has_usage_in_info_dict FAILED [  9%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_usage_matches_get_usage FAILED [ 18%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_has_usage_in_info_dict FAILED [ 27%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_commands_have_usage_in_info_dict FAILED [ 36%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_subcommand_usage_matches_get_usage FAILED [ 45%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_no_args_has_usage FAILED [ 54%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_multiple_options_has_usage FAILED [ 63%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_is_string FAILED [ 72%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_command_name FAILED [ 81%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_options_metavar FAILED [ 90%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_arguments FAILED [100%]
+
+=================================== FAILURES ===================================
+___________ TestUsageInInfoDict.test_command_has_usage_in_info_dict ____________
+/tests/test_feature_usage_in_info_dict.py:22: in test_command_has_usage_in_info_dict
+    assert 'usage' in info
+E   AssertionError: assert 'usage' in {'name': 'cmd', 'params': [{'name': 'name', 'param_type_name': 'option', 'opts': ['--name'], 'secondary_opts': [], ...}, {'name': 'files', 'param_type_name': 'argument', 'opts': ['files'], 'secondary_opts': [], ...}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+___________ TestUsageInInfoDict.test_command_usage_matches_get_usage ___________
+/tests/test_feature_usage_in_info_dict.py:38: in test_command_usage_matches_get_usage
+    assert info['usage'] == expected_usage
+           ^^^^^^^^^^^^^
+E   KeyError: 'usage'
+____________ TestUsageInInfoDict.test_group_has_usage_in_info_dict _____________
+/tests/test_feature_usage_in_info_dict.py:53: in test_group_has_usage_in_info_dict
+    assert 'usage' in info
+E   AssertionError: assert 'usage' in {'name': 'grp', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+_______ TestUsageInInfoDict.test_group_commands_have_usage_in_info_dict ________
+/tests/test_feature_usage_in_info_dict.py:74: in test_group_commands_have_usage_in_info_dict
+    assert 'usage' in sub_info
+E   AssertionError: assert 'usage' in {'name': 'sub', 'params': [{'name': 'name', 'param_type_name': 'option', 'opts': ['--name'], 'secondary_opts': [], ...}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+_________ TestUsageInInfoDict.test_subcommand_usage_matches_get_usage __________
+/tests/test_feature_usage_in_info_dict.py:95: in test_subcommand_usage_matches_get_usage
+    assert info['commands']['sub']['usage'] == expected_usage
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'usage'
+___________ TestUsageInInfoDict.test_command_with_no_args_has_usage ____________
+/tests/test_feature_usage_in_info_dict.py:106: in test_command_with_no_args_has_usage
+    assert 'usage' in info
+E   AssertionError: assert 'usage' in {'name': 'cmd', 'params': [{'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+_______ TestUsageInInfoDict.test_command_with_multiple_options_has_usage _______
+/tests/test_feature_usage_in_info_dict.py:121: in test_command_with_multiple_options_has_usage
+    assert 'usage' in info
+E   AssertionError: assert 'usage' in {'name': 'cmd', 'params': [{'name': 'a', 'param_type_name': 'option', 'opts': ['--a'], 'secondary_opts': [], ...}, {'name': 'b', 'param_type_name': 'option', 'opts': ['--b'], 'secondary_opts': [], ...}, {'name': 'c', 'param_type_name': 'option', 'opts': ['--c'], 'secondary_opts': [], ...}, {'name': '_click_default_help', 'param_type_name': 'option', 'opts': ['--help'], 'secondary_opts': [], ...}], 'help': None, 'epilog': None, ...}
+___________________ TestUsageInInfoDict.test_usage_is_string ___________________
+/tests/test_feature_usage_in_info_dict.py:133: in test_usage_is_string
+    assert isinstance(info['usage'], str)
+                      ^^^^^^^^^^^^^
+E   KeyError: 'usage'
+_____________ TestUsageInInfoDict.test_usage_includes_command_name _____________
+/tests/test_feature_usage_in_info_dict.py:144: in test_usage_includes_command_name
+    assert 'my-command' in info['usage'] or 'Usage:' in info['usage']
+                           ^^^^^^^^^^^^^
+E   KeyError: 'usage'
+___________ TestUsageInInfoDict.test_usage_includes_options_metavar ____________
+/tests/test_feature_usage_in_info_dict.py:156: in test_usage_includes_options_metavar
+    assert 'OPTIONS' in info['usage'] or 'OPTION' in info['usage']
+                        ^^^^^^^^^^^^^
+E   KeyError: 'usage'
+______________ TestUsageInInfoDict.test_usage_includes_arguments _______________
+/tests/test_feature_usage_in_info_dict.py:168: in test_usage_includes_arguments
+    assert 'FILES' in info['usage'] or 'FILES' in info['usage']
+                      ^^^^^^^^^^^^^
+E   KeyError: 'usage'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_has_usage_in_info_dict
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_usage_matches_get_usage
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_has_usage_in_info_dict
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_commands_have_usage_in_info_dict
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_subcommand_usage_matches_get_usage
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_no_args_has_usage
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_multiple_options_has_usage
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_is_string
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_command_name
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_options_metavar
+FAILED ../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_arguments
+============================== 11 failed in 0.09s ==============================

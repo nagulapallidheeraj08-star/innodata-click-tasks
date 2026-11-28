@@ -1,0 +1,19 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 11 items
+
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_has_usage_in_info_dict PASSED [  9%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_usage_matches_get_usage PASSED [ 18%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_has_usage_in_info_dict PASSED [ 27%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_group_commands_have_usage_in_info_dict PASSED [ 36%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_subcommand_usage_matches_get_usage PASSED [ 45%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_no_args_has_usage PASSED [ 54%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_command_with_multiple_options_has_usage PASSED [ 63%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_is_string PASSED [ 72%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_command_name PASSED [ 81%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_options_metavar PASSED [ 90%]
+../tests/test_feature_usage_in_info_dict.py::TestUsageInInfoDict::test_usage_includes_arguments PASSED [100%]
+
+============================== 11 passed in 0.06s ==============================

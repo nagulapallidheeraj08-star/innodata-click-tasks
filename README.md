@@ -1,85 +1,52 @@
-# Innodata AI Hackathon Track 1 - Coding Task Factory
+# Innodata AI Hackathon, Track 1: Coding Task Factory
 
-Automated pipeline to generate 5 Harbor 0.25.x format feature-development tasks for the Click library.
+Work in progress. The goal is a pipeline that generates Harbor 0.25.x
+feature tasks from [pallets/click](https://github.com/pallets/click) at commit
+`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`.
 
-## Project Structure
+## Current status
 
-```
-innodata-hackathon-track1/
-├── AUDIT_REPORT.md              # Complete validation audit
-├── pipeline/
-│   ├── generate_tasks.py        # Pipeline script to generate task scaffolding
-│   └── apply_set_frozenset.py   # Helper to apply set/frozenset patch
-└── tasks/
-    ├── force-color-no-color-support/      # FORCE_COLOR/NO_COLOR env var support
-    ├── set-frozenset-parameter-types/     # Native SET/FROZENSET parameter types
-    ├── ellipsis-multiple-metavars/        # Auto-ellipsis for multiple=True
-    ├── epilog-without-indentation/        # epilog_indent parameter
-    └── get-usage-in-info-dict/            # usage field in to_info_dict()
-```
+| Task | Harbor nop / oracle |
+|---|---|
+| get-usage-in-info-dict | 0.0 (3 runs) / 1.0 (3 runs) |
+| force-color-no-color-support | not run |
+| set-frozenset-parameter-types | not run |
+| ellipsis-multiple-metavars | not run |
+| epilog-without-indentation | not run |
 
-## Tasks Overview
+Only the first task has passed these checks. The other four are unfinished
+drafts. See [AUDIT_REPORT.md](AUDIT_REPORT.md).
 
-| Task | Feature | GitHub Issue | Files Modified |
-|------|---------|--------------|----------------|
-| force-color-no-color-support | FORCE_COLOR/NO_COLOR support | #3022 | `src/click/globals.py` |
-| set-frozenset-parameter-types | Native SET/FROZENSET types | #3036 | `src/click/types.py`, `src/click/__init__.py` |
-| ellipsis-multiple-metavars | Auto-ellipsis for multiple | #3652 | `src/click/core.py` |
-| epilog-without-indentation | epilog_indent parameter | #2881 | `src/click/core.py` |
-| get-usage-in-info-dict | usage field in info_dict | #2992 | `src/click/core.py` |
+**The automated pipeline is not built yet.** `pipeline/generate_tasks.py` only
+creates scaffolding from hardcoded task text. It calls no model and creates no
+solutions or feature tests. Do not run it on `tasks/`: it can overwrite files.
 
-## Harbor Task Format
+## Validate the passing task
 
-Each task follows Harbor 0.25.x format:
-```
-task/
-├── instruction.md          # Requirements (only file agent sees)
-├── task.toml               # Config with base_commit cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
-├── environment/Dockerfile  # Builds Click at base commit
-├── solution/
-│   ├── patch.diff          # Reference implementation
-│   └── solve.sh            # Applies patch
-└── tests/
-    ├── test.sh             # Runs feature + regression tests
-    ├── test_feature_*.py   # Feature tests (fail without patch)
-    ├── fail_to_pass.json   # Feature test list (SWE-bench style)
-    └── pass_to_pass.json   # Regression test list
-```
-
-## Validation Status
-
-| Task | Feature Tests (no patch) | Feature Tests (with patch) | Regressions (with patch) |
-|------|-------------------------|---------------------------|-------------------------|
-| force-color | 8/12 FAIL | 12/12 PASS | 445/445 PASS |
-| set-frozenset | 0/25 FAIL | 25/25 PASS | 10/2434 FAIL* |
-| ellipsis | 5/11 FAIL | 11/11 PASS | 0/724 FAIL |
-| epilog | 7/8 FAIL | 8/8 PASS | 4/2434 FAIL* |
-| get-usage | 11/11 FAIL | 11/11 PASS | 4/2434 FAIL* |
-
-*Intentional behavior changes requiring test expectation updates.
-
-## Running Tests
+Requires Docker, Git, Harbor 0.25.x and network access to build the image.
+Run from the repository root:
 
 ```bash
-# Apply a task's patch
-cd /path/to/click
-git apply /path/to/task/solution/patch.diff
-
-# Run feature tests
-python -m pytest /path/to/task/tests/test_feature_*.py -v
-
-# Run regression tests (example)
-python -m pytest tests/test_utils/test_style.py tests/test_utils/test_echo.py -v
+harbor run -p tasks/get-usage-in-info-dict -a nop    -k 3 -o ../harbor-out --no-delete -y
+harbor run -p tasks/get-usage-in-info-dict -a oracle -k 3 -o ../harbor-out --no-delete -y
 ```
 
-## Pipeline
+`--no-delete` keeps the containers for inspection.
 
-The `pipeline/generate_tasks.py` creates task scaffolding (Dockerfile, task.toml, instruction.md, test.sh, JSON lists). Feature tests, instructions, and patches are handcrafted per task.
+## How grading works
 
-## Base Commit
+1. `tests/test.sh` restores Click's original tests from the base commit.
+2. If present, it applies `tests/test_updates.patch`: reviewed changes to
+   existing tests that the new behaviour requires.
+3. `tests/grade.py` runs the tests named in the two JSON lists. The reward is
+   0.0 if any pass-to-pass test does not pass. Otherwise it is the share of
+   fail-to-pass tests that pass.
 
-All tasks target Click v8.5.1: `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
+## Tools and models used
 
-## Audit
-
-See [AUDIT_REPORT.md](AUDIT_REPORT.md) for complete validation details, regression analysis, and readiness checklist.
+- OpenCode with [TO FILL: model name]: task drafts and edits.
+- Claude (Anthropic): review; wrote `grade.py`, `test.sh`,
+  `test_updates.patch`, the corrected Dockerfile, the repository and license
+  fields in `task.toml`, and drafts of these two reports.
+- [TO FILL: any other tools or models]
+- Harbor 0.25.0, Docker, pytest 9.2.0, Git.

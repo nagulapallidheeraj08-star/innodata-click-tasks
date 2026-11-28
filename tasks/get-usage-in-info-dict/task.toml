@@ -3,12 +3,14 @@ schema_version = "1.4"
 [task]
 name = "click/get-usage-in-info-dict"
 authors = [{ name = "Pipeline Generator", email = "pipeline@example.com" }]
-description = """Add output of get_usage() to get_info_dict() for programmatic access to command usage string."""
+description = """Add output of get_usage() to to_info_dict() for programmatic access to command usage string."""
 keywords = ["introspection", "info-dict", "usage", "api"]
 
 [metadata]
 difficulty_explanation = "Implements a new feature from GitHub issue https://github.com/pallets/click/issues/2992"
 category = "programming"
+repo = "https://github.com/pallets/click"
+license = "BSD-3-Clause"
 issue_url = "https://github.com/pallets/click/issues/2992"
 base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
 

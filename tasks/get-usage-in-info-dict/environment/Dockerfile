@@ -1,25 +1,20 @@
-# Build Click from source at base commit
-FROM python:3.12-slim AS builder
-
-WORKDIR /click
-RUN git clone https://github.com/pallets/click.git . && git checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
-
-# Install in development mode
-RUN pip install -e .
-
-# Runtime stage
 FROM python:3.12-slim
 
+# less is needed by the pager tests in Click's own test suite.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends git less \
+    && rm -rf /var/lib/apt/lists/*
+
+# Fetch only the base commit, so no other upstream history is in the image.
 WORKDIR /click
-COPY --from=builder /click /click
-COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
-COPY --from=builder /usr/local/bin /usr/local/bin
+RUN git init -q . \
+    && git remote add origin https://github.com/pallets/click.git \
+    && git fetch -q --depth 1 origin cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 \
+    && git checkout -q FETCH_HEAD
 
-# Install test dependencies
-RUN pip install pytest pytest-cov
+# pytest is pinned because the test IDs in the JSON lists can depend on it.
+RUN pip install --no-cache-dir -e . pytest==9.2.0
 
-# Set working directory
-WORKDIR /click
-
-# Default command
-CMD ["python", "-m", "pytest", "tests/", "-v"]
+# Never copy the task's tests/ or solution/ here. Harbor adds them when needed,
+# so the agent being tested cannot read them while it works.
+RUN mkdir -p /logs/verifier

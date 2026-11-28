@@ -41,3 +41,5 @@ logs/
 # Temporary files
 *.tmp
 *.temp
+# Reviewed updates to existing tests, needed for grading
+!tasks/*/tests/test_updates.patch
