@@ -1,0 +1,2 @@
+feature_fail: test_feature_structured_usage_error_reports.py::test_r5_show_and_clirunner_unchanged
+E       assert "Try 'cli --assist' for help." in "Usage:  [OPTIONS]\nTry ' --assist' for help.\n\nError: bad\n"

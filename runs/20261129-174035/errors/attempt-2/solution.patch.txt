@@ -1,0 +1,193 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..1418903 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -75,6 +75,7 @@ class UsageError(ClickException):
+     """
+ 
+     exit_code: t.ClassVar[int] = 2
++    error_code: t.ClassVar[str] = "usage_error"
+ 
+     ctx: Context | None
+     cmd: t.Final[Command | None]
+@@ -110,6 +111,43 @@ class UsageError(ClickException):
+             color=color,
+         )
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        if self.ctx is not None:
++            command_path: str | None = self.ctx.command_path
++            usage: str | None = self.ctx.get_usage()
++            if self.ctx.command.get_help_option(self.ctx) is not None:
++                help_option: str | None = max(
++                    self.ctx.command.get_help_option_names(self.ctx), key=len
++                )
++            else:
++                help_option = None
++        else:
++            command_path = None
++            usage = None
++            help_option = None
++
++        return {
++            "error": self.error_code,
++            "message": self.format_message(),
++            "exit_code": self.exit_code,
++            "command_path": command_path,
++            "usage": usage,
++            "help_option": help_option,
++            "param_hint": None,
++            "param_type": None,
++            "possibilities": None,
++            "option_name": None,
++            "command_name": None,
++        }
++
++    def show_json(self, file: t.IO[t.Any] | None = None) -> None:
++        if file is None:
++            file = get_text_stderr()
++
++        from json import dumps
++
++        echo(dumps(self.to_dict(), sort_keys=True), file=file, color=False)
++
+ 
+ class BadParameter(UsageError):
+     """An exception that formats out a standardized error message for a
+@@ -129,6 +167,8 @@ class BadParameter(UsageError):
+                        each item is quoted and separated.
+     """
+ 
++    error_code: t.ClassVar[str] = "bad_parameter"
++
+     param: Parameter | None
+     param_hint: cabc.Sequence[str] | str | None
+ 
+@@ -155,6 +195,19 @@ class BadParameter(UsageError):
+             param_hint=_join_param_hints(param_hint), message=self.message
+         )
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++
++        if self.param_hint is not None:
++            param_hint = self.param_hint
++        elif self.param is not None:
++            param_hint = self.param.get_error_hint(self.ctx)
++        else:
++            param_hint = None
++
++        rv["param_hint"] = _join_param_hints(param_hint)
++        return rv
++
+ 
+ class MissingParameter(BadParameter):
+     """Raised if click required an option or argument but it was not
+@@ -168,6 +221,8 @@ class MissingParameter(BadParameter):
+                        ``'option'`` or ``'argument'``.
+     """
+ 
++    error_code: t.ClassVar[str] = "missing_parameter"
++
+     param_type: t.Final[str | None]
+ 
+     def __init__(
+@@ -228,6 +283,16 @@ class MissingParameter(BadParameter):
+         else:
+             return self.message
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++
++        param_type = self.param_type
++        if param_type is None and self.param is not None:
++            param_type = self.param.param_type_name
++
++        rv["param_type"] = param_type
++        return rv
++
+ 
+ class NoSuchOption(UsageError):
+     """Raised if Click attempted to handle an option that does not exist.
+@@ -235,6 +300,8 @@ class NoSuchOption(UsageError):
+     .. versionadded:: 4.0
+     """
+ 
++    error_code: t.ClassVar[str] = "no_such_option"
++
+     option_name: t.Final[str]
+     possibilities: t.Final[list[str] | None]
+ 
+@@ -264,6 +331,14 @@ class NoSuchOption(UsageError):
+             return self.message
+         return f"{self.message} {_format_possibilities(self.possibilities)}"
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        rv["option_name"] = self.option_name
++        rv["possibilities"] = (
++            list(self.possibilities) if self.possibilities is not None else None
++        )
++        return rv
++
+ 
+ class NoSuchCommand(UsageError):
+     """Raised if Click attempted to handle a command that does not exist.
+@@ -271,6 +346,8 @@ class NoSuchCommand(UsageError):
+     .. versionadded:: 8.4.0
+     """
+ 
++    error_code: t.ClassVar[str] = "no_such_command"
++
+     command_name: t.Final[str]
+     possibilities: t.Final[list[str] | None]
+ 
+@@ -300,6 +377,14 @@ class NoSuchCommand(UsageError):
+             return self.message
+         return f"{self.message} {_format_possibilities(self.possibilities)}"
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        rv["command_name"] = self.command_name
++        rv["possibilities"] = (
++            list(self.possibilities) if self.possibilities is not None else None
++        )
++        return rv
++
+ 
+ class BadOptionUsage(UsageError):
+     """Raised if an option is generally supplied but the use of the option
+@@ -311,6 +396,8 @@ class BadOptionUsage(UsageError):
+     :param option_name: the name of the option being used incorrectly.
+     """
+ 
++    error_code: t.ClassVar[str] = "bad_option_usage"
++
+     option_name: t.Final[str]
+ 
+     def __init__(
+@@ -319,6 +406,11 @@ class BadOptionUsage(UsageError):
+         super().__init__(message, ctx)
+         self.option_name = option_name
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        rv["option_name"] = self.option_name
++        return rv
++
+ 
+ class BadArgumentUsage(UsageError):
+     """Raised if an argument is generally supplied but the use of the argument
+@@ -328,8 +420,12 @@ class BadArgumentUsage(UsageError):
+     .. versionadded:: 6.0
+     """
+ 
++    error_code: t.ClassVar[str] = "bad_argument_usage"
++
+ 
+ class NoArgsIsHelpError(UsageError):
++    error_code: t.ClassVar[str] = "no_args_is_help"
++
+     ctx: Context
+ 
+     def __init__(self, ctx: Context) -> None:

@@ -1,0 +1,111 @@
+=== FILE src/click/shell_completion.py
+<<<<<<< SEARCH
+    source_template: t.ClassVar[str]
+    """Completion script template formatted by :meth:`source`. This must
+    be provided by subclasses.
+    """
+
+    cli: Command
+=======
+    source_template: t.ClassVar[str]
+    """Completion script template formatted by :meth:`source`. This must
+    be provided by subclasses.
+    """
+
+    filter_completions: t.ClassVar[bool] = False
+    """Whether to filter completions by the current incomplete value."""
+
+    deduplicate_completions: t.ClassVar[bool] = False
+    """Whether to remove duplicate completions."""
+
+    sort_completions: t.ClassVar[bool] = False
+    """Whether to sort completions by descending ``priority`` metadata."""
+
+    max_completions: t.ClassVar[int | None] = None
+    """Maximum number of completions to return, or ``None`` for no limit."""
+
+    cli: Command
+>>>>>>> REPLACE
+
+=== FILE src/click/shell_completion.py
+<<<<<<< SEARCH
+        ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+        obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+        return obj.shell_complete(ctx, incomplete)
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+=======
+        ctx = _resolve_context(self.cli, self.ctx_args, self.prog_name, args)
+        obj, incomplete = _resolve_incomplete(ctx, args, incomplete)
+        return obj.shell_complete(ctx, incomplete)
+
+    def prepare_completions(
+        self, completions: list[CompletionItem[str]], incomplete: str
+    ) -> list[CompletionItem[str]]:
+        """Post-process completion items before they are formatted.
+
+        The processing order is filter, deduplicate, sort, then limit. By
+        default no processing is applied and the items are returned
+        unchanged in their original order.
+        """
+        if self.filter_completions and incomplete:
+            completions = [
+                item for item in completions if item.value.startswith(incomplete)
+            ]
+
+        if self.deduplicate_completions:
+            seen: set[tuple[str, str]] = set()
+            unique: list[CompletionItem[str]] = []
+
+            for item in completions:
+                key = (item.type, item.value)
+
+                if key in seen:
+                    continue
+
+                seen.add(key)
+                unique.append(item)
+
+            completions = unique
+
+        if self.sort_completions:
+            def priority(item: CompletionItem[str]) -> int:
+                value = item.priority
+
+                if value is None:
+                    return 0
+
+                if not isinstance(value, int):
+                    raise TypeError(
+                        "Completion item priority must be an int or None,"
+                        f" got {type(value).__name__}."
+                    )
+
+                return value
+
+            completions = sorted(completions, key=priority, reverse=True)
+
+        if self.max_completions is not None:
+            if self.max_completions < 0:
+                raise ValueError("max_completions must not be negative.")
+
+            completions = completions[: self.max_completions]
+
+        return list(completions)
+
+    def format_completion(self, item: CompletionItem[str]) -> str:
+>>>>>>> REPLACE
+
+=== FILE src/click/shell_completion.py
+<<<<<<< SEARCH
+        args, incomplete = self.get_completion_args()
+        completions = self.get_completions(args, incomplete)
+        out = [self.format_completion(item) for item in completions]
+        return "\n".join(out)
+=======
+        args, incomplete = self.get_completion_args()
+        completions = self.get_completions(args, incomplete)
+        completions = self.prepare_completions(completions, incomplete)
+        out = [self.format_completion(item) for item in completions]
+        return "\n".join(out)
+>>>>>>> REPLACE

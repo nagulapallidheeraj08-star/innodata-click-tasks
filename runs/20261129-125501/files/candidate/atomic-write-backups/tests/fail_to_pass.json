@@ -1,0 +1,21 @@
+[
+ "test_feature_atomic_write_backups.py::test_r1_backup_false_does_not_create_backup",
+ "test_feature_atomic_write_backups.py::test_r1_backup_is_keyword_only_bool_default_false",
+ "test_feature_atomic_write_backups.py::test_r2_atomic_backup_preserves_previous_contents",
+ "test_feature_atomic_write_backups.py::test_r2_backup_path_uses_os_fspath",
+ "test_feature_atomic_write_backups.py::test_r2_backup_wrapper_state_is_annotated",
+ "test_feature_atomic_write_backups.py::test_r2_docstring_documents_backup_before_atomic_replacement",
+ "test_feature_atomic_write_backups.py::test_r2_missing_target_creates_no_backup",
+ "test_feature_atomic_write_backups.py::test_r3_existing_backup_is_overwritten_with_regular_file",
+ "test_feature_atomic_write_backups.py::test_r4_backup_rejects_dash_filename",
+ "test_feature_atomic_write_backups.py::test_r4_backup_requires_atomic_and_preserves_existing_target",
+ "test_feature_atomic_write_backups.py::test_r4_backup_requires_writable_mode",
+ "test_feature_atomic_write_backups.py::test_r4_invalid_backup_creates_no_files",
+ "test_feature_atomic_write_backups.py::test_r5_backup_option_is_annotated_on_a_helper_class",
+ "test_feature_atomic_write_backups.py::test_r5_lazy_close_intelligently_applies_backup",
+ "test_feature_atomic_write_backups.py::test_r5_lazy_context_manager_applies_backup",
+ "test_feature_atomic_write_backups.py::test_r5_lazy_never_opened_creates_no_backup",
+ "test_feature_atomic_write_backups.py::test_r5_lazy_validates_backup_immediately",
+ "test_feature_atomic_write_backups.py::test_r6_backup_failure_in_context_manager_raises",
+ "test_feature_atomic_write_backups.py::test_r6_backup_failure_raises_oserror_and_preserves_target"
+]

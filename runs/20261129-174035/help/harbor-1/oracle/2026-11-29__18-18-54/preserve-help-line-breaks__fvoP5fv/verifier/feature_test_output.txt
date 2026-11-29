@@ -1,0 +1,20 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 12 items
+
+../tests/test_feature_preserve_help_line_breaks.py::test_r1_preserve_line_breaks_formatter_option_changes_write_text PASSED [  8%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_wraps_each_source_line_independently PASSED [ 16%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_indents_every_wrapped_line PASSED [ 25%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_keeps_raw_blocks_unwrapped PASSED [ 33%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r3_preserve_line_breaks_keeps_blank_lines_as_paragraph_breaks PASSED [ 41%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_command_help_and_epilog_preserve_manual_line_breaks PASSED [ 50%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_group_sections_keep_existing_layout PASSED [ 58%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_context_preserve_line_breaks_resolves_and_inherits PASSED [ 66%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_make_formatter_passes_keyword_only_when_enabled PASSED [ 75%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r5_to_info_dict_has_no_preserve_line_breaks_key PASSED [ 83%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r5_default_help_formatter_text_and_write_dl_are_unchanged PASSED [ 91%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r5_default_command_help_is_unchanged PASSED [100%]
+
+============================== 12 passed in 0.06s ==============================

@@ -1,0 +1,4 @@
+feature_fail: test_feature_custom_usage_error_hints.py::test_r6_noargs_is_help_error_rejects_new_keyword_arguments
+E       AttributeError: NoArgsIsHelpError
+test_feature_custom_usage_error_hints.py::test_r6_noargs_is_help_error_shows_only_help
+E       AttributeError: NoArgsIsHelpError

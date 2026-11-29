@@ -1,0 +1,10 @@
+feature_fail: test_feature_structured_usage_error_reports.py::test_r2_subclass_error_codes
+E       AttributeError: NoArgsIsHelpError
+test_feature_structured_usage_error_reports.py::test_r4_show_json_writes_one_line_to_file
+E       assert 'Usage:' not in '{"command_n...OPTIONS]"}\n'
+E         
+E         'Usage:' is contained here:
+E           "usage": "Usage: cli [OPTIONS]"}
+E         ?           ++++++
+test_feature_structured_usage_error_reports.py::test_r6_no_args_is_help_format_message_unchanged
+E       AttributeError: NoArgsIsHelpError

@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 25 items
+
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_defaults_return_same_items_unchanged PASSED [  4%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[BashComplete] PASSED [  8%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[ZshComplete] PASSED [ 12%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[FishComplete] PASSED [ 16%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[PowerShellComplete] PASSED [ 20%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r2_filter_completions_by_case_sensitive_prefix PASSED [ 24%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r3_deduplicate_by_type_and_value_preserving_first PASSED [ 28%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_stably_by_descending_priority PASSED [ 32%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[str] PASSED [ 36%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[float] PASSED [ 40%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[list] PASSED [ 44%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_limit_applies_after_filter_deduplicate_and_sort PASSED [ 48%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_zero_limit_returns_empty_list PASSED [ 52%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_negative_limit_raises_value_error PASSED [ 56%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_none_limit_keeps_all_items PASSED [ 60%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_limit_larger_than_available_keeps_all_items PASSED [ 64%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_complete_uses_prepared_completions PASSED [ 68%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[BashComplete-1-plain,alpha\ndir,mydir\nplain,alpha\nplain,colon:value] PASSED [ 72%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[ZshComplete-1-plain\nalpha\nAlpha help\ndir\nmydir\n_\nplain\nalpha\nDuplicate\nplain\ncolon\\:value\nhas: colon] PASSED [ 76%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[FishComplete-a-plain,alpha\tAlpha help\ndir,mydir\nplain,alpha\tDuplicate\nplain,colon:value\thas: colon] PASSED [ 80%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[PowerShellComplete-1-plain\nalpha\nAlpha help\ndir\nmydir\n_\nplain\nalpha\nDuplicate\nplain\ncolon:value\nhas: colon] PASSED [ 84%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[BashComplete] PASSED [ 88%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[ZshComplete] PASSED [ 92%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[FishComplete] PASSED [ 96%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[PowerShellComplete] PASSED [100%]
+
+============================== 25 passed in 0.06s ==============================

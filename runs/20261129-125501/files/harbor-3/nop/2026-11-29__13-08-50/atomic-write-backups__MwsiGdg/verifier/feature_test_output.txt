@@ -1,0 +1,140 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 22 items
+
+../tests/test_feature_atomic_write_backups.py::test_r1_default_write_unchanged_and_no_backup PASSED [  4%]
+../tests/test_feature_atomic_write_backups.py::test_r1_atomic_without_backup_unchanged PASSED [  9%]
+../tests/test_feature_atomic_write_backups.py::test_r1_backup_false_does_not_create_backup FAILED [ 13%]
+../tests/test_feature_atomic_write_backups.py::test_r1_read_mode_unchanged PASSED [ 18%]
+../tests/test_feature_atomic_write_backups.py::test_r1_backup_is_keyword_only_bool_default_false FAILED [ 22%]
+../tests/test_feature_atomic_write_backups.py::test_r2_atomic_backup_preserves_previous_contents FAILED [ 27%]
+../tests/test_feature_atomic_write_backups.py::test_r2_missing_target_creates_no_backup FAILED [ 31%]
+../tests/test_feature_atomic_write_backups.py::test_r2_backup_path_uses_os_fspath FAILED [ 36%]
+../tests/test_feature_atomic_write_backups.py::test_r3_existing_backup_is_overwritten_with_regular_file FAILED [ 40%]
+../tests/test_feature_atomic_write_backups.py::test_r4_backup_requires_atomic_and_preserves_existing_target FAILED [ 45%]
+../tests/test_feature_atomic_write_backups.py::test_r4_invalid_backup_creates_no_files FAILED [ 50%]
+../tests/test_feature_atomic_write_backups.py::test_r4_backup_requires_writable_mode FAILED [ 54%]
+../tests/test_feature_atomic_write_backups.py::test_r4_backup_rejects_dash_filename FAILED [ 59%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_validates_backup_immediately FAILED [ 63%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_close_intelligently_applies_backup FAILED [ 68%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_context_manager_applies_backup FAILED [ 72%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_never_opened_creates_no_backup FAILED [ 77%]
+../tests/test_feature_atomic_write_backups.py::test_r6_backup_failure_raises_oserror_and_preserves_target FAILED [ 81%]
+../tests/test_feature_atomic_write_backups.py::test_r6_backup_failure_in_context_manager_raises FAILED [ 86%]
+../tests/test_feature_atomic_write_backups.py::test_r2_docstring_documents_backup_before_atomic_replacement FAILED [ 90%]
+../tests/test_feature_atomic_write_backups.py::test_r5_backup_option_is_annotated_on_a_helper_class FAILED [ 95%]
+../tests/test_feature_atomic_write_backups.py::test_r2_backup_wrapper_state_is_annotated FAILED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_r1_backup_false_does_not_create_backup __________________
+/tests/test_feature_atomic_write_backups.py:40: in test_r1_backup_false_does_not_create_backup
+    with click.utils.open_file(path, "w", atomic=True, backup=False) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+______________ test_r1_backup_is_keyword_only_bool_default_false _______________
+/tests/test_feature_atomic_write_backups.py:60: in test_r1_backup_is_keyword_only_bool_default_false
+    param = inspect.signature(click.utils.open_file).parameters["backup"]
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   KeyError: 'backup'
+______________ test_r2_atomic_backup_preserves_previous_contents _______________
+/tests/test_feature_atomic_write_backups.py:72: in test_r2_atomic_backup_preserves_previous_contents
+    with click.utils.open_file(path, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+___________________ test_r2_missing_target_creates_no_backup ___________________
+/tests/test_feature_atomic_write_backups.py:85: in test_r2_missing_target_creates_no_backup
+    with click.utils.open_file(path, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+______________________ test_r2_backup_path_uses_os_fspath ______________________
+/tests/test_feature_atomic_write_backups.py:106: in test_r2_backup_path_uses_os_fspath
+    with click.utils.open_file(PathLike(path), "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+___________ test_r3_existing_backup_is_overwritten_with_regular_file ___________
+/tests/test_feature_atomic_write_backups.py:119: in test_r3_existing_backup_is_overwritten_with_regular_file
+    with click.utils.open_file(path, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_________ test_r4_backup_requires_atomic_and_preserves_existing_target _________
+/tests/test_feature_atomic_write_backups.py:134: in test_r4_backup_requires_atomic_and_preserves_existing_target
+    click.utils.open_file(path, "w", backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+___________________ test_r4_invalid_backup_creates_no_files ____________________
+/tests/test_feature_atomic_write_backups.py:144: in test_r4_invalid_backup_creates_no_files
+    click.utils.open_file(path, "w", backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+____________________ test_r4_backup_requires_writable_mode _____________________
+/tests/test_feature_atomic_write_backups.py:156: in test_r4_backup_requires_writable_mode
+    click.utils.open_file(path, "r", atomic=True, backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_____________________ test_r4_backup_rejects_dash_filename _____________________
+/tests/test_feature_atomic_write_backups.py:165: in test_r4_backup_rejects_dash_filename
+    click.utils.open_file("-", "w", atomic=True, backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+__________________ test_r5_lazy_validates_backup_immediately ___________________
+/tests/test_feature_atomic_write_backups.py:175: in test_r5_lazy_validates_backup_immediately
+    click.utils.open_file(path, "w", lazy=True, backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_______________ test_r5_lazy_close_intelligently_applies_backup ________________
+/tests/test_feature_atomic_write_backups.py:186: in test_r5_lazy_close_intelligently_applies_backup
+    f = click.utils.open_file(path, "w", lazy=True, atomic=True, backup=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_________________ test_r5_lazy_context_manager_applies_backup __________________
+/tests/test_feature_atomic_write_backups.py:201: in test_r5_lazy_context_manager_applies_backup
+    with click.utils.open_file(path, "w", lazy=True, atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_________________ test_r5_lazy_never_opened_creates_no_backup __________________
+/tests/test_feature_atomic_write_backups.py:214: in test_r5_lazy_never_opened_creates_no_backup
+    f = click.utils.open_file(path, "w", lazy=True, atomic=True, backup=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+__________ test_r6_backup_failure_raises_oserror_and_preserves_target __________
+/tests/test_feature_atomic_write_backups.py:232: in test_r6_backup_failure_raises_oserror_and_preserves_target
+    f = click.utils.open_file(path, "w", atomic=True, backup=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_______________ test_r6_backup_failure_in_context_manager_raises _______________
+/tests/test_feature_atomic_write_backups.py:248: in test_r6_backup_failure_in_context_manager_raises
+    with click.utils.open_file(path, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_________ test_r2_docstring_documents_backup_before_atomic_replacement _________
+/tests/test_feature_atomic_write_backups.py:264: in test_r2_docstring_documents_backup_before_atomic_replacement
+    assert ".bak" in text
+E   assert '.bak' in "Update a wrapper function to look like the wrapped function wrapper is the function to be updated wrapped is the original function assigned is a tuple naming the attributes assigned directly from the wrapped function to the wrapper function (defaults to functools.WRAPPER_ASSIGNMENTS) updated is a tuple naming the attributes of the wrapper that are updated with the corresponding attribute from the wrapped function (defaults to functools.WRAPPER_UPDATES) Create a module object. The name must be a string; the optional doc argument can have any type. TracebackType(tb_next, tb_frame, tb_lasti, tb_lineno) -- Create a new traceback object. Internal helper to get the default value of the color flag. If a value is passed it's returned unchanged, otherwise it's looked up from the current context. Wraps a function so that it swallows exceptions. :meta private: Converts a value into a valid string. Returns a condensed version of help string. :meta private: A lazy file works like a regular file but it does not fully open the file but it does perform some basic checks early to see if the filename parameter does make sense. This is useful for safely opening files for writing. :meta private: Pr...eta private: TracebackType(tb_next, tb_frame, tb_lasti, tb_lineno) -- Create a new traceback object. Mapping class that references keys weakly. Entries in the dictionary will be discarded when there is no longer a strong reference to the key. This can be used to associate additional data with an object owned by other parts of an application without adding attributes to those objects. This can be especially useful with objects that override attribute accesses. Checks if a given encoding is ascii. Returns the default stream encoding if not found. The new io interface needs more from streams than streams traditionally implement. As such, this fix-up code is necessary in some circumstances. The forcing of readable and writable flags are there because some tools put badly patched objects on sys (one such offender are certain version of jupyter notebook). A stream is misconfigured if its encoding is ASCII. A stream attribute is compatible if it is equal to the desired value or the desired value is unset and the attribute has a value. Check if a stream's encoding and errors attributes are compatible with the desired values. Handles not passing ``encoding`` and ``errors`` in binary mode."
+_____________ test_r5_backup_option_is_annotated_on_a_helper_class _____________
+/tests/test_feature_atomic_write_backups.py:275: in test_r5_backup_option_is_annotated_on_a_helper_class
+    assert any("backup" in getattr(cls, "__annotations__", {}) for cls in classes)
+E   assert False
+E    +  where False = any(<generator object test_r5_backup_option_is_annotated_on_a_helper_class.<locals>.<genexpr> at 0x7b68d110fc40>)
+__________________ test_r2_backup_wrapper_state_is_annotated ___________________
+/tests/test_feature_atomic_write_backups.py:289: in test_r2_backup_wrapper_state_is_annotated
+    assert wrappers, "expected a class annotating _file, _path, and _closed"
+E   AssertionError: expected a class annotating _file, _path, and _closed
+E   assert []
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r1_backup_false_does_not_create_backup
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r1_backup_is_keyword_only_bool_default_false
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r2_atomic_backup_preserves_previous_contents
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r2_missing_target_creates_no_backup
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r2_backup_path_uses_os_fspath
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r3_existing_backup_is_overwritten_with_regular_file
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r4_backup_requires_atomic_and_preserves_existing_target
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r4_invalid_backup_creates_no_files
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r4_backup_requires_writable_mode
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r4_backup_rejects_dash_filename
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r5_lazy_validates_backup_immediately
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r5_lazy_close_intelligently_applies_backup
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r5_lazy_context_manager_applies_backup
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r5_lazy_never_opened_creates_no_backup
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r6_backup_failure_raises_oserror_and_preserves_target
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r6_backup_failure_in_context_manager_raises
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r2_docstring_documents_backup_before_atomic_replacement
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r5_backup_option_is_annotated_on_a_helper_class
+FAILED ../tests/test_feature_atomic_write_backups.py::test_r2_backup_wrapper_state_is_annotated
+========================= 19 failed, 3 passed in 0.16s =========================

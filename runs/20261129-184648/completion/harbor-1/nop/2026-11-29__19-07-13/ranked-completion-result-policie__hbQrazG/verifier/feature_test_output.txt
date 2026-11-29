@@ -1,0 +1,145 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 25 items
+
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_defaults_return_same_items_unchanged FAILED [  4%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[BashComplete] FAILED [  8%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[ZshComplete] FAILED [ 12%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[FishComplete] FAILED [ 16%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[PowerShellComplete] FAILED [ 20%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r2_filter_completions_by_case_sensitive_prefix FAILED [ 24%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r3_deduplicate_by_type_and_value_preserving_first FAILED [ 28%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_stably_by_descending_priority FAILED [ 32%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[str] FAILED [ 36%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[float] FAILED [ 40%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[list] FAILED [ 44%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_limit_applies_after_filter_deduplicate_and_sort FAILED [ 48%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_zero_limit_returns_empty_list FAILED [ 52%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_negative_limit_raises_value_error FAILED [ 56%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_none_limit_keeps_all_items FAILED [ 60%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_limit_larger_than_available_keeps_all_items FAILED [ 64%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r5_complete_uses_prepared_completions FAILED [ 68%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[BashComplete-1-plain,alpha\ndir,mydir\nplain,alpha\nplain,colon:value] PASSED [ 72%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[ZshComplete-1-plain\nalpha\nAlpha help\ndir\nmydir\n_\nplain\nalpha\nDuplicate\nplain\ncolon\\:value\nhas: colon] PASSED [ 76%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[FishComplete-a-plain,alpha\tAlpha help\ndir,mydir\nplain,alpha\tDuplicate\nplain,colon:value\thas: colon] PASSED [ 80%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_builtin_complete_output_unchanged[PowerShellComplete-1-plain\nalpha\nAlpha help\ndir\nmydir\n_\nplain\nalpha\nDuplicate\nplain\ncolon:value\nhas: colon] PASSED [ 84%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[BashComplete] PASSED [ 88%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[ZshComplete] PASSED [ 92%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[FishComplete] PASSED [ 96%]
+../tests/test_feature_ranked_completion_result_policies.py::test_r6_source_vars_unchanged[PowerShellComplete] PASSED [100%]
+
+=================================== FAILURES ===================================
+_________________ test_r1_defaults_return_same_items_unchanged _________________
+/tests/test_feature_ranked_completion_result_policies.py:18: in test_r1_defaults_return_same_items_unchanged
+    assert ShellComplete.filter_completions is False
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: type object 'ShellComplete' has no attribute 'filter_completions'. Did you mean: 'get_completions'?
+______ test_r1_builtin_subclasses_inherit_default_policies[BashComplete] _______
+/tests/test_feature_ranked_completion_result_policies.py:48: in test_r1_builtin_subclasses_inherit_default_policies
+    assert _comp(shell_cls).prepare_completions(items, "z") == items
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'BashComplete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+_______ test_r1_builtin_subclasses_inherit_default_policies[ZshComplete] _______
+/tests/test_feature_ranked_completion_result_policies.py:48: in test_r1_builtin_subclasses_inherit_default_policies
+    assert _comp(shell_cls).prepare_completions(items, "z") == items
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'ZshComplete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+______ test_r1_builtin_subclasses_inherit_default_policies[FishComplete] _______
+/tests/test_feature_ranked_completion_result_policies.py:48: in test_r1_builtin_subclasses_inherit_default_policies
+    assert _comp(shell_cls).prepare_completions(items, "z") == items
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'FishComplete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+___ test_r1_builtin_subclasses_inherit_default_policies[PowerShellComplete] ____
+/tests/test_feature_ranked_completion_result_policies.py:48: in test_r1_builtin_subclasses_inherit_default_policies
+    assert _comp(shell_cls).prepare_completions(items, "z") == items
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'PowerShellComplete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+_____________ test_r2_filter_completions_by_case_sensitive_prefix ______________
+/tests/test_feature_ranked_completion_result_policies.py:64: in test_r2_filter_completions_by_case_sensitive_prefix
+    result = comp.prepare_completions(items, "fo")
+             ^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'filter_completions'?
+____________ test_r3_deduplicate_by_type_and_value_preserving_first ____________
+/tests/test_feature_ranked_completion_result_policies.py:84: in test_r3_deduplicate_by_type_and_value_preserving_first
+    result = _comp(Complete).prepare_completions(items, "")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+__________________ test_r4_sort_stably_by_descending_priority __________________
+/tests/test_feature_ranked_completion_result_policies.py:109: in test_r4_sort_stably_by_descending_priority
+    result = _comp(Complete).prepare_completions([a, b, c, d, e, f, g], "")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+________________ test_r4_sort_rejects_non_integer_priority[str] ________________
+/tests/test_feature_ranked_completion_result_policies.py:124: in test_r4_sort_rejects_non_integer_priority
+    _comp(Complete).prepare_completions(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+_______________ test_r4_sort_rejects_non_integer_priority[float] _______________
+/tests/test_feature_ranked_completion_result_policies.py:124: in test_r4_sort_rejects_non_integer_priority
+    _comp(Complete).prepare_completions(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+_______________ test_r4_sort_rejects_non_integer_priority[list] ________________
+/tests/test_feature_ranked_completion_result_policies.py:124: in test_r4_sort_rejects_non_integer_priority
+    _comp(Complete).prepare_completions(
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+___________ test_r5_limit_applies_after_filter_deduplicate_and_sort ____________
+/tests/test_feature_ranked_completion_result_policies.py:145: in test_r5_limit_applies_after_filter_deduplicate_and_sort
+    result = _comp(Complete).prepare_completions(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'filter_completions'?
+____________________ test_r5_zero_limit_returns_empty_list _____________________
+/tests/test_feature_ranked_completion_result_policies.py:159: in test_r5_zero_limit_returns_empty_list
+    assert _comp(Complete).prepare_completions(items, "") == []
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+__________________ test_r5_negative_limit_raises_value_error ___________________
+/tests/test_feature_ranked_completion_result_policies.py:167: in test_r5_negative_limit_raises_value_error
+    _comp(Complete).prepare_completions([CompletionItem("a")], "")
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+______________________ test_r5_none_limit_keeps_all_items ______________________
+/tests/test_feature_ranked_completion_result_policies.py:175: in test_r5_none_limit_keeps_all_items
+    assert _comp(Complete).prepare_completions(items, "") == items
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+_____________ test_r5_limit_larger_than_available_keeps_all_items ______________
+/tests/test_feature_ranked_completion_result_policies.py:183: in test_r5_limit_larger_than_available_keeps_all_items
+    assert _comp(Complete).prepare_completions(items, "") == items
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: 'Complete' object has no attribute 'prepare_completions'. Did you mean: 'get_completions'?
+__________________ test_r5_complete_uses_prepared_completions __________________
+/tests/test_feature_ranked_completion_result_policies.py:209: in test_r5_complete_uses_prepared_completions
+    assert _comp(Complete).complete() == "file:a2\nplain:a2"
+E   AssertionError: assert 'plain:x\npla...n:a3\nfile:a2' == 'file:a2\nplain:a2'
+E     
+E     - file:a2
+E     + plain:x
+E     + plain:a1
+E     - plain:a2
+E     + plain:a2
+E     ?         +...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r1_defaults_return_same_items_unchanged
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[BashComplete]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[ZshComplete]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[FishComplete]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r1_builtin_subclasses_inherit_default_policies[PowerShellComplete]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r2_filter_completions_by_case_sensitive_prefix
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r3_deduplicate_by_type_and_value_preserving_first
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_stably_by_descending_priority
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[str]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[float]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r4_sort_rejects_non_integer_priority[list]
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r5_limit_applies_after_filter_deduplicate_and_sort
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r5_zero_limit_returns_empty_list
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r5_negative_limit_raises_value_error
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r5_none_limit_keeps_all_items
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r5_limit_larger_than_available_keeps_all_items
+FAILED ../tests/test_feature_ranked_completion_result_policies.py::test_r5_complete_uses_prepared_completions
+========================= 17 failed, 8 passed in 0.13s =========================

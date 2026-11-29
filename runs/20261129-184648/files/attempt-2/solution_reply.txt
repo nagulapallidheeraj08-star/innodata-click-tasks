@@ -1,0 +1,232 @@
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    name: str
+    mode: str
+    encoding: str | None
+    errors: str | None
+    atomic: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+
+    def __init__(
+        self,
+        filename: str | os.PathLike[str],
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        atomic: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+=======
+    name: str
+    mode: str
+    encoding: str | None
+    errors: str | None
+    atomic: bool
+    backup: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+
+    def __init__(
+        self,
+        filename: str | os.PathLike[str],
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        atomic: bool = False,
+        backup: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+        self.backup = backup
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        self._f = rv
+        return rv
+=======
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+
+        if self.backup:
+            rv = t.cast("t.IO[t.Any]", _BackupFile(rv, self.name))
+
+        self._f = rv
+        return rv
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    def __iter__(self) -> cabc.Iterator[t.AnyStr]:
+        return iter(self._file)
+
+
+def echo(
+=======
+    def __iter__(self) -> cabc.Iterator[t.AnyStr]:
+        return iter(self._file)
+
+
+class _BackupFile:
+    """Proxy an atomic output file, copying the target's previous contents
+    to a sibling ``.bak`` file before the atomic replacement happens.
+
+    The backup is made only on the first close, and only if the target
+    still exists at that point. The underlying file is closed afterward,
+    which performs the atomic replacement.
+
+    :meta private:
+    """
+
+    _file: t.IO[t.Any]
+    _target: str
+    _closed: bool
+
+    def __init__(self, file: t.IO[t.Any], target: str) -> None:
+        self._file = file
+        self._target = target
+        self._closed = False
+
+    def _make_backup(self) -> None:
+        if not os.path.exists(self._target):
+            return
+
+        with open(self._target, "rb") as src:
+            with open(f"{self._target}.bak", "wb") as dst:
+                while True:
+                    chunk = src.read(1024 * 1024)
+
+                    if not chunk:
+                        break
+
+                    dst.write(chunk)
+
+    def close(self) -> None:
+        if self._closed:
+            return
+
+        self._closed = True
+        self._make_backup()
+        self._file.close()
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self._file, name)
+
+    def __enter__(self) -> _BackupFile:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
+        self.close()
+
+    def __iter__(self) -> cabc.Iterator[t.AnyStr]:
+        return iter(self._file)
+
+
+def echo(
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+) -> t.IO[t.Any]:
+=======
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+    *,
+    backup: bool = False,
+) -> t.IO[t.Any]:
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+
+    .. versionadded:: 3.0
+    """
+=======
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+    :param backup: When ``atomic`` is enabled, copy the target's previous
+        contents to a ``.bak`` sibling before replacing it. Requires
+        ``atomic=True`` and a filename other than ``'-'``.
+
+    .. versionadded:: 3.0
+    """
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    if lazy:
+        return t.cast(
+            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+        )
+
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+=======
+    if backup:
+        if not atomic:
+            raise ValueError("backup=True requires atomic=True.")
+
+        if os.fspath(filename) == "-":
+            raise ValueError("backup=True is not supported for standard streams.")
+
+    if lazy:
+        lazy_file = _LazyFile(
+            filename, mode, encoding, errors, atomic=atomic, backup=backup
+        )
+        return t.cast("t.IO[t.Any]", lazy_file)
+
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if backup:
+        f = t.cast("t.IO[t.Any]", _BackupFile(f, os.fspath(filename)))
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+>>>>>>> REPLACE

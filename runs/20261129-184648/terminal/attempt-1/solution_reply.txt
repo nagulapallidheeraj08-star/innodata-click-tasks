@@ -1,0 +1,111 @@
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+_ansi_reset_all = "\033[0m"
+
+
+_HIDDEN_INPUT_MASK = "'***'"
+=======
+_ansi_reset_all = "\033[0m"
+_osc8_re = re.compile(r"\x1b\]8;[^\x1b]*\x1b\\")
+
+
+_HIDDEN_INPUT_MASK = "'***'"
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    reverse: bool | None = None,
+    strikethrough: bool | None = None,
+    reset: bool = True,
+) -> str:
+=======
+    reverse: bool | None = None,
+    strikethrough: bool | None = None,
+    reset: bool = True,
+    link: str | None = None,
+    link_id: str | None = None,
+) -> str:
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    :param reset: by default a reset-all code is added at the end of the
+                  string which means that styles do not carry over.  This
+                  can be disabled to compose styles.
+
+    .. versionchanged:: 8.5.0
+=======
+    :param reset: by default a reset-all code is added at the end of the
+                  string which means that styles do not carry over.  This
+                  can be disabled to compose styles.
+    :param link: if provided, the text is wrapped in an OSC 8 hyperlink
+                 pointing to this URL.
+    :param link_id: optional ID used to group hyperlinks together. Only
+                    valid when ``link`` is provided.
+
+    .. versionchanged:: 8.5.0
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    if not isinstance(text, str):
+        text = str(text)
+
+    bits = []
+=======
+    if link is None:
+        if link_id is not None:
+            raise ValueError(_("link_id requires link to be set."))
+    else:
+        if not isinstance(link, str) or not link:
+            raise ValueError(_("link must be a non-empty string."))
+
+        if any(ord(c) < 0x20 or ord(c) == 0x7F for c in link):
+            raise ValueError(_("link must not contain control characters."))
+
+        if link_id is not None:
+            if not isinstance(link_id, str) or not link_id:
+                raise ValueError(_("link_id must be a non-empty string."))
+
+            if any(
+                c in ":;" or ord(c) < 0x20 or ord(c) == 0x7F for c in link_id
+            ):
+                raise ValueError(
+                    _("link_id must not contain ':', ';', or control characters.")
+                )
+
+    if not isinstance(text, str):
+        text = str(text)
+
+    bits = []
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    bits.append(text)
+    if reset:
+        bits.append(_ansi_reset_all)
+    return "".join(bits)
+=======
+    bits.append(text)
+    if reset:
+        bits.append(_ansi_reset_all)
+    result = "".join(bits)
+
+    if link is not None:
+        params = f"id={link_id}" if link_id is not None else ""
+        result = f"\033]8;{params};{link}\033\\{result}\033]8;;\033\\"
+
+    return result
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    :param text: the text to remove style information from.
+    """
+    return strip_ansi(text)
+=======
+    :param text: the text to remove style information from.
+    """
+    return strip_ansi(_osc8_re.sub("", text))
+>>>>>>> REPLACE

@@ -1,0 +1,17 @@
+regression: 1 existing tests no longer pass:
+tests/test_imports.py::test_light_imports
+def test_light_imports():
+        c = subprocess.Popen(
+            [sys.executable, "-"], stdin=subprocess.PIPE, stdout=subprocess.PIPE
+        )
+        rv = c.communicate(IMPORT_TEST)[0]
+        rv = rv.decode("utf-8")
+        imported = json.loads(rv)
+    
+        for module in imported:
+            if module == "click" or module.startswith("click."):
+                continue
+>           assert module in ALLOWED_IMPORTS
+E           AssertionError: assert 'json' in {'__future__', 'abc', 'codecs', 'collections', 'collections.abc', 'configparser', ...}
+
+tests/test_imports.py:80: AssertionError

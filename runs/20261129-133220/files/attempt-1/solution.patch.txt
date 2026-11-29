@@ -1,0 +1,30 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..f09d712 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -385,6 +385,7 @@ def open_file(
+     errors: str | None = "strict",
+     lazy: bool = False,
+     atomic: bool = False,
++    make_dirs: bool = False,
+ ) -> t.IO[t.Any]:
+     """Open a file, with extra behavior to handle ``'-'`` to indicate
+     a standard stream, lazy open on write, and atomic write. Similar to
+@@ -411,9 +412,17 @@ def open_file(
+         early, then closed until it is read again.
+     :param atomic: Write to a temporary file and replace the given file
+         on close.
++    :param make_dirs: Create any missing parent directories before opening
++        the file for writing.
+ 
+     .. versionadded:: 3.0
+     """
++    if make_dirs and any(m in mode for m in "wax"):
++        parent = os.path.dirname(os.fspath(filename))
++
++        if parent:
++            os.makedirs(parent, exist_ok=True)
++
+     if lazy:
+         return t.cast(
+             "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)

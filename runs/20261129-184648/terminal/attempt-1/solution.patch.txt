@@ -1,0 +1,84 @@
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..5edf660 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -53,6 +53,7 @@ _ansi_colors = {
+     "bright_white": 97,
+ }
+ _ansi_reset_all = "\033[0m"
++_osc8_re = re.compile(r"\x1b\]8;[^\x1b]*\x1b\\")
+ 
+ 
+ _HIDDEN_INPUT_MASK = "'***'"
+@@ -651,6 +652,8 @@ def style(
+     reverse: bool | None = None,
+     strikethrough: bool | None = None,
+     reset: bool = True,
++    link: str | None = None,
++    link_id: str | None = None,
+ ) -> str:
+     """Styles a text with ANSI styles and returns the new string.  By
+     default the styling is self contained which means that at the end
+@@ -712,6 +715,10 @@ def style(
+     :param reset: by default a reset-all code is added at the end of the
+                   string which means that styles do not carry over.  This
+                   can be disabled to compose styles.
++    :param link: if provided, the text is wrapped in an OSC 8 hyperlink
++                 pointing to this URL.
++    :param link_id: optional ID used to group hyperlinks together. Only
++                    valid when ``link`` is provided.
+ 
+     .. versionchanged:: 8.5.0
+         All invalid color values raise :exc:`ValueError`. 256-color index
+@@ -732,6 +739,27 @@ def style(
+ 
+     .. versionadded:: 2.0
+     """
++    if link is None:
++        if link_id is not None:
++            raise ValueError(_("link_id requires link to be set."))
++    else:
++        if not isinstance(link, str) or not link:
++            raise ValueError(_("link must be a non-empty string."))
++
++        if any(ord(c) < 0x20 or ord(c) == 0x7F for c in link):
++            raise ValueError(_("link must not contain control characters."))
++
++        if link_id is not None:
++            if not isinstance(link_id, str) or not link_id:
++                raise ValueError(_("link_id must be a non-empty string."))
++
++            if any(
++                c in ":;" or ord(c) < 0x20 or ord(c) == 0x7F for c in link_id
++            ):
++                raise ValueError(
++                    _("link_id must not contain ':', ';', or control characters.")
++                )
++
+     if not isinstance(text, str):
+         text = str(text)
+ 
+@@ -762,7 +790,13 @@ def style(
+     bits.append(text)
+     if reset:
+         bits.append(_ansi_reset_all)
+-    return "".join(bits)
++    result = "".join(bits)
++
++    if link is not None:
++        params = f"id={link_id}" if link_id is not None else ""
++        result = f"\033]8;{params};{link}\033\\{result}\033]8;;\033\\"
++
++    return result
+ 
+ 
+ def unstyle(text: str) -> str:
+@@ -774,7 +808,7 @@ def unstyle(text: str) -> str:
+ 
+     :param text: the text to remove style information from.
+     """
+-    return strip_ansi(text)
++    return strip_ansi(_osc8_re.sub("", text))
+ 
+ 
+ def secho(

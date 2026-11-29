@@ -1,0 +1,259 @@
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+class _LazyFile:
+=======
+def _remove_created_directories(created: list[str]) -> None:
+    """Remove directories created for a failed open, deepest first.
+
+    Only empty directories are removed. Any errors are ignored so the
+    original exception can propagate unchanged.
+
+    :meta private:
+    """
+    for path in created:
+        try:
+            os.rmdir(path)
+        except OSError:
+            pass
+
+
+def _create_parent_directories(filename: str | os.PathLike[str]) -> list[str]:
+    """Create missing parent directories for a filename.
+
+    Returns the absolute paths of the directories that were missing, deepest
+    first, so they can be removed again if opening the file fails.
+
+    :meta private:
+    """
+    name = os.fspath(filename)
+
+    if name == "-":
+        return []
+
+    parent = os.path.dirname(os.path.abspath(name))
+
+    if not parent:
+        return []
+
+    missing: list[str] = []
+    current = parent
+
+    while current and not os.path.isdir(current):
+        missing.append(current)
+        next_current = os.path.dirname(current)
+
+        if next_current == current:
+            break
+
+        current = next_current
+
+    if missing:
+        try:
+            os.makedirs(parent, exist_ok=True)
+        except BaseException:
+            _remove_created_directories(missing)
+            raise
+
+    return missing
+
+
+def _should_create_parents(
+    filename: str | os.PathLike[str], mode: str
+) -> bool:
+    """Whether parent directories should be created for this open.
+
+    :meta private:
+    """
+    return os.fspath(filename) != "-" and any(c in mode for c in "wax")
+
+
+class _LazyFile:
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    name: str
+    mode: str
+    encoding: str | None
+    errors: str | None
+    atomic: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+
+    def __init__(
+        self,
+        filename: str | os.PathLike[str],
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        atomic: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+=======
+    name: str
+    mode: str
+    encoding: str | None
+    errors: str | None
+    atomic: bool
+    create_parents: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+
+    def __init__(
+        self,
+        filename: str | os.PathLike[str],
+        mode: str = "r",
+        encoding: str | None = None,
+        errors: str | None = "strict",
+        atomic: bool = False,
+        create_parents: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+        self.create_parents = create_parents
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    def open(self) -> t.IO[t.Any]:
+        """Opens the file if it's not yet open.  This call might fail with
+        a :exc:`FileError`.  Not handling this error will produce an error
+        that Click shows.
+        """
+        if self._f is not None:
+            return self._f
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        self._f = rv
+        return rv
+=======
+    def open(self) -> t.IO[t.Any]:
+        """Opens the file if it's not yet open.  This call might fail with
+        a :exc:`FileError`.  Not handling this error will produce an error
+        that Click shows.
+        """
+        if self._f is not None:
+            return self._f
+
+        created: list[str] = []
+
+        try:
+            if self.create_parents and _should_create_parents(
+                self.name, self.mode
+            ):
+                created = _create_parent_directories(self.name)
+
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            _remove_created_directories(created)
+            from .exceptions import FileError
+
+            error = FileError(self.name, hint=e.strerror)
+            error.hint = e.strerror
+            raise error from e
+        except BaseException:
+            _remove_created_directories(created)
+            raise
+
+        self._f = rv
+        return rv
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+) -> t.IO[t.Any]:
+=======
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+    *,
+    create_parents: bool = False,
+) -> t.IO[t.Any]:
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+
+    .. versionadded:: 3.0
+=======
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+    :param create_parents: Create missing parent directories when opening
+        the file for writing. This only applies when the mode contains
+        ``w``, ``a``, or ``x``. Directories created for a failed open are
+        removed again.
+
+    .. versionadded:: 3.0
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    if lazy:
+        return t.cast(
+            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+        )
+
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+=======
+    if lazy:
+        return t.cast(
+            "t.IO[t.Any]",
+            _LazyFile(
+                filename,
+                mode,
+                encoding,
+                errors,
+                atomic=atomic,
+                create_parents=create_parents,
+            ),
+        )
+
+    created: list[str] = []
+
+    try:
+        if create_parents and _should_create_parents(filename, mode):
+            created = _create_parent_directories(filename)
+
+        f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+    except BaseException:
+        _remove_created_directories(created)
+        raise
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+>>>>>>> REPLACE

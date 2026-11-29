@@ -1,0 +1,417 @@
+```python
+import io
+
+import click
+import pytest
+
+
+_USAGE_AND_TRY = (
+    "Usage: cli [OPTIONS]\n"
+    "Try 'cli --help' for help.\n"
+)
+
+
+class _FixedUsageCommand(click.Command):
+    def get_usage(self, ctx):
+        return "Usage: cli [OPTIONS]"
+
+
+def _make_ctx():
+    return click.Context(_FixedUsageCommand("cli"), info_name="cli")
+
+
+def _show(exc):
+    out = io.StringIO()
+    result = exc.show(file=out)
+    return result, out.getvalue()
+
+
+def test_r1_default_usage_error_rendering_is_unchanged():
+    ctx = _make_ctx()
+    exc = click.UsageError("bad", ctx)
+
+    assert exc.hint is None
+    assert exc.show_usage is True
+    assert exc.format_message() == "bad"
+    assert str(exc) == "bad"
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == _USAGE_AND_TRY + "Error: bad\n"
+
+
+def test_r2_hint_is_printed_after_usage_and_immediately_before_error():
+    ctx = _make_ctx()
+    hint = "Did you mean --bar?"
+    exc = click.UsageError("bad", ctx, hint=hint)
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == _USAGE_AND_TRY + f"Hint: {hint}\nError: bad\n"
+    assert output.count("Hint:") == 1
+
+
+def test_r2_hint_without_context_is_printed_before_error():
+    exc = click.UsageError("bad", hint="use --foo")
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == "Hint: use --foo\nError: bad\n"
+
+
+def test_r2_empty_hint_still_prints_hint_line():
+    ctx = _make_ctx()
+    exc = click.UsageError("bad", ctx, hint="")
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == _USAGE_AND_TRY + "Hint: \nError: bad\n"
+
+
+def test_r3_show_usage_false_omits_usage_and_automatic_help_hint():
+    ctx = _make_ctx()
+    exc = click.UsageError("bad", ctx, show_usage=False)
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == "Error: bad\n"
+    assert "Usage:" not in output
+    assert "Try " not in output
+
+
+def test_r3_show_usage_false_prints_custom_hint_before_error():
+    ctx = _make_ctx()
+    exc = click.UsageError("bad", ctx, hint="fix it", show_usage=False)
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == "Hint: fix it\nError: bad\n"
+    assert "Usage:" not in output
+    assert "Try " not in output
+
+
+def test_r3_show_usage_false_keeps_normal_formatted_error_line():
+    ctx = _make_ctx()
+    exc = click.BadParameter(
+        "bad", ctx, param_hint="--foo", hint="use --bar", show_usage=False
+    )
+
+    result, output = _show(exc)
+
+    assert result is None
+    assert output == "Hint: use --bar\nError: Invalid value for --foo: bad\n"
+
+
+def test_r4_all_error_classes_accept_and_store_new_keyword_options():
+    ctx = _make_ctx()
+    cases = [
+        click.UsageError(
+            "bad", ctx, hint="custom", show_usage=False
+        ),
+        click.BadParameter(
+            "bad", ctx, param_hint="--foo", hint="custom", show_usage=False
+        ),
+        click.MissingParameter(
+            "bad",
+            ctx,
+            param_hint="--foo",
+            param_type="option",
+            hint="custom",
+            show_usage=False,
+        ),
+        click.NoSuchOption(
+            "--foo", message="bad", ctx=ctx, hint="custom", show_usage=False
+        ),
+        click.NoSuchCommand(
+            "foo", message="bad", ctx=ctx, hint="custom", show_usage=False
+        ),
+        click.BadOptionUsage(
+            "--foo", "bad", ctx, hint="custom", show_usage=False
+        ),
+        click.BadArgumentUsage(
+            "bad", ctx, hint="custom", show_usage=False
+        ),
+    ]
+
+    for exc in cases:
+        assert exc.hint == "custom"
+        assert exc.show_usage is False
+
+
+def test_r4_defaults_and_existing_positional_rendering_are_unchanged():
+    ctx = _make_ctx()
+    excs = [
+        click.UsageError("bad", ctx),
+        click.BadParameter("bad", ctx, None, "--foo"),
+        click.MissingParameter("bad", ctx, None, "--foo", "option"),
+        click.NoSuchOption("--foo", "bad", None, ctx),
+        click.NoSuchCommand("foo", "bad", None, ctx),
+        click.BadOptionUsage("--foo", "bad", ctx),
+        click.BadArgumentUsage("bad", ctx),
+    ]
+
+    assert excs[1].param_hint == "--foo"
+    assert excs[2].param_type == "option"
+    assert excs[3].option_name == "--foo"
+    assert excs[4].command_name == "foo"
+    assert excs[5].option_name == "--foo"
+
+    for exc in excs:
+        assert exc.hint is None
+        assert exc.show_usage is True
+
+        result, output = _show(exc)
+
+        assert result is None
+        assert output == _USAGE_AND_TRY + f"Error: {exc.format_message()}\n"
+
+
+def test_r4_new_options_are_keyword_only():
+    ctx = _make_ctx()
+
+    with pytest.raises(TypeError):
+        click.UsageError("bad", ctx, "custom")
+
+    with pytest.raises(TypeError):
+        click.BadParameter("bad", ctx, None, None, "custom")
+
+    with pytest.raises(TypeError):
+        click.MissingParameter("bad", ctx, None, None, None, "custom")
+
+    with pytest.raises(TypeError):
+        click.NoSuchOption("--foo", "bad", None, ctx, "custom")
+
+    with pytest.raises(TypeError):
+        click.NoSuchCommand("foo", "bad", None, ctx, "custom")
+
+    with pytest.raises(TypeError):
+        click.BadOptionUsage("--foo", "bad", ctx, "custom")
+
+    with pytest.raises(TypeError):
+        click.BadArgumentUsage("bad", ctx, "custom")
+
+
+def test_r5_format_message_and_str_ignore_hint_and_show_usage():
+    ctx = _make_ctx()
+    cases = [
+        (lambda **kw: click.UsageError("bad", ctx, **kw), "bad"),
+        (
+            lambda **kw: click.BadParameter(
+                "bad", ctx, param_hint="--foo", **kw
+            ),
+            "Invalid value for --foo: bad",
+        ),
+        (
+            lambda **kw: click.MissingParameter(
+                "bad",
+                ctx,
+                param_hint="--foo",
+                param_type="option",
+                **kw,
+            ),
+            "Missing option --foo. bad",
+        ),
+        (
+            lambda **kw: click.NoSuchOption("--foo", "bad", ctx=ctx, **kw),
+            "bad",
+        ),
+        (
+            lambda **kw: click.NoSuchCommand("foo", "bad", ctx=ctx, **kw),
+            "bad",
+        ),
+        (
+            lambda **kw: click.BadOptionUsage("--foo", "bad", ctx, **kw),
+            "bad",
+        ),
+        (
+            lambda **kw: click.BadArgumentUsage("bad", ctx, **kw),
+            "bad",
+        ),
+    ]
+
+    for factory, expected in cases:
+        plain = factory()
+        custom = factory(hint="CUSTOM HINT", show_usage=False)
+
+        assert plain.format_message() == expected
+        assert custom.format_message() == expected
+        assert custom.format_message() == plain.format_message()
+
+        assert str(custom) == str(plain)
+        assert str(custom) == "bad"
+        assert custom.message == "bad"
+
+        assert "CUSTOM HINT" not in custom.format_message()
+        assert "CUSTOM HINT" not in str(custom)
+
+
+def test_r6_noargs_is_help_error_remains_unchanged():
+
+```python
+import io
+
+import click
+import pytest
+
+
+P = "Usage: cli [OPTIONS]\nTry 'cli --help' for help.\n"
+
+
+class C(click.Command):
+    def get_usage(self, ctx):
+        return "Usage: cli [OPTIONS]"
+
+
+def make_ctx():
+    return click.Context(C("cli"), info_name="cli")
+
+
+def show(exc):
+    out = io.StringIO()
+    result = exc.show(file=out)
+    return result, out.getvalue()
+
+
+def errors(ctx, **kwargs):
+    return [
+        click.UsageError("bad", ctx, **kwargs),
+        click.BadParameter("bad", ctx, None, "--foo", **kwargs),
+        click.MissingParameter("bad", ctx, None, "--foo", "option", **kwargs),
+        click.NoSuchOption("--foo", "bad", None, ctx, **kwargs),
+        click.NoSuchCommand("foo", "bad", None, ctx, **kwargs),
+        click.BadOptionUsage("--foo", "bad", ctx, **kwargs),
+        click.BadArgumentUsage("bad", ctx, **kwargs),
+    ]
+
+
+def test_r1_default_usage_error_rendering_is_unchanged():
+    exc = click.UsageError("bad", make_ctx())
+    assert exc.hint is None
+    assert exc.show_usage is True
+    assert exc.format_message() == str(exc) == "bad"
+    result, output = show(exc)
+    assert result is None
+    assert output == P + "Error: bad\n"
+
+
+def test_r2_hint_is_placed_after_usage_and_before_error():
+    ctx = make_ctx()
+    cases = [
+        (click.UsageError("bad", ctx, hint="hint text"), P + "Hint: hint text\nError: bad\n"),
+        (click.UsageError("bad", hint="no ctx"), "Hint: no ctx\nError: bad\n"),
+        (click.UsageError("bad", ctx, hint=""), P + "Hint: \nError: bad\n"),
+    ]
+    for exc, expected in cases:
+        result, output = show(exc)
+        assert result is None
+        assert output == expected
+
+
+def test_r3_show_usage_false_omits_usage_and_help_hint():
+    ctx = make_ctx()
+    cases = [
+        (click.UsageError("bad", ctx, show_usage=False), "Error: bad\n"),
+        (click.UsageError("bad", ctx, hint="fix", show_usage=False), "Hint: fix\nError: bad\n"),
+        (
+            click.BadParameter("bad", ctx, param_hint="--foo", hint="fix", show_usage=False),
+            "Hint: fix\nError: Invalid value for --foo: bad\n",
+        ),
+    ]
+    for exc, expected in cases:
+        result, output = show(exc)
+        assert result is None
+        assert output == expected
+        assert "Usage:" not in output
+        assert "Try " not in output
+
+
+def test_r4_all_error_classes_accept_and_store_new_keyword_options():
+    for exc in errors(make_ctx(), hint="custom", show_usage=False):
+        assert exc.hint == "custom"
+        assert exc.show_usage is False
+
+
+def test_r4_defaults_and_existing_positional_rendering_are_unchanged():
+    ctx = make_ctx()
+    excs = errors(ctx)
+    assert excs[1].param_hint == "--foo"
+    assert excs[2].param_type == "option"
+    assert excs[3].option_name == "--foo"
+    assert excs[4].command_name == "foo"
+    assert excs[5].option_name == "--foo"
+    for exc in excs:
+        assert exc.hint is None
+        assert exc.show_usage is True
+        result, output = show(exc)
+        assert result is None
+        assert output == P + f"Error: {exc.format_message()}\n"
+
+
+def test_r4_new_options_are_keyword_only():
+    ctx = make_ctx()
+    calls = [
+        lambda: click.UsageError("bad", ctx, "custom"),
+        lambda: click.BadParameter("bad", ctx, None, None, "custom"),
+        lambda: click.MissingParameter("bad", ctx, None, None, None, "custom"),
+        lambda: click.NoSuchOption("--foo", "bad", None, ctx, "custom"),
+        lambda: click.NoSuchCommand("foo", "bad", None, ctx, "custom"),
+        lambda: click.BadOptionUsage("--foo", "bad", ctx, "custom"),
+        lambda: click.BadArgumentUsage("bad", ctx, "custom"),
+    ]
+    for call in calls:
+        with pytest.raises(TypeError):
+            call()
+
+
+def test_r5_format_message_and_str_ignore_hint_and_show_usage():
+    ctx = make_ctx()
+    cases = [
+        (lambda **kw: click.UsageError("bad", ctx, **kw), "bad"),
+        (lambda **kw: click.BadParameter("bad", ctx, param_hint="--foo", **kw), "Invalid value for --foo: bad"),
+        (
+            lambda **kw: click.MissingParameter(
+                "bad", ctx, param_hint="--foo", param_type="option", **kw
+            ),
+            "Missing option --foo. bad",
+        ),
+        (lambda **kw: click.NoSuchOption("--foo", "bad", ctx=ctx, **kw), "bad"),
+        (lambda **kw: click.NoSuchCommand("foo", "bad", ctx=ctx, **kw), "bad"),
+        (lambda **kw: click.BadOptionUsage("--foo", "bad", ctx, **kw), "bad"),
+        (lambda **kw: click.BadArgumentUsage("bad", ctx, **kw), "bad"),
+    ]
+    for factory, expected in cases:
+        plain = factory()
+        custom = factory(hint="CUSTOM HINT", show_usage=False)
+        assert plain.format_message() == custom.format_message() == expected
+        assert str(plain) == str(custom) == "bad"
+        assert custom.message == "bad"
+        assert "CUSTOM HINT" not in custom.format_message()
+        assert "CUSTOM HINT" not in str(custom)
+
+
+def test_r6_noargs_is_help_error_remains_unchanged():
+    ctx = make_ctx()
+    exc = click.NoArgsIsHelpError(ctx)
+    result, output = show(exc)
+    expected = io.StringIO()
+    click.echo(ctx.get_help(), file=expected, err=True, color=ctx.color)
+    assert result is None
+    assert output == expected.getvalue()
+    assert "Error:" not in output
+    assert "Hint:" not in output
+    with pytest.raises(TypeError):
+        click.NoArgsIsHelpError(ctx, hint="custom")
+    with pytest.raises(TypeError):
+        click.NoArgsIsHelpError(ctx, show_usage=False)
+
+    # Control: the new options belong to UsageError, not NoArgsIsHelpError.
+    regular = click.UsageError("bad", ctx, hint="custom", show_usage=False)
+    assert regular.hint == "custom"
+    assert regular.show_usage is False
+```

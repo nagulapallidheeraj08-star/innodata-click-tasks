@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 16 items
+
+../tests/test_feature_atomic_open_file_backup.py::test_r1_atomic_backup_preserves_previous_contents PASSED [  6%]
+../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_uses_target_contents_at_close PASSED [ 12%]
+../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_only_on_first_close PASSED [ 18%]
+../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_copy_failure_raises_oserror PASSED [ 25%]
+../tests/test_feature_atomic_open_file_backup.py::test_r2_missing_target_creates_no_backup PASSED [ 31%]
+../tests/test_feature_atomic_open_file_backup.py::test_r2_missing_target_leaves_existing_backup_unchanged PASSED [ 37%]
+../tests/test_feature_atomic_open_file_backup.py::test_r2_target_deleted_before_close_creates_no_backup PASSED [ 43%]
+../tests/test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_leaves_existing_target_unchanged PASSED [ 50%]
+../tests/test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_does_not_create_target PASSED [ 56%]
+../tests/test_feature_atomic_open_file_backup.py::test_r3_standard_stream_with_backup_raises_value_error PASSED [ 62%]
+../tests/test_feature_atomic_open_file_backup.py::test_r4_lazy_backup_deferred_until_close PASSED [ 68%]
+../tests/test_feature_atomic_open_file_backup.py::test_r4_unopened_lazy_file_creates_no_backup PASSED [ 75%]
+../tests/test_feature_atomic_open_file_backup.py::test_r5_atomic_without_backup_creates_no_backup PASSED [ 81%]
+../tests/test_feature_atomic_open_file_backup.py::test_r5_atomic_without_backup_leaves_existing_backup_unchanged PASSED [ 87%]
+../tests/test_feature_atomic_open_file_backup.py::test_r6_plain_write_without_backup_creates_no_backup PASSED [ 93%]
+../tests/test_feature_atomic_open_file_backup.py::test_r6_plain_write_without_backup_leaves_existing_backup_unchanged PASSED [100%]
+
+============================== 16 passed in 0.06s ==============================

@@ -1,0 +1,232 @@
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    ctx: Context | None
+    cmd: t.Final[Command | None]
+
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+=======
+    ctx: Context | None
+    cmd: t.Final[Command | None]
+    hint: str | None
+    show_usage: bool
+
+    def __init__(
+        self,
+        message: str,
+        ctx: Context | None = None,
+        *,
+        hint: str | None = None,
+        show_usage: bool = True,
+    ) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+        self.hint = hint
+        self.show_usage = show_usage
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+        color = None
+        hint = ""
+        if (
+            self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            help_names = self.ctx.command.get_help_option_names(self.ctx)
+            # Pick the longest name (like ``--help`` over ``-h``) for
+            # readability in error messages.
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path,
+                option=max(help_names, key=len),
+            )
+            hint = f"{hint}\n"
+        if self.ctx is not None:
+            color = self.ctx.color
+            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=color,
+        )
+=======
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+        color = None
+        hint = ""
+        if self.ctx is not None:
+            color = self.ctx.color
+        if (
+            self.show_usage
+            and self.ctx is not None
+            and self.ctx.command.get_help_option(self.ctx) is not None
+        ):
+            help_names = self.ctx.command.get_help_option_names(self.ctx)
+            # Pick the longest name (like ``--help`` over ``-h``) for
+            # readability in error messages.
+            hint = _("Try '{command} {option}' for help.").format(
+                command=self.ctx.command_path,
+                option=max(help_names, key=len),
+            )
+            hint = f"{hint}\n"
+        if self.show_usage and self.ctx is not None:
+            echo(f"{self.ctx.get_usage()}\n{hint}", file=file, color=color)
+        if self.hint is not None:
+            echo(_("Hint: {hint}").format(hint=self.hint), file=file, color=color)
+        echo(
+            _("Error: {message}").format(message=self.format_message()),
+            file=file,
+            color=color,
+        )
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        message: str,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+    ) -> None:
+        super().__init__(message, ctx)
+        self.param = param
+        self.param_hint = param_hint
+=======
+    def __init__(
+        self,
+        message: str,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+        *,
+        hint: str | None = None,
+        show_usage: bool = True,
+    ) -> None:
+        super().__init__(message, ctx, hint=hint, show_usage=show_usage)
+        self.param = param
+        self.param_hint = param_hint
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        message: str | None = None,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+        param_type: str | None = None,
+    ) -> None:
+        super().__init__(message or "", ctx, param, param_hint)
+        self.param_type = param_type
+=======
+    def __init__(
+        self,
+        message: str | None = None,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+        param_type: str | None = None,
+        *,
+        hint: str | None = None,
+        show_usage: bool = True,
+    ) -> None:
+        super().__init__(
+            message or "",
+            ctx,
+            param,
+            param_hint,
+            hint=hint,
+            show_usage=show_usage,
+        )
+        self.param_type = param_type
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such option {name!r}.").format(name=option_name)
+
+        super().__init__(message, ctx)
+=======
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+        *,
+        hint: str | None = None,
+        show_usage: bool = True,
+    ) -> None:
+        if message is None:
+            message = _("No such option {name!r}.").format(name=option_name)
+
+        super().__init__(message, ctx, hint=hint, show_usage=show_usage)
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        command_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such command {name!r}.").format(name=command_name)
+
+        super().__init__(message, ctx)
+=======
+    def __init__(
+        self,
+        command_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+        *,
+        hint: str | None = None,
+        show_usage: bool = True,
+    ) -> None:
+        if message is None:
+            message = _("No such command {name!r}.").format(name=command_name)
+
+        super().__init__(message, ctx, hint=hint, show_usage=show_usage)
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def __init__(
+        self, option_name: str, message: str, ctx: Context | None = None
+    ) -> None:
+        super().__init__(message, ctx)
+        self.option_name = option_name
+=======
+    def __init__(
+        self,
+        option_name: str,
+        message: str,
+        ctx: Context | None = None,
+        *,
+        hint: str | None = None,
+        show_usage: bool = True,
+    ) -> None:
+        super().__init__(message, ctx, hint=hint, show_usage=show_usage)
+        self.option_name = option_name
+>>>>>>> REPLACE

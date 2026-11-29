@@ -1,0 +1,148 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..65ebd29 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -3,6 +3,7 @@ from __future__ import annotations
+ import collections.abc as cabc
+ import os
+ import re
++import shutil
+ import sys
+ import typing as t
+ from functools import update_wrapper
+@@ -100,6 +101,52 @@ def _make_default_short_help(help: str, max_length: int = 45) -> str:
+     return textwrap.shorten(text, max_length, placeholder="...", break_on_hyphens=False)
+ 
+ 
++class _BackupFile:
++    """Copy the destination to a ``.bak`` file before closing an atomic file.
++
++    :meta private:
++    """
++
++    _file: t.IO[t.Any]
++    _filename: str
++    _closed: bool
++
++    def __init__(self, file: t.IO[t.Any], filename: str) -> None:
++        self._file = file
++        self._filename = filename
++        self._closed = False
++
++    def __getattr__(self, name: str) -> t.Any:
++        return getattr(self._file, name)
++
++    def __enter__(self) -> _BackupFile:
++        return self
++
++    def __exit__(
++        self,
++        exc_type: type[BaseException] | None,
++        exc_value: BaseException | None,
++        tb: TracebackType | None,
++    ) -> None:
++        self.close()
++
++    def __repr__(self) -> str:
++        return repr(self._file)
++
++    def __iter__(self) -> cabc.Iterator[t.AnyStr]:
++        return iter(self._file)
++
++    def close(self) -> None:
++        if self._closed:
++            return
++
++        if os.path.exists(self._filename):
++            shutil.copyfile(self._filename, self._filename + ".bak")
++
++        self._closed = True
++        self._file.close()
++
++
+ class _LazyFile:
+     """A lazy file works like a regular file but it does not fully open
+     the file but it does perform some basic checks early to see if the
+@@ -114,6 +161,7 @@ class _LazyFile:
+     encoding: str | None
+     errors: str | None
+     atomic: bool
++    backup: bool
+     _f: t.IO[t.Any] | None
+     should_close: bool
+ 
+@@ -124,12 +172,14 @@ class _LazyFile:
+         encoding: str | None = None,
+         errors: str | None = "strict",
+         atomic: bool = False,
++        backup: bool = False,
+     ) -> None:
+         self.name = os.fspath(filename)
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.atomic = atomic
++        self.backup = backup
+ 
+         if self.name == "-":
+             self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+@@ -165,6 +215,8 @@ class _LazyFile:
+             from .exceptions import FileError
+ 
+             raise FileError(self.name, hint=e.strerror) from e
++        if self.backup and self.should_close:
++            rv = t.cast("t.IO[t.Any]", _BackupFile(rv, self.name))
+         self._f = rv
+         return rv
+ 
+@@ -385,6 +437,8 @@ def open_file(
+     errors: str | None = "strict",
+     lazy: bool = False,
+     atomic: bool = False,
++    *,
++    backup: bool = False,
+ ) -> t.IO[t.Any]:
+     """Open a file, with extra behavior to handle ``'-'`` to indicate
+     a standard stream, lazy open on write, and atomic write. Similar to
+@@ -411,12 +465,30 @@ def open_file(
+         early, then closed until it is read again.
+     :param atomic: Write to a temporary file and replace the given file
+         on close.
++    :param backup: When ``atomic`` is enabled, copy the existing file to
++        ``filename + ".bak"`` before replacing it on close. Requires
++        ``atomic=True`` and a filename other than ``'-'``.
+ 
+     .. versionadded:: 3.0
+     """
++    if backup:
++        if not atomic:
++            raise ValueError("'backup' requires 'atomic=True'.")
++
++        if os.fspath(filename) == "-":
++            raise ValueError("'backup' cannot be used with '-'.")
++
+     if lazy:
+         return t.cast(
+-            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
++            "t.IO[t.Any]",
++            _LazyFile(
++                filename,
++                mode,
++                encoding,
++                errors,
++                atomic=atomic,
++                backup=backup,
++            ),
+         )
+ 
+     f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+@@ -424,6 +496,9 @@ def open_file(
+     if not should_close:
+         f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+ 
++    if backup:
++        f = t.cast("t.IO[t.Any]", _BackupFile(f, os.fspath(filename)))
++
+     return f
+ 
+ 

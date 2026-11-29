@@ -1,0 +1,36 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 28 items
+
+../tests/test_feature_duration_param_type.py::test_r1_convert_parses_string_and_passes_through_timedelta PASSED [  3%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1h 30m-expected0] PASSED [  7%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1H30M-expected1] PASSED [ 10%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[90m-expected2] PASSED [ 14%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1w2d-expected3] PASSED [ 17%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1 h 30 m-expected4] PASSED [ 21%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1w2d3h4m5s6ms7us-expected5] PASSED [ 25%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1W2D3H4M5S6MS7US-expected6] PASSED [ 28%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[1.5h-expected0] PASSED [ 32%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[1.5 h-expected1] PASSED [ 35%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[250ms-expected2] PASSED [ 39%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[0.25s-expected3] PASSED [ 42%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[] PASSED [ 46%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10] PASSED [ 50%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10x] PASSED [ 53%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h garbage] PASSED [ 57%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h-30m] PASSED [ 60%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[-1h] PASSED [ 64%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1.5] PASSED [ 67%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30] PASSED [ 71%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h 30] PASSED [ 75%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h,30m] PASSED [ 78%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30m!] PASSED [ 82%]
+../tests/test_feature_duration_param_type.py::test_r5_get_metavar PASSED [ 85%]
+../tests/test_feature_duration_param_type.py::test_r5_repr PASSED        [ 89%]
+../tests/test_feature_duration_param_type.py::test_r5_to_info_dict PASSED [ 92%]
+../tests/test_feature_duration_param_type.py::test_r5_name PASSED        [ 96%]
+../tests/test_feature_duration_param_type.py::test_r6_choice_behavior_unchanged PASSED [100%]
+
+============================== 28 passed in 0.10s ==============================

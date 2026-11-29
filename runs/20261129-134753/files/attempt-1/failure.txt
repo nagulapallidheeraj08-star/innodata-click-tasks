@@ -1,0 +1,4 @@
+feature_fail: test_feature_open_file_create_parents.py::test_r4_lazy_opening_oserror_is_fileerror_and_cleans_up
+E       AttributeError: 'FileError' object has no attribute 'hint'
+test_feature_open_file_create_parents.py::test_r4_lazy_parent_creation_oserror_is_fileerror_and_cleans_up
+E       AttributeError: 'FileError' object has no attribute 'hint'

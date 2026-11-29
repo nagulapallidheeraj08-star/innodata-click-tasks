@@ -1,0 +1,7 @@
+feature_fail: test_feature_structured_usage_error_reports.py::test_r2_error_codes
+E       AttributeError: NoArgsIsHelpError
+test_feature_structured_usage_error_reports.py::test_r3_bad_argument_and_no_args_specific_fields
+E       AttributeError: NoArgsIsHelpError
+test_feature_structured_usage_error_reports.py::test_r3_no_such_option
+E       assert [] is None
+E        +  where [] = NoSuchOption("No such option '--zzzz'.").possibilities

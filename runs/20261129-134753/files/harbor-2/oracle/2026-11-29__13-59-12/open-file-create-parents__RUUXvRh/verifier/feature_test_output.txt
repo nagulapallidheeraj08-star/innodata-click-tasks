@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 30 items
+
+../tests/test_feature_open_file_create_parents.py::test_r1_default_and_explicit_false_do_not_create_parents PASSED [  3%]
+../tests/test_feature_open_file_create_parents.py::test_r1_create_parents_is_keyword_only PASSED [  6%]
+../tests/test_feature_open_file_create_parents.py::test_r1_false_preserves_return_type_and_write_behavior PASSED [ 10%]
+../tests/test_feature_open_file_create_parents.py::test_r1_false_preserves_lazy_and_atomic_behavior PASSED [ 13%]
+../tests/test_feature_open_file_create_parents.py::test_r2_creates_all_missing_parents_recursively PASSED [ 16%]
+../tests/test_feature_open_file_create_parents.py::test_r2_lazy_defers_parent_creation_until_first_access PASSED [ 20%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[a] PASSED [ 23%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[x] PASSED [ 26%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[w+] PASSED [ 30%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[a+] PASSED [ 33%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[x+] PASSED [ 36%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[wb] PASSED [ 40%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[ab] PASSED [ 43%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[xb] PASSED [ 46%]
+../tests/test_feature_open_file_create_parents.py::test_r3_existing_parent_is_untouched PASSED [ 50%]
+../tests/test_feature_open_file_create_parents.py::test_r3_plain_filename_creates_no_directory PASSED [ 53%]
+../tests/test_feature_open_file_create_parents.py::test_r3_dash_with_create_parents_has_no_effect PASSED [ 56%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[r] PASSED [ 60%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[rb] PASSED [ 63%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[r+] PASSED [ 66%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[rb+] PASSED [ 70%]
+../tests/test_feature_open_file_create_parents.py::test_r4_parent_creation_failure_removes_created_directories PASSED [ 73%]
+../tests/test_feature_open_file_create_parents.py::test_r4_opening_failure_removes_created_directories PASSED [ 76%]
+../tests/test_feature_open_file_create_parents.py::test_r4_cleanup_removes_directories_deepest_first PASSED [ 80%]
+../tests/test_feature_open_file_create_parents.py::test_r4_cleanup_keeps_nonempty_created_directories PASSED [ 83%]
+../tests/test_feature_open_file_create_parents.py::test_r4_lazy_parent_creation_oserror_is_fileerror_and_cleans_up PASSED [ 86%]
+../tests/test_feature_open_file_create_parents.py::test_r4_lazy_opening_oserror_is_fileerror_and_cleans_up PASSED [ 90%]
+../tests/test_feature_open_file_create_parents.py::test_r4_lazy_non_oserror_propagates_unchanged_and_cleans_up PASSED [ 93%]
+../tests/test_feature_open_file_create_parents.py::test_r5_binary_success_returns_file_like_object PASSED [ 96%]
+../tests/test_feature_open_file_create_parents.py::test_r5_atomic_write_creates_parents_and_replaces_target PASSED [100%]
+
+============================== 30 passed in 0.10s ==============================

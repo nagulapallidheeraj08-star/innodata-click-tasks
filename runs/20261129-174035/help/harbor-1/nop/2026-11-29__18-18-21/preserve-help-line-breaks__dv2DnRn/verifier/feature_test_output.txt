@@ -1,0 +1,80 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 12 items
+
+../tests/test_feature_preserve_help_line_breaks.py::test_r1_preserve_line_breaks_formatter_option_changes_write_text FAILED [  8%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_wraps_each_source_line_independently FAILED [ 16%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_indents_every_wrapped_line FAILED [ 25%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_keeps_raw_blocks_unwrapped FAILED [ 33%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r3_preserve_line_breaks_keeps_blank_lines_as_paragraph_breaks FAILED [ 41%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_command_help_and_epilog_preserve_manual_line_breaks FAILED [ 50%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_group_sections_keep_existing_layout FAILED [ 58%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_context_preserve_line_breaks_resolves_and_inherits FAILED [ 66%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r4_make_formatter_passes_keyword_only_when_enabled FAILED [ 75%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r5_to_info_dict_has_no_preserve_line_breaks_key PASSED [ 83%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r5_default_help_formatter_text_and_write_dl_are_unchanged PASSED [ 91%]
+../tests/test_feature_preserve_help_line_breaks.py::test_r5_default_command_help_is_unchanged PASSED [100%]
+
+=================================== FAILURES ===================================
+_______ test_r1_preserve_line_breaks_formatter_option_changes_write_text _______
+/tests/test_feature_preserve_help_line_breaks.py:5: in test_r1_preserve_line_breaks_formatter_option_changes_write_text
+    formatter = click.HelpFormatter(width=40, preserve_line_breaks=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+______ test_r2_preserve_line_breaks_wraps_each_source_line_independently _______
+/tests/test_feature_preserve_help_line_breaks.py:24: in test_r2_preserve_line_breaks_wraps_each_source_line_independently
+    formatter = click.HelpFormatter(width=20, preserve_line_breaks=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+___________ test_r2_preserve_line_breaks_indents_every_wrapped_line ____________
+/tests/test_feature_preserve_help_line_breaks.py:30: in test_r2_preserve_line_breaks_indents_every_wrapped_line
+    formatter = click.HelpFormatter(width=20, preserve_line_breaks=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+___________ test_r2_preserve_line_breaks_keeps_raw_blocks_unwrapped ____________
+/tests/test_feature_preserve_help_line_breaks.py:37: in test_r2_preserve_line_breaks_keeps_raw_blocks_unwrapped
+    formatter = click.HelpFormatter(width=20, preserve_line_breaks=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+______ test_r3_preserve_line_breaks_keeps_blank_lines_as_paragraph_breaks ______
+/tests/test_feature_preserve_help_line_breaks.py:49: in test_r3_preserve_line_breaks_keeps_blank_lines_as_paragraph_breaks
+    formatter = click.HelpFormatter(width=40, preserve_line_breaks=True)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+_________ test_r4_command_help_and_epilog_preserve_manual_line_breaks __________
+/tests/test_feature_preserve_help_line_breaks.py:71: in test_r4_command_help_and_epilog_preserve_manual_line_breaks
+    ctx = cmd.make_context("cli", [])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+_________________ test_r4_group_sections_keep_existing_layout __________________
+/tests/test_feature_preserve_help_line_breaks.py:103: in test_r4_group_sections_keep_existing_layout
+    ctx = cli.make_context("cli", ["run"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src/click/core.py:1361: in make_context
+    ctx = self.context_class(self, info_name=info_name, parent=parent, **extra)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: Context.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+__________ test_r4_context_preserve_line_breaks_resolves_and_inherits __________
+/tests/test_feature_preserve_help_line_breaks.py:126: in test_r4_context_preserve_line_breaks_resolves_and_inherits
+    parent = click.Context(
+E   TypeError: Context.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+___________ test_r4_make_formatter_passes_keyword_only_when_enabled ____________
+/tests/test_feature_preserve_help_line_breaks.py:173: in test_r4_make_formatter_passes_keyword_only_when_enabled
+    parent = click.Context(
+E   TypeError: Context.__init__() got an unexpected keyword argument 'preserve_line_breaks'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r1_preserve_line_breaks_formatter_option_changes_write_text
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_wraps_each_source_line_independently
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_indents_every_wrapped_line
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r2_preserve_line_breaks_keeps_raw_blocks_unwrapped
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r3_preserve_line_breaks_keeps_blank_lines_as_paragraph_breaks
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r4_command_help_and_epilog_preserve_manual_line_breaks
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r4_group_sections_keep_existing_layout
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r4_context_preserve_line_breaks_resolves_and_inherits
+FAILED ../tests/test_feature_preserve_help_line_breaks.py::test_r4_make_formatter_passes_keyword_only_when_enabled
+========================= 9 failed, 3 passed in 0.14s ==========================

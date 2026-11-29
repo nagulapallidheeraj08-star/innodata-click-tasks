@@ -1,0 +1,8 @@
+weak_tests: mutation score 0.42 is below 0.6. These deliberate faults were not detected:
+- remove line in: backup: bool
+- replace 'False' in: backup: bool = False,
+- remove line in: ``.bak`` file before the atomic replacement happens on close.
+- remove line in: :meta private:
+- remove line in: _file: t.IO[t.Any]
+- remove line in: _path: str
+- remove line in: _closed: bool

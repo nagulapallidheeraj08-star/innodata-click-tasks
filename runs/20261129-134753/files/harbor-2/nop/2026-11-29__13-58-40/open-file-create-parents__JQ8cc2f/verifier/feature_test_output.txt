@@ -1,0 +1,205 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 30 items
+
+../tests/test_feature_open_file_create_parents.py::test_r1_default_and_explicit_false_do_not_create_parents FAILED [  3%]
+../tests/test_feature_open_file_create_parents.py::test_r1_create_parents_is_keyword_only PASSED [  6%]
+../tests/test_feature_open_file_create_parents.py::test_r1_false_preserves_return_type_and_write_behavior FAILED [ 10%]
+../tests/test_feature_open_file_create_parents.py::test_r1_false_preserves_lazy_and_atomic_behavior FAILED [ 13%]
+../tests/test_feature_open_file_create_parents.py::test_r2_creates_all_missing_parents_recursively FAILED [ 16%]
+../tests/test_feature_open_file_create_parents.py::test_r2_lazy_defers_parent_creation_until_first_access FAILED [ 20%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[a] FAILED [ 23%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[x] FAILED [ 26%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[w+] FAILED [ 30%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[a+] FAILED [ 33%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[x+] FAILED [ 36%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[wb] FAILED [ 40%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[ab] FAILED [ 43%]
+../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[xb] FAILED [ 46%]
+../tests/test_feature_open_file_create_parents.py::test_r3_existing_parent_is_untouched FAILED [ 50%]
+../tests/test_feature_open_file_create_parents.py::test_r3_plain_filename_creates_no_directory FAILED [ 53%]
+../tests/test_feature_open_file_create_parents.py::test_r3_dash_with_create_parents_has_no_effect FAILED [ 56%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[r] FAILED [ 60%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[rb] FAILED [ 63%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[r+] FAILED [ 66%]
+../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[rb+] FAILED [ 70%]
+../tests/test_feature_open_file_create_parents.py::test_r4_parent_creation_failure_removes_created_directories FAILED [ 73%]
+../tests/test_feature_open_file_create_parents.py::test_r4_opening_failure_removes_created_directories FAILED [ 76%]
+../tests/test_feature_open_file_create_parents.py::test_r4_cleanup_removes_directories_deepest_first FAILED [ 80%]
+../tests/test_feature_open_file_create_parents.py::test_r4_cleanup_keeps_nonempty_created_directories FAILED [ 83%]
+../tests/test_feature_open_file_create_parents.py::test_r4_lazy_parent_creation_oserror_is_fileerror_and_cleans_up FAILED [ 86%]
+../tests/test_feature_open_file_create_parents.py::test_r4_lazy_opening_oserror_is_fileerror_and_cleans_up FAILED [ 90%]
+../tests/test_feature_open_file_create_parents.py::test_r4_lazy_non_oserror_propagates_unchanged_and_cleans_up FAILED [ 93%]
+../tests/test_feature_open_file_create_parents.py::test_r5_binary_success_returns_file_like_object FAILED [ 96%]
+../tests/test_feature_open_file_create_parents.py::test_r5_atomic_write_creates_parents_and_replaces_target FAILED [100%]
+
+=================================== FAILURES ===================================
+___________ test_r1_default_and_explicit_false_do_not_create_parents ___________
+/tests/test_feature_open_file_create_parents.py:17: in test_r1_default_and_explicit_false_do_not_create_parents
+    click.utils.open_file(explicit_path, "w", create_parents=False)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+____________ test_r1_false_preserves_return_type_and_write_behavior ____________
+/tests/test_feature_open_file_create_parents.py:30: in test_r1_false_preserves_return_type_and_write_behavior
+    f = click.utils.open_file(path, "w", create_parents=False)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_______________ test_r1_false_preserves_lazy_and_atomic_behavior _______________
+/tests/test_feature_open_file_create_parents.py:39: in test_r1_false_preserves_lazy_and_atomic_behavior
+    lazy = click.utils.open_file(lazy_path, "w", lazy=True, create_parents=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_______________ test_r2_creates_all_missing_parents_recursively ________________
+/tests/test_feature_open_file_create_parents.py:56: in test_r2_creates_all_missing_parents_recursively
+    with click.utils.open_file(path, "w", create_parents=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+____________ test_r2_lazy_defers_parent_creation_until_first_access ____________
+/tests/test_feature_open_file_create_parents.py:66: in test_r2_lazy_defers_parent_creation_until_first_access
+    f = click.utils.open_file(path, "w", lazy=True, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[a] ______________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[x] ______________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[w+] _____________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[a+] _____________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[x+] _____________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[wb] _____________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[ab] _____________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r2_modes_containing_w_a_or_x_create_parents[xb] _____________
+/tests/test_feature_open_file_create_parents.py:78: in test_r2_modes_containing_w_a_or_x_create_parents
+    f = click.utils.open_file(path, mode, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________________ test_r3_existing_parent_is_untouched _____________________
+/tests/test_feature_open_file_create_parents.py:99: in test_r3_existing_parent_is_untouched
+    with click.utils.open_file(path, "w", create_parents=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_________________ test_r3_plain_filename_creates_no_directory __________________
+/tests/test_feature_open_file_create_parents.py:108: in test_r3_plain_filename_creates_no_directory
+    with click.utils.open_file("plain.txt", "w", create_parents=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+________________ test_r3_dash_with_create_parents_has_no_effect ________________
+/tests/test_feature_open_file_create_parents.py:116: in test_r3_dash_with_create_parents_has_no_effect
+    with click.utils.open_file("-", "w", create_parents=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+________ test_r3_read_only_or_non_write_modes_do_not_create_parents[r] _________
+/tests/test_feature_open_file_create_parents.py:126: in test_r3_read_only_or_non_write_modes_do_not_create_parents
+    click.utils.open_file(path, mode, create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+________ test_r3_read_only_or_non_write_modes_do_not_create_parents[rb] ________
+/tests/test_feature_open_file_create_parents.py:126: in test_r3_read_only_or_non_write_modes_do_not_create_parents
+    click.utils.open_file(path, mode, create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+________ test_r3_read_only_or_non_write_modes_do_not_create_parents[r+] ________
+/tests/test_feature_open_file_create_parents.py:126: in test_r3_read_only_or_non_write_modes_do_not_create_parents
+    click.utils.open_file(path, mode, create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_______ test_r3_read_only_or_non_write_modes_do_not_create_parents[rb+] ________
+/tests/test_feature_open_file_create_parents.py:126: in test_r3_read_only_or_non_write_modes_do_not_create_parents
+    click.utils.open_file(path, mode, create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_________ test_r4_parent_creation_failure_removes_created_directories __________
+/tests/test_feature_open_file_create_parents.py:133: in test_r4_parent_creation_failure_removes_created_directories
+    click.utils.open_file(path, "w", create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_____________ test_r4_opening_failure_removes_created_directories ______________
+/tests/test_feature_open_file_create_parents.py:140: in test_r4_opening_failure_removes_created_directories
+    click.utils.open_file(path, "w", create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+______________ test_r4_cleanup_removes_directories_deepest_first _______________
+/tests/test_feature_open_file_create_parents.py:151: in test_r4_cleanup_removes_directories_deepest_first
+    click.utils.open_file(path, "w", create_parents=True)
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+______________ test_r4_cleanup_keeps_nonempty_created_directories ______________
+/tests/test_feature_open_file_create_parents.py:160: in test_r4_cleanup_keeps_nonempty_created_directories
+    click.utils.open_file(
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_______ test_r4_lazy_parent_creation_oserror_is_fileerror_and_cleans_up ________
+/tests/test_feature_open_file_create_parents.py:174: in test_r4_lazy_parent_creation_oserror_is_fileerror_and_cleans_up
+    f = click.utils.open_file(path, "w", lazy=True, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+___________ test_r4_lazy_opening_oserror_is_fileerror_and_cleans_up ____________
+/tests/test_feature_open_file_create_parents.py:187: in test_r4_lazy_opening_oserror_is_fileerror_and_cleans_up
+    f = click.utils.open_file(path, "w", lazy=True, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_________ test_r4_lazy_non_oserror_propagates_unchanged_and_cleans_up __________
+/tests/test_feature_open_file_create_parents.py:200: in test_r4_lazy_non_oserror_propagates_unchanged_and_cleans_up
+    f = click.utils.open_file(path, "wz", lazy=True, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+_______________ test_r5_binary_success_returns_file_like_object ________________
+/tests/test_feature_open_file_create_parents.py:209: in test_r5_binary_success_returns_file_like_object
+    f = click.utils.open_file(path, "wb", create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+___________ test_r5_atomic_write_creates_parents_and_replaces_target ___________
+/tests/test_feature_open_file_create_parents.py:219: in test_r5_atomic_write_creates_parents_and_replaces_target
+    f = click.utils.open_file(path, "w", atomic=True, create_parents=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'create_parents'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r1_default_and_explicit_false_do_not_create_parents
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r1_false_preserves_return_type_and_write_behavior
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r1_false_preserves_lazy_and_atomic_behavior
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_creates_all_missing_parents_recursively
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_lazy_defers_parent_creation_until_first_access
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[a]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[x]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[w+]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[a+]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[x+]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[wb]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[ab]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r2_modes_containing_w_a_or_x_create_parents[xb]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_existing_parent_is_untouched
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_plain_filename_creates_no_directory
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_dash_with_create_parents_has_no_effect
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[r]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[rb]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[r+]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r3_read_only_or_non_write_modes_do_not_create_parents[rb+]
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_parent_creation_failure_removes_created_directories
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_opening_failure_removes_created_directories
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_cleanup_removes_directories_deepest_first
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_cleanup_keeps_nonempty_created_directories
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_lazy_parent_creation_oserror_is_fileerror_and_cleans_up
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_lazy_opening_oserror_is_fileerror_and_cleans_up
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r4_lazy_non_oserror_propagates_unchanged_and_cleans_up
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r5_binary_success_returns_file_like_object
+FAILED ../tests/test_feature_open_file_create_parents.py::test_r5_atomic_write_creates_parents_and_replaces_target
+========================= 29 failed, 1 passed in 0.20s =========================

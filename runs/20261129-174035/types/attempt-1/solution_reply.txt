@@ -1,0 +1,107 @@
+=== FILE src/click/types.py
+<<<<<<< SEARCH
+import os
+import stat
+import sys
+import typing as t
+import uuid
+from datetime import datetime
+from gettext import gettext as _
+=======
+import os
+import re
+import stat
+import sys
+import typing as t
+import uuid
+from datetime import datetime
+from datetime import timedelta
+from gettext import gettext as _
+>>>>>>> REPLACE
+
+=== FILE src/click/types.py
+<<<<<<< SEARCH
+    def __repr__(self) -> str:
+        return "DateTime"
+
+
+class _NumberParamTypeBase(
+=======
+    def __repr__(self) -> str:
+        return "DateTime"
+
+
+class Duration(ParamType[timedelta]):
+    """The Duration type converts human-readable duration strings into
+    :class:`datetime.timedelta` objects.
+
+    Durations are written as one or more ``<number><unit>`` tokens, which
+    are summed. Supported units are weeks (``w``), days (``d``), hours
+    (``h``), minutes (``m``), seconds (``s``), milliseconds (``ms``), and
+    microseconds (``us``). Unit letters are case-insensitive, and
+    quantities may be integers or decimal fractions. Whitespace is allowed
+    between a number and its unit and between tokens.
+
+    For example, ``1h30m``, ``1.5h``, ``90m``, and ``250ms`` are all valid.
+
+    .. versionadded:: 8.6.0
+    """
+
+    name = "duration"
+
+    _units: t.ClassVar[dict[str, float]] = {
+        "w": 604800.0,
+        "d": 86400.0,
+        "h": 3600.0,
+        "m": 60.0,
+        "s": 1.0,
+        "ms": 0.001,
+        "us": 0.000001,
+    }
+    _token_re: t.ClassVar[re.Pattern[str]] = re.compile(
+        r"(\d+(?:\.\d+)?)\s*(ms|us|w|d|h|m|s)", re.IGNORECASE
+    )
+
+    def get_metavar(self, param: Parameter, ctx: Context) -> str:
+        return "[<number><unit>...]"
+
+    def convert(
+        self,
+        value: str | timedelta,
+        param: Parameter | None,
+        ctx: Context | None,
+    ) -> timedelta:
+        if isinstance(value, timedelta):
+            return value
+
+        if isinstance(value, str):
+            text = value.strip()
+            total = 0.0
+            pos = 0
+            matched = False
+
+            for match in self._token_re.finditer(text):
+                if text[pos : match.start()].strip():
+                    break
+
+                number, unit = match.groups()
+                total += float(number) * self._units[unit.lower()]
+                pos = match.end()
+                matched = True
+
+            if matched and not text[pos:].strip():
+                return timedelta(seconds=total)
+
+        self.fail(
+            f"{value!r} is not a valid duration. Use <number><unit> with units "
+            "w, d, h, m, s, ms, us.",
+            param,
+            ctx,
+        )
+
+    def __repr__(self) -> str:
+        return "DURATION"
+
+
+class _NumberParamTypeBase(
+>>>>>>> REPLACE

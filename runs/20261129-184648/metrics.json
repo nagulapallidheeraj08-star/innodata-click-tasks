@@ -1,0 +1,11 @@
+{
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "requested": 3,
+  "accepted": 3,
+  "attempts": 7,
+  "rejected": 3,
+  "errors": 1,
+  "model_calls": 12,
+  "model_errors": 0,
+  "model_seconds": 1915
+}

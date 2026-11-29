@@ -1,0 +1,173 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 28 items
+
+../tests/test_feature_duration_param_type.py::test_r1_convert_parses_string_and_passes_through_timedelta FAILED [  3%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1h 30m-expected0] FAILED [  7%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1H30M-expected1] FAILED [ 10%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[90m-expected2] FAILED [ 14%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1w2d-expected3] FAILED [ 17%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1 h 30 m-expected4] FAILED [ 21%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1w2d3h4m5s6ms7us-expected5] FAILED [ 25%]
+../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1W2D3H4M5S6MS7US-expected6] FAILED [ 28%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[1.5h-expected0] FAILED [ 32%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[1.5 h-expected1] FAILED [ 35%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[250ms-expected2] FAILED [ 39%]
+../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[0.25s-expected3] FAILED [ 42%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[] FAILED [ 46%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10] FAILED [ 50%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10x] FAILED [ 53%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h garbage] FAILED [ 57%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h-30m] FAILED [ 60%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[-1h] FAILED [ 64%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1.5] FAILED [ 67%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30] FAILED [ 71%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h 30] FAILED [ 75%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h,30m] FAILED [ 78%]
+../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30m!] FAILED [ 82%]
+../tests/test_feature_duration_param_type.py::test_r5_get_metavar FAILED [ 85%]
+../tests/test_feature_duration_param_type.py::test_r5_repr FAILED        [ 89%]
+../tests/test_feature_duration_param_type.py::test_r5_to_info_dict FAILED [ 92%]
+../tests/test_feature_duration_param_type.py::test_r5_name FAILED        [ 96%]
+../tests/test_feature_duration_param_type.py::test_r6_choice_behavior_unchanged PASSED [100%]
+
+=================================== FAILURES ===================================
+__________ test_r1_convert_parses_string_and_passes_through_timedelta __________
+/tests/test_feature_duration_param_type.py:8: in test_r1_convert_parses_string_and_passes_through_timedelta
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+__________ test_r2_parses_and_sums_duration_tokens[1h 30m-expected0] ___________
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+___________ test_r2_parses_and_sums_duration_tokens[1H30M-expected1] ___________
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+____________ test_r2_parses_and_sums_duration_tokens[90m-expected2] ____________
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+___________ test_r2_parses_and_sums_duration_tokens[1w2d-expected3] ____________
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_________ test_r2_parses_and_sums_duration_tokens[1 h 30 m-expected4] __________
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_____ test_r2_parses_and_sums_duration_tokens[1w2d3h4m5s6ms7us-expected5] ______
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_____ test_r2_parses_and_sums_duration_tokens[1W2D3H4M5S6MS7US-expected6] ______
+/tests/test_feature_duration_param_type.py:57: in test_r2_parses_and_sums_duration_tokens
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+________ test_r3_parses_integer_and_decimal_quantities[1.5h-expected0] _________
+/tests/test_feature_duration_param_type.py:72: in test_r3_parses_integer_and_decimal_quantities
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+________ test_r3_parses_integer_and_decimal_quantities[1.5 h-expected1] ________
+/tests/test_feature_duration_param_type.py:72: in test_r3_parses_integer_and_decimal_quantities
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+________ test_r3_parses_integer_and_decimal_quantities[250ms-expected2] ________
+/tests/test_feature_duration_param_type.py:72: in test_r3_parses_integer_and_decimal_quantities
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+________ test_r3_parses_integer_and_decimal_quantities[0.25s-expected3] ________
+/tests/test_feature_duration_param_type.py:72: in test_r3_parses_integer_and_decimal_quantities
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_____ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[] _____
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+____ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10] ____
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+___ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10x] ____
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h garbage] _
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+__ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h-30m] __
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+___ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[-1h] ____
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+___ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1.5] ____
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+___ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30] ___
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+__ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h 30] ___
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+__ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h,30m] __
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+__ test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30m!] __
+/tests/test_feature_duration_param_type.py:94: in test_r4_malformed_duration_raises_bad_parameter_with_exact_message
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_____________________________ test_r5_get_metavar ______________________________
+/tests/test_feature_duration_param_type.py:114: in test_r5_get_metavar
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_________________________________ test_r5_repr _________________________________
+/tests/test_feature_duration_param_type.py:124: in test_r5_repr
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_____________________________ test_r5_to_info_dict _____________________________
+/tests/test_feature_duration_param_type.py:130: in test_r5_to_info_dict
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+_________________________________ test_r5_name _________________________________
+/tests/test_feature_duration_param_type.py:139: in test_r5_name
+    from click.types import Duration
+E   ImportError: cannot import name 'Duration' from 'click.types' (/click/src/click/types.py)
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_duration_param_type.py::test_r1_convert_parses_string_and_passes_through_timedelta
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1h 30m-expected0]
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1H30M-expected1]
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[90m-expected2]
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1w2d-expected3]
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1 h 30 m-expected4]
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1w2d3h4m5s6ms7us-expected5]
+FAILED ../tests/test_feature_duration_param_type.py::test_r2_parses_and_sums_duration_tokens[1W2D3H4M5S6MS7US-expected6]
+FAILED ../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[1.5h-expected0]
+FAILED ../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[1.5 h-expected1]
+FAILED ../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[250ms-expected2]
+FAILED ../tests/test_feature_duration_param_type.py::test_r3_parses_integer_and_decimal_quantities[0.25s-expected3]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[10x]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h garbage]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h-30m]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[-1h]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1.5]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h 30]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h,30m]
+FAILED ../tests/test_feature_duration_param_type.py::test_r4_malformed_duration_raises_bad_parameter_with_exact_message[1h30m!]
+FAILED ../tests/test_feature_duration_param_type.py::test_r5_get_metavar - Im...
+FAILED ../tests/test_feature_duration_param_type.py::test_r5_repr - ImportErr...
+FAILED ../tests/test_feature_duration_param_type.py::test_r5_to_info_dict - I...
+FAILED ../tests/test_feature_duration_param_type.py::test_r5_name - ImportErr...
+========================= 27 failed, 1 passed in 0.17s =========================

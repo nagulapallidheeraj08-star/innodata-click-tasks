@@ -1,0 +1,178 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..686b153 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -100,6 +100,71 @@ def _make_default_short_help(help: str, max_length: int = 45) -> str:
+     return textwrap.shorten(text, max_length, placeholder="...", break_on_hyphens=False)
+ 
+ 
++def _remove_created_directories(created: list[str]) -> None:
++    """Remove directories created for a failed open, deepest first.
++
++    Only empty directories are removed. Any errors are ignored so the
++    original exception can propagate unchanged.
++
++    :meta private:
++    """
++    for path in created:
++        try:
++            os.rmdir(path)
++        except OSError:
++            pass
++
++
++def _create_parent_directories(filename: str | os.PathLike[str]) -> list[str]:
++    """Create missing parent directories for a filename.
++
++    Returns the absolute paths of the directories that were missing, deepest
++    first, so they can be removed again if opening the file fails.
++
++    :meta private:
++    """
++    name = os.fspath(filename)
++
++    if name == "-":
++        return []
++
++    parent = os.path.dirname(os.path.abspath(name))
++
++    if not parent:
++        return []
++
++    missing: list[str] = []
++    current = parent
++
++    while current and not os.path.isdir(current):
++        missing.append(current)
++        next_current = os.path.dirname(current)
++
++        if next_current == current:
++            break
++
++        current = next_current
++
++    if missing:
++        try:
++            os.makedirs(parent, exist_ok=True)
++        except BaseException:
++            _remove_created_directories(missing)
++            raise
++
++    return missing
++
++
++def _should_create_parents(
++    filename: str | os.PathLike[str], mode: str
++) -> bool:
++    """Whether parent directories should be created for this open.
++
++    :meta private:
++    """
++    return os.fspath(filename) != "-" and any(c in mode for c in "wax")
++
++
+ class _LazyFile:
+     """A lazy file works like a regular file but it does not fully open
+     the file but it does perform some basic checks early to see if the
+@@ -114,6 +179,7 @@ class _LazyFile:
+     encoding: str | None
+     errors: str | None
+     atomic: bool
++    create_parents: bool
+     _f: t.IO[t.Any] | None
+     should_close: bool
+ 
+@@ -124,12 +190,14 @@ class _LazyFile:
+         encoding: str | None = None,
+         errors: str | None = "strict",
+         atomic: bool = False,
++        create_parents: bool = False,
+     ) -> None:
+         self.name = os.fspath(filename)
+         self.mode = mode
+         self.encoding = encoding
+         self.errors = errors
+         self.atomic = atomic
++        self.create_parents = create_parents
+ 
+         if self.name == "-":
+             self._f, self.should_close = open_stream(filename, mode, encoding, errors)
+@@ -157,14 +225,29 @@ class _LazyFile:
+         """
+         if self._f is not None:
+             return self._f
++
++        created: list[str] = []
++
+         try:
++            if self.create_parents and _should_create_parents(
++                self.name, self.mode
++            ):
++                created = _create_parent_directories(self.name)
++
+             rv, self.should_close = open_stream(
+                 self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+             )
+         except OSError as e:
++            _remove_created_directories(created)
+             from .exceptions import FileError
+ 
+-            raise FileError(self.name, hint=e.strerror) from e
++            error = FileError(self.name, hint=e.strerror)
++            error.hint = e.strerror
++            raise error from e
++        except BaseException:
++            _remove_created_directories(created)
++            raise
++
+         self._f = rv
+         return rv
+ 
+@@ -385,6 +468,8 @@ def open_file(
+     errors: str | None = "strict",
+     lazy: bool = False,
+     atomic: bool = False,
++    *,
++    create_parents: bool = False,
+ ) -> t.IO[t.Any]:
+     """Open a file, with extra behavior to handle ``'-'`` to indicate
+     a standard stream, lazy open on write, and atomic write. Similar to
+@@ -411,15 +496,36 @@ def open_file(
+         early, then closed until it is read again.
+     :param atomic: Write to a temporary file and replace the given file
+         on close.
++    :param create_parents: Create missing parent directories when opening
++        the file for writing. This only applies when the mode contains
++        ``w``, ``a``, or ``x``. Directories created for a failed open are
++        removed again.
+ 
+     .. versionadded:: 3.0
+     """
+     if lazy:
+         return t.cast(
+-            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
++            "t.IO[t.Any]",
++            _LazyFile(
++                filename,
++                mode,
++                encoding,
++                errors,
++                atomic=atomic,
++                create_parents=create_parents,
++            ),
+         )
+ 
+-    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
++    created: list[str] = []
++
++    try:
++        if create_parents and _should_create_parents(filename, mode):
++            created = _create_parent_directories(filename)
++
++        f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
++    except BaseException:
++        _remove_created_directories(created)
++        raise
+ 
+     if not should_close:
+         f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))

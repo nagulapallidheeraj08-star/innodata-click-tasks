@@ -1,0 +1,95 @@
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    strikethrough: bool | None = None,
+    reset: bool = True,
+) -> str:
+    """Styles a text with ANSI styles and returns the new string.  By
+=======
+    strikethrough: bool | None = None,
+    reset: bool = True,
+    link: str | None = None,
+    link_id: str | None = None,
+) -> str:
+    """Styles a text with ANSI styles and returns the new string.  By
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    :param reset: by default a reset-all code is added at the end of the
+                  string which means that styles do not carry over.  This
+                  can be disabled to compose styles.
+
+    .. versionchanged:: 8.5.0
+=======
+    :param reset: by default a reset-all code is added at the end of the
+                  string which means that styles do not carry over.  This
+                  can be disabled to compose styles.
+    :param link: if provided, wrap the styled text in an OSC 8 hyperlink
+                 pointing to this URL.  The link is closed after the reset
+                 code.
+    :param link_id: an optional identifier for the hyperlink.  Requires
+                    ``link`` to be set.
+
+    .. versionchanged:: 8.5.0
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    if not isinstance(text, str):
+        text = str(text)
+
+    bits = []
+=======
+    if link is not None:
+        if not isinstance(link, str) or not link:
+            raise ValueError(_("Invalid link {link!r}").format(link=link))
+
+        if any(ord(c) < 0x20 or ord(c) == 0x7F for c in link):
+            raise ValueError(_("Invalid link {link!r}").format(link=link))
+
+    if link_id is not None:
+        if link is None:
+            raise ValueError(_("link_id requires link"))
+
+        if not isinstance(link_id, str) or not link_id:
+            raise ValueError(_("Invalid link_id {link_id!r}").format(link_id=link_id))
+
+        if any(c in ":;" or ord(c) < 0x20 or ord(c) == 0x7F for c in link_id):
+            raise ValueError(_("Invalid link_id {link_id!r}").format(link_id=link_id))
+
+    if not isinstance(text, str):
+        text = str(text)
+
+    bits = []
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    bits.append(text)
+    if reset:
+        bits.append(_ansi_reset_all)
+    return "".join(bits)
+=======
+    bits.append(text)
+    if reset:
+        bits.append(_ansi_reset_all)
+    styled = "".join(bits)
+
+    if link is not None:
+        params = f"id={link_id}" if link_id is not None else ""
+        return f"\033]8;{params};{link}\033\\{styled}\033]8;;\033\\"
+
+    return styled
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    :param text: the text to remove style information from.
+    """
+    return strip_ansi(text)
+=======
+    :param text: the text to remove style information from.
+    """
+    text = re.sub(r"\x1b\]8;[^\x1b]*\x1b\\", "", text)
+    return strip_ansi(text)
+>>>>>>> REPLACE

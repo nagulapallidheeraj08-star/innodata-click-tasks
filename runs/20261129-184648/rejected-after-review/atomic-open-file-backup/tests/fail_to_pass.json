@@ -1,0 +1,14 @@
+[
+ "test_feature_atomic_open_file_backup.py::test_r1_atomic_backup_preserves_previous_contents",
+ "test_feature_atomic_open_file_backup.py::test_r1_backup_copy_failure_raises_oserror",
+ "test_feature_atomic_open_file_backup.py::test_r1_backup_only_on_first_close",
+ "test_feature_atomic_open_file_backup.py::test_r1_backup_uses_target_contents_at_close",
+ "test_feature_atomic_open_file_backup.py::test_r2_missing_target_creates_no_backup",
+ "test_feature_atomic_open_file_backup.py::test_r2_missing_target_leaves_existing_backup_unchanged",
+ "test_feature_atomic_open_file_backup.py::test_r2_target_deleted_before_close_creates_no_backup",
+ "test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_does_not_create_target",
+ "test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_leaves_existing_target_unchanged",
+ "test_feature_atomic_open_file_backup.py::test_r3_standard_stream_with_backup_raises_value_error",
+ "test_feature_atomic_open_file_backup.py::test_r4_lazy_backup_deferred_until_close",
+ "test_feature_atomic_open_file_backup.py::test_r4_unopened_lazy_file_creates_no_backup"
+]

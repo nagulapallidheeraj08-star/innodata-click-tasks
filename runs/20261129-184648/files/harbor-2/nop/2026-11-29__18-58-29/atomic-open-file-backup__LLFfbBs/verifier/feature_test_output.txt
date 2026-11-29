@@ -1,0 +1,95 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 16 items
+
+../tests/test_feature_atomic_open_file_backup.py::test_r1_atomic_backup_preserves_previous_contents FAILED [  6%]
+../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_uses_target_contents_at_close FAILED [ 12%]
+../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_only_on_first_close FAILED [ 18%]
+../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_copy_failure_raises_oserror FAILED [ 25%]
+../tests/test_feature_atomic_open_file_backup.py::test_r2_missing_target_creates_no_backup FAILED [ 31%]
+../tests/test_feature_atomic_open_file_backup.py::test_r2_missing_target_leaves_existing_backup_unchanged FAILED [ 37%]
+../tests/test_feature_atomic_open_file_backup.py::test_r2_target_deleted_before_close_creates_no_backup FAILED [ 43%]
+../tests/test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_leaves_existing_target_unchanged FAILED [ 50%]
+../tests/test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_does_not_create_target FAILED [ 56%]
+../tests/test_feature_atomic_open_file_backup.py::test_r3_standard_stream_with_backup_raises_value_error FAILED [ 62%]
+../tests/test_feature_atomic_open_file_backup.py::test_r4_lazy_backup_deferred_until_close FAILED [ 68%]
+../tests/test_feature_atomic_open_file_backup.py::test_r4_unopened_lazy_file_creates_no_backup FAILED [ 75%]
+../tests/test_feature_atomic_open_file_backup.py::test_r5_atomic_without_backup_creates_no_backup PASSED [ 81%]
+../tests/test_feature_atomic_open_file_backup.py::test_r5_atomic_without_backup_leaves_existing_backup_unchanged PASSED [ 87%]
+../tests/test_feature_atomic_open_file_backup.py::test_r6_plain_write_without_backup_creates_no_backup PASSED [ 93%]
+../tests/test_feature_atomic_open_file_backup.py::test_r6_plain_write_without_backup_leaves_existing_backup_unchanged PASSED [100%]
+
+=================================== FAILURES ===================================
+______________ test_r1_atomic_backup_preserves_previous_contents _______________
+/tests/test_feature_atomic_open_file_backup.py:18: in test_r1_atomic_backup_preserves_previous_contents
+    with open_file(target, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_________________ test_r1_backup_uses_target_contents_at_close _________________
+/tests/test_feature_atomic_open_file_backup.py:30: in test_r1_backup_uses_target_contents_at_close
+    with open_file(target, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+______________________ test_r1_backup_only_on_first_close ______________________
+/tests/test_feature_atomic_open_file_backup.py:43: in test_r1_backup_only_on_first_close
+    f = open_file(target, "w", atomic=True, backup=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+__________________ test_r1_backup_copy_failure_raises_oserror __________________
+/tests/test_feature_atomic_open_file_backup.py:64: in test_r1_backup_copy_failure_raises_oserror
+    f = open_file(target, "w", atomic=True, backup=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+___________________ test_r2_missing_target_creates_no_backup ___________________
+/tests/test_feature_atomic_open_file_backup.py:76: in test_r2_missing_target_creates_no_backup
+    with open_file(str(target), "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+___________ test_r2_missing_target_leaves_existing_backup_unchanged ____________
+/tests/test_feature_atomic_open_file_backup.py:88: in test_r2_missing_target_leaves_existing_backup_unchanged
+    with open_file(target, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+____________ test_r2_target_deleted_before_close_creates_no_backup _____________
+/tests/test_feature_atomic_open_file_backup.py:101: in test_r2_target_deleted_before_close_creates_no_backup
+    with open_file(target, "w", atomic=True, backup=True) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+________ test_r3_backup_without_atomic_leaves_existing_target_unchanged ________
+/tests/test_feature_atomic_open_file_backup.py:114: in test_r3_backup_without_atomic_leaves_existing_target_unchanged
+    open_file(target, "w", backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_____________ test_r3_backup_without_atomic_does_not_create_target _____________
+/tests/test_feature_atomic_open_file_backup.py:124: in test_r3_backup_without_atomic_does_not_create_target
+    open_file(target, "w", backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+____________ test_r3_standard_stream_with_backup_raises_value_error ____________
+/tests/test_feature_atomic_open_file_backup.py:132: in test_r3_standard_stream_with_backup_raises_value_error
+    open_file("-", "w", atomic=True, backup=True)
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+___________________ test_r4_lazy_backup_deferred_until_close ___________________
+/tests/test_feature_atomic_open_file_backup.py:148: in test_r4_lazy_backup_deferred_until_close
+    f = open_file(target, "w", lazy=True, atomic=True, backup=True)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+_________________ test_r4_unopened_lazy_file_creates_no_backup _________________
+/tests/test_feature_atomic_open_file_backup.py:168: in test_r4_unopened_lazy_file_creates_no_backup
+    with open_file(target, "w", lazy=True, atomic=True, backup=True):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: open_file() got an unexpected keyword argument 'backup'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r1_atomic_backup_preserves_previous_contents
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_uses_target_contents_at_close
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_only_on_first_close
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r1_backup_copy_failure_raises_oserror
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r2_missing_target_creates_no_backup
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r2_missing_target_leaves_existing_backup_unchanged
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r2_target_deleted_before_close_creates_no_backup
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_leaves_existing_target_unchanged
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r3_backup_without_atomic_does_not_create_target
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r3_standard_stream_with_backup_raises_value_error
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r4_lazy_backup_deferred_until_close
+FAILED ../tests/test_feature_atomic_open_file_backup.py::test_r4_unopened_lazy_file_creates_no_backup
+========================= 12 failed, 4 passed in 0.10s =========================

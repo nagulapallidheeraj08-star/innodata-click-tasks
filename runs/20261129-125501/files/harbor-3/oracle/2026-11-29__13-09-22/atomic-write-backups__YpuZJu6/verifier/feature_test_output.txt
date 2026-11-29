@@ -1,0 +1,30 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 22 items
+
+../tests/test_feature_atomic_write_backups.py::test_r1_default_write_unchanged_and_no_backup PASSED [  4%]
+../tests/test_feature_atomic_write_backups.py::test_r1_atomic_without_backup_unchanged PASSED [  9%]
+../tests/test_feature_atomic_write_backups.py::test_r1_backup_false_does_not_create_backup PASSED [ 13%]
+../tests/test_feature_atomic_write_backups.py::test_r1_read_mode_unchanged PASSED [ 18%]
+../tests/test_feature_atomic_write_backups.py::test_r1_backup_is_keyword_only_bool_default_false PASSED [ 22%]
+../tests/test_feature_atomic_write_backups.py::test_r2_atomic_backup_preserves_previous_contents PASSED [ 27%]
+../tests/test_feature_atomic_write_backups.py::test_r2_missing_target_creates_no_backup PASSED [ 31%]
+../tests/test_feature_atomic_write_backups.py::test_r2_backup_path_uses_os_fspath PASSED [ 36%]
+../tests/test_feature_atomic_write_backups.py::test_r3_existing_backup_is_overwritten_with_regular_file PASSED [ 40%]
+../tests/test_feature_atomic_write_backups.py::test_r4_backup_requires_atomic_and_preserves_existing_target PASSED [ 45%]
+../tests/test_feature_atomic_write_backups.py::test_r4_invalid_backup_creates_no_files PASSED [ 50%]
+../tests/test_feature_atomic_write_backups.py::test_r4_backup_requires_writable_mode PASSED [ 54%]
+../tests/test_feature_atomic_write_backups.py::test_r4_backup_rejects_dash_filename PASSED [ 59%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_validates_backup_immediately PASSED [ 63%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_close_intelligently_applies_backup PASSED [ 68%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_context_manager_applies_backup PASSED [ 72%]
+../tests/test_feature_atomic_write_backups.py::test_r5_lazy_never_opened_creates_no_backup PASSED [ 77%]
+../tests/test_feature_atomic_write_backups.py::test_r6_backup_failure_raises_oserror_and_preserves_target PASSED [ 81%]
+../tests/test_feature_atomic_write_backups.py::test_r6_backup_failure_in_context_manager_raises PASSED [ 86%]
+../tests/test_feature_atomic_write_backups.py::test_r2_docstring_documents_backup_before_atomic_replacement PASSED [ 90%]
+../tests/test_feature_atomic_write_backups.py::test_r5_backup_option_is_annotated_on_a_helper_class PASSED [ 95%]
+../tests/test_feature_atomic_write_backups.py::test_r2_backup_wrapper_state_is_annotated PASSED [100%]
+
+============================== 22 passed in 0.11s ==============================

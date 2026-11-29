@@ -1,0 +1,214 @@
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+import collections.abc as cabc
+import os
+import re
+import sys
+=======
+import collections.abc as cabc
+import os
+import re
+import shutil
+import sys
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+class _LazyFile:
+    """A lazy file works like a regular file but it does not fully open
+=======
+class _BackupFile:
+    """Copy the destination to a ``.bak`` file before closing an atomic file.
+
+    :meta private:
+    """
+
+    _file: t.IO[t.Any]
+    _filename: str
+    _closed: bool
+
+    def __init__(self, file: t.IO[t.Any], filename: str) -> None:
+        self._file = file
+        self._filename = filename
+        self._closed = False
+
+    def __getattr__(self, name: str) -> t.Any:
+        return getattr(self._file, name)
+
+    def __enter__(self) -> _BackupFile:
+        return self
+
+    def __exit__(
+        self,
+        exc_type: type[BaseException] | None,
+        exc_value: BaseException | None,
+        tb: TracebackType | None,
+    ) -> None:
+        self.close()
+
+    def __repr__(self) -> str:
+        return repr(self._file)
+
+    def __iter__(self) -> cabc.Iterator[t.AnyStr]:
+        return iter(self._file)
+
+    def close(self) -> None:
+        if self._closed:
+            return
+
+        if os.path.exists(self._filename):
+            shutil.copyfile(self._filename, self._filename + ".bak")
+
+        self._closed = True
+        self._file.close()
+
+
+class _LazyFile:
+    """A lazy file works like a regular file but it does not fully open
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    atomic: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+=======
+    atomic: bool
+    backup: bool
+    _f: t.IO[t.Any] | None
+    should_close: bool
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+        errors: str | None = "strict",
+        atomic: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+=======
+        errors: str | None = "strict",
+        atomic: bool = False,
+        backup: bool = False,
+    ) -> None:
+        self.name = os.fspath(filename)
+        self.mode = mode
+        self.encoding = encoding
+        self.errors = errors
+        self.atomic = atomic
+        self.backup = backup
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        self._f = rv
+        return rv
+=======
+        try:
+            rv, self.should_close = open_stream(
+                self.name, self.mode, self.encoding, self.errors, atomic=self.atomic
+            )
+        except OSError as e:
+            from .exceptions import FileError
+
+            raise FileError(self.name, hint=e.strerror) from e
+        if self.backup and self.should_close:
+            rv = t.cast("t.IO[t.Any]", _BackupFile(rv, self.name))
+        self._f = rv
+        return rv
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+) -> t.IO[t.Any]:
+=======
+def open_file(
+    filename: str | os.PathLike[str],
+    mode: str = "r",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    lazy: bool = False,
+    atomic: bool = False,
+    *,
+    backup: bool = False,
+) -> t.IO[t.Any]:
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+
+    .. versionadded:: 3.0
+    """
+    if lazy:
+        return t.cast(
+            "t.IO[t.Any]", _LazyFile(filename, mode, encoding, errors, atomic=atomic)
+        )
+=======
+    :param atomic: Write to a temporary file and replace the given file
+        on close.
+    :param backup: When ``atomic`` is enabled, copy the existing file to
+        ``filename + ".bak"`` before replacing it on close. Requires
+        ``atomic=True`` and a filename other than ``'-'``.
+
+    .. versionadded:: 3.0
+    """
+    if backup:
+        if not atomic:
+            raise ValueError("'backup' requires 'atomic=True'.")
+
+        if os.fspath(filename) == "-":
+            raise ValueError("'backup' cannot be used with '-'.")
+
+    if lazy:
+        return t.cast(
+            "t.IO[t.Any]",
+            _LazyFile(
+                filename,
+                mode,
+                encoding,
+                errors,
+                atomic=atomic,
+                backup=backup,
+            ),
+        )
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+=======
+    f, should_close = open_stream(filename, mode, encoding, errors, atomic=atomic)
+
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    if backup:
+        f = t.cast("t.IO[t.Any]", _BackupFile(f, os.fspath(filename)))
+
+    return f
+>>>>>>> REPLACE

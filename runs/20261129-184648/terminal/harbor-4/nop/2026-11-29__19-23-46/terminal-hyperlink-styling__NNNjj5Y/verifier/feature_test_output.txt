@@ -1,0 +1,600 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 101 items
+
+../tests/test_feature_terminal_hyperlink_styling.py::test_r1_link_wraps_text_with_reset_inside_hyperlink FAILED [  0%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r1_link_wraps_existing_style_output_without_changing_it FAILED [  1%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r1_reset_false_only_affects_sgr_inside_link FAILED [  2%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r2_link_id_sets_only_opening_parameters FAILED [  3%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[] FAILED [  4%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[https://example.com] FAILED [  5%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[0] FAILED [  6%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[1.5] FAILED [  7%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[True] FAILED [  8%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[link5] FAILED [  9%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x00] FAILED [ 10%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x01] FAILED [ 11%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x02] FAILED [ 12%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x03] FAILED [ 13%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x04] FAILED [ 14%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x05] FAILED [ 15%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x06] FAILED [ 16%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x07] FAILED [ 17%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x08] FAILED [ 18%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\t] FAILED [ 19%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\n] FAILED [ 20%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0b] FAILED [ 21%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0c] FAILED [ 22%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\r] FAILED [ 23%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0e] FAILED [ 24%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0f] FAILED [ 25%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x10] FAILED [ 26%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x11] FAILED [ 27%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x12] FAILED [ 28%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x13] FAILED [ 29%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x14] FAILED [ 30%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x15] FAILED [ 31%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x16] FAILED [ 32%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x17] FAILED [ 33%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x18] FAILED [ 34%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x19] FAILED [ 35%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1a] FAILED [ 36%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1b] FAILED [ 37%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1c] FAILED [ 38%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1d] FAILED [ 39%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1e] FAILED [ 40%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1f] FAILED [ 41%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x7f] FAILED [ 42%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[] FAILED [ 43%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[guide] FAILED [ 44%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[0] FAILED [ 45%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[True] FAILED [ 46%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[link_id4] FAILED [ 47%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[guide:1] FAILED [ 48%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[guide;1] FAILED [ 49%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[:guide] FAILED [ 50%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[guide;] FAILED [ 51%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[:] FAILED [ 52%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[;] FAILED [ 53%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x00] FAILED [ 54%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x01] FAILED [ 55%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x02] FAILED [ 56%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x03] FAILED [ 57%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x04] FAILED [ 58%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x05] FAILED [ 59%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x06] FAILED [ 60%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x07] FAILED [ 61%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x08] FAILED [ 62%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\t] FAILED [ 63%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\n] FAILED [ 64%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0b] FAILED [ 65%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0c] FAILED [ 66%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\r] FAILED [ 67%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0e] FAILED [ 68%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0f] FAILED [ 69%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x10] FAILED [ 70%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x11] FAILED [ 71%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x12] FAILED [ 72%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x13] FAILED [ 73%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x14] FAILED [ 74%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x15] FAILED [ 75%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x16] FAILED [ 76%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x17] FAILED [ 77%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x18] FAILED [ 78%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x19] FAILED [ 79%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1a] FAILED [ 80%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1b] FAILED [ 81%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1c] FAILED [ 82%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1d] FAILED [ 83%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1e] FAILED [ 84%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1f] FAILED [ 85%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x7f] FAILED [ 86%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_requires_link[kwargs0] FAILED [ 87%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_requires_link[kwargs1] FAILED [ 88%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_none_values_are_accepted_without_hyperlink FAILED [ 89%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r3_valid_printable_link_and_id_are_accepted FAILED [ 90%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r4_secho_forwards_link_and_link_id_to_style FAILED [ 91%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r4_secho_bytes_message_has_no_hyperlink PASSED [ 92%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r5_unstyle_removes_hyperlink_from_style_output FAILED [ 93%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r5_unstyle_removes_osc8_and_sgr_but_keeps_other_text FAILED [ 94%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r5_unstyle_removes_raw_osc8_sequences FAILED [ 95%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r6_existing_style_and_unstyle_output_unchanged PASSED [ 96%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r6_secho_default_output_unchanged PASSED [ 97%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r6_prompt_default_text_and_value_unchanged PASSED [ 98%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r6_confirm_default_text_and_value_unchanged PASSED [ 99%]
+../tests/test_feature_terminal_hyperlink_styling.py::test_r6_progressbar_default_output_unchanged PASSED [100%]
+
+=================================== FAILURES ===================================
+_____________ test_r1_link_wraps_text_with_reset_inside_hyperlink ______________
+/tests/test_feature_terminal_hyperlink_styling.py:25: in test_r1_link_wraps_text_with_reset_inside_hyperlink
+    assert click.style("docs", link=link) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________ test_r1_link_wraps_existing_style_output_without_changing_it _________
+/tests/test_feature_terminal_hyperlink_styling.py:33: in test_r1_link_wraps_existing_style_output_without_changing_it
+    assert click.style("docs", fg="red", bold=True, link=link) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r1_reset_false_only_affects_sgr_inside_link _______________
+/tests/test_feature_terminal_hyperlink_styling.py:40: in test_r1_reset_false_only_affects_sgr_inside_link
+    assert click.style("docs", link=link, reset=False) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________________ test_r2_link_id_sets_only_opening_parameters _________________
+/tests/test_feature_terminal_hyperlink_styling.py:47: in test_r2_link_id_sets_only_opening_parameters
+    with_id = click.style("docs", link=link, link_id="guide")
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________________ test_r3_link_rejects_non_string_or_empty[] __________________
+/tests/test_feature_terminal_hyperlink_styling.py:67: in test_r3_link_rejects_non_string_or_empty
+    click.style("docs", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________ test_r3_link_rejects_non_string_or_empty[https://example.com] _________
+/tests/test_feature_terminal_hyperlink_styling.py:67: in test_r3_link_rejects_non_string_or_empty
+    click.style("docs", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________________ test_r3_link_rejects_non_string_or_empty[0] __________________
+/tests/test_feature_terminal_hyperlink_styling.py:67: in test_r3_link_rejects_non_string_or_empty
+    click.style("docs", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_non_string_or_empty[1.5] _________________
+/tests/test_feature_terminal_hyperlink_styling.py:67: in test_r3_link_rejects_non_string_or_empty
+    click.style("docs", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_non_string_or_empty[True] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:67: in test_r3_link_rejects_non_string_or_empty
+    click.style("docs", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r3_link_rejects_non_string_or_empty[link5] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:67: in test_r3_link_rejects_non_string_or_empty
+    click.style("docs", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x00] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x01] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x02] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x03] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x04] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x05] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x06] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x07] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x08] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________________ test_r3_link_rejects_c0_controls_and_del[\t] _________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________________ test_r3_link_rejects_c0_controls_and_del[\n] _________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x0b] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x0c] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________________ test_r3_link_rejects_c0_controls_and_del[\r] _________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x0e] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x0f] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x10] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x11] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x12] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x13] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x14] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x15] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x16] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x17] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x18] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x19] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x1a] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x1b] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x1c] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x1d] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x1e] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x1f] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_rejects_c0_controls_and_del[\x7f] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:73: in test_r3_link_rejects_c0_controls_and_del
+    click.style("docs", link=f"https://example.com{control}path")
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_id_rejects_non_string_or_empty[] _________________
+/tests/test_feature_terminal_hyperlink_styling.py:82: in test_r3_link_id_rejects_non_string_or_empty
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_non_string_or_empty[guide] ______________
+/tests/test_feature_terminal_hyperlink_styling.py:82: in test_r3_link_id_rejects_non_string_or_empty
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_id_rejects_non_string_or_empty[0] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:82: in test_r3_link_id_rejects_non_string_or_empty
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_non_string_or_empty[True] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:82: in test_r3_link_id_rejects_non_string_or_empty
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+____________ test_r3_link_id_rejects_non_string_or_empty[link_id4] _____________
+/tests/test_feature_terminal_hyperlink_styling.py:82: in test_r3_link_id_rejects_non_string_or_empty
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r3_link_id_rejects_colon_and_semicolon[guide:1] _____________
+/tests/test_feature_terminal_hyperlink_styling.py:91: in test_r3_link_id_rejects_colon_and_semicolon
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r3_link_id_rejects_colon_and_semicolon[guide;1] _____________
+/tests/test_feature_terminal_hyperlink_styling.py:91: in test_r3_link_id_rejects_colon_and_semicolon
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r3_link_id_rejects_colon_and_semicolon[:guide] ______________
+/tests/test_feature_terminal_hyperlink_styling.py:91: in test_r3_link_id_rejects_colon_and_semicolon
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r3_link_id_rejects_colon_and_semicolon[guide;] ______________
+/tests/test_feature_terminal_hyperlink_styling.py:91: in test_r3_link_id_rejects_colon_and_semicolon
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_id_rejects_colon_and_semicolon[:] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:91: in test_r3_link_id_rejects_colon_and_semicolon
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+________________ test_r3_link_id_rejects_colon_and_semicolon[;] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:91: in test_r3_link_id_rejects_colon_and_semicolon
+    click.style("docs", link="https://example.com", link_id=link_id)
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x00] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x01] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x02] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x03] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x04] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x05] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x06] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x07] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x08] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r3_link_id_rejects_c0_controls_and_del[\t] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r3_link_id_rejects_c0_controls_and_del[\n] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x0b] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x0c] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r3_link_id_rejects_c0_controls_and_del[\r] ________________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x0e] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x0f] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x10] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x11] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x12] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x13] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x14] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x15] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x16] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x17] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x18] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x19] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x1a] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x1b] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x1c] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x1d] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x1e] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x1f] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_link_id_rejects_c0_controls_and_del[\x7f] _______________
+/tests/test_feature_terminal_hyperlink_styling.py:97: in test_r3_link_id_rejects_c0_controls_and_del
+    click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+____________________ test_r3_link_id_requires_link[kwargs0] ____________________
+/tests/test_feature_terminal_hyperlink_styling.py:113: in test_r3_link_id_requires_link
+    click.style("docs", **kwargs)
+E   TypeError: style() got an unexpected keyword argument 'link_id'
+____________________ test_r3_link_id_requires_link[kwargs1] ____________________
+/tests/test_feature_terminal_hyperlink_styling.py:113: in test_r3_link_id_requires_link
+    click.style("docs", **kwargs)
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r3_none_values_are_accepted_without_hyperlink ______________
+/tests/test_feature_terminal_hyperlink_styling.py:117: in test_r3_none_values_are_accepted_without_hyperlink
+    assert click.style("docs", link=None) == click.style("docs")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r3_valid_printable_link_and_id_are_accepted _______________
+/tests/test_feature_terminal_hyperlink_styling.py:125: in test_r3_valid_printable_link_and_id_are_accepted
+    assert click.style("docs", link=link, link_id=link_id) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r4_secho_forwards_link_and_link_id_to_style _______________
+/tests/test_feature_terminal_hyperlink_styling.py:136: in test_r4_secho_forwards_link_and_link_id_to_style
+    click.secho("docs", file=f, color=True, link=link, link_id=link_id)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r5_unstyle_removes_hyperlink_from_style_output ______________
+/tests/test_feature_terminal_hyperlink_styling.py:160: in test_r5_unstyle_removes_hyperlink_from_style_output
+    assert click.unstyle(click.style("docs", link=link)) == "docs"
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________ test_r5_unstyle_removes_osc8_and_sgr_but_keeps_other_text ___________
+/tests/test_feature_terminal_hyperlink_styling.py:169: in test_r5_unstyle_removes_osc8_and_sgr_but_keeps_other_text
+    styled = click.style("docs", fg="red", link=link, link_id="guide")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________________ test_r5_unstyle_removes_raw_osc8_sequences __________________
+/tests/test_feature_terminal_hyperlink_styling.py:180: in test_r5_unstyle_removes_raw_osc8_sequences
+    assert click.unstyle(text) == "abcd"
+E   AssertionError: assert 'a\x1b]8;;htt...1b]8;;\x1b\\d' == 'abcd'
+E     
+E     - abcd
+E     + a]8;;https://example.com\b]8;id=guide;https://example.com\c]8;;\d
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r1_link_wraps_text_with_reset_inside_hyperlink
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r1_link_wraps_existing_style_output_without_changing_it
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r1_reset_false_only_affects_sgr_inside_link
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r2_link_id_sets_only_opening_parameters
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[https://example.com]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[0]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[1.5]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[True]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_non_string_or_empty[link5]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x00]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x01]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x02]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x03]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x04]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x05]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x06]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x07]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x08]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\t]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\n]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0b]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0c]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\r]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0e]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x0f]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x10]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x11]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x12]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x13]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x14]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x15]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x16]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x17]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x18]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x19]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1a]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1b]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1c]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1d]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1e]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x1f]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_rejects_c0_controls_and_del[\x7f]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[guide]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[0]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[True]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_non_string_or_empty[link_id4]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[guide:1]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[guide;1]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[:guide]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[guide;]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[:]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_colon_and_semicolon[;]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x00]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x01]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x02]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x03]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x04]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x05]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x06]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x07]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x08]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\t]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\n]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0b]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0c]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\r]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0e]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x0f]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x10]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x11]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x12]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x13]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x14]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x15]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x16]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x17]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x18]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x19]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1a]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1b]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1c]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1d]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1e]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x1f]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_rejects_c0_controls_and_del[\x7f]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_requires_link[kwargs0]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_link_id_requires_link[kwargs1]
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_none_values_are_accepted_without_hyperlink
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r3_valid_printable_link_and_id_are_accepted
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r4_secho_forwards_link_and_link_id_to_style
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r5_unstyle_removes_hyperlink_from_style_output
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r5_unstyle_removes_osc8_and_sgr_but_keeps_other_text
+FAILED ../tests/test_feature_terminal_hyperlink_styling.py::test_r5_unstyle_removes_raw_osc8_sequences
+========================= 95 failed, 6 passed in 0.37s =========================

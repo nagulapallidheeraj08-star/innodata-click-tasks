@@ -43,3 +43,7 @@ logs/
 *.temp
 # Reviewed updates to existing tests, needed for grading
 !tasks/*/tests/test_updates.patch
+
+# Solution patches for generated tasks and run evidence
+!generated/*/solution/patch.diff
+!runs/**/solution/patch.diff

@@ -1,0 +1,6 @@
+feature_fail: test_feature_terminal_hyperlink_styling.py::test_r6_secho_default_output_unchanged
+E       AssertionError: assert 'hello\x1b[0m\n' == 'hello\n'
+E         
+E         - hello
+E         + hello[0m
+E         ?      ++++

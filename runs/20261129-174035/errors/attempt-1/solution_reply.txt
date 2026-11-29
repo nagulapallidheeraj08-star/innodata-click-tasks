@@ -1,0 +1,295 @@
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+import collections.abc as cabc
+import typing as t
+=======
+import collections.abc as cabc
+import json
+import typing as t
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    exit_code: t.ClassVar[int] = 2
+
+    ctx: Context | None
+    cmd: t.Final[Command | None]
+
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+=======
+    exit_code: t.ClassVar[int] = 2
+    error_code: t.ClassVar[str] = "usage_error"
+
+    ctx: Context | None
+    cmd: t.Final[Command | None]
+
+    def __init__(self, message: str, ctx: Context | None = None) -> None:
+        super().__init__(message)
+        self.ctx = ctx
+        self.cmd = self.ctx.command if self.ctx else None
+
+    def to_dict(self) -> dict[str, t.Any]:
+        ctx = self.ctx
+        help_option = None
+
+        if ctx is not None and ctx.command.get_help_option(ctx) is not None:
+            help_option = max(ctx.command.get_help_option_names(ctx), key=len)
+
+        return {
+            "error": self.error_code,
+            "message": self.format_message(),
+            "exit_code": self.exit_code,
+            "command_path": ctx.command_path if ctx is not None else None,
+            "usage": ctx.get_usage() if ctx is not None else None,
+            "help_option": help_option,
+            "param_hint": None,
+            "param_type": None,
+            "possibilities": None,
+            "option_name": None,
+            "command_name": None,
+        }
+
+    def show_json(self, file: t.IO[t.Any] | None = None) -> None:
+        if file is None:
+            file = get_text_stderr()
+
+        echo(json.dumps(self.to_dict(), sort_keys=True), file=file, color=False)
+
+    def show(self, file: t.IO[t.Any] | None = None) -> None:
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    param: Parameter | None
+    param_hint: cabc.Sequence[str] | str | None
+
+    def __init__(
+=======
+    param: Parameter | None
+    param_hint: cabc.Sequence[str] | str | None
+    error_code: t.ClassVar[str] = "bad_parameter"
+
+    def __init__(
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+        return _("Invalid value for {param_hint}: {message}").format(
+            param_hint=_join_param_hints(param_hint), message=self.message
+        )
+
+
+class MissingParameter(BadParameter):
+=======
+        return _("Invalid value for {param_hint}: {message}").format(
+            param_hint=_join_param_hints(param_hint), message=self.message
+        )
+
+    def to_dict(self) -> dict[str, t.Any]:
+        rv = super().to_dict()
+
+        if self.param_hint is not None:
+            param_hint = self.param_hint
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)
+        else:
+            param_hint = None
+
+        rv["param_hint"] = _join_param_hints(param_hint)
+        return rv
+
+
+class MissingParameter(BadParameter):
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    param_type: t.Final[str | None]
+
+    def __init__(
+=======
+    param_type: t.Final[str | None]
+    error_code: t.ClassVar[str] = "missing_parameter"
+
+    def __init__(
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+        return f"{missing}{param_hint}.{msg}"
+
+    def __str__(self) -> str:
+=======
+        return f"{missing}{param_hint}.{msg}"
+
+    def to_dict(self) -> dict[str, t.Any]:
+        rv = super().to_dict()
+        param_type = self.param_type
+
+        if param_type is None and self.param is not None:
+            param_type = self.param.param_type_name
+
+        rv["param_type"] = param_type
+        return rv
+
+    def __str__(self) -> str:
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    option_name: t.Final[str]
+    possibilities: t.Final[list[str] | None]
+
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such option {name!r}.").format(name=option_name)
+=======
+    option_name: t.Final[str]
+    possibilities: t.Final[list[str] | None]
+    error_code: t.ClassVar[str] = "no_such_option"
+
+    def __init__(
+        self,
+        option_name: str,
+        message: str | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+        ctx: Context | None = None,
+    ) -> None:
+        if message is None:
+            message = _("No such option {name!r}.").format(name=option_name)
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+        return f"{self.message} {_format_possibilities(self.possibilities)}"
+
+
+class NoSuchCommand(UsageError):
+=======
+    def format_message(self) -> str:
+        if not self.possibilities:
+            return self.message
+        return f"{self.message} {_format_possibilities(self.possibilities)}"
+
+    def to_dict(self) -> dict[str, t.Any]:
+        rv = super().to_dict()
+        rv["option_name"] = self.option_name
+        rv["possibilities"] = (
+            list(self.possibilities) if self.possibilities is not None else None
+        )
+        return rv
+
+
+class NoSuchCommand(UsageError):
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    command_name: t.Final[str]
+    possibilities: t.Final[list[str] | None]
+
+    def __init__(
+=======
+    command_name: t.Final[str]
+    possibilities: t.Final[list[str] | None]
+    error_code: t.ClassVar[str] = "no_such_command"
+
+    def __init__(
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+        return f"{self.message} {_format_possibilities(self.possibilities)}"
+
+
+class BadOptionUsage(UsageError):
+=======
+        return f"{self.message} {_format_possibilities(self.possibilities)}"
+
+    def to_dict(self) -> dict[str, t.Any]:
+        rv = super().to_dict()
+        rv["command_name"] = self.command_name
+        rv["possibilities"] = (
+            list(self.possibilities) if self.possibilities is not None else None
+        )
+        return rv
+
+
+class BadOptionUsage(UsageError):
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    option_name: t.Final[str]
+
+    def __init__(
+        self, option_name: str, message: str, ctx: Context | None = None
+    ) -> None:
+        super().__init__(message, ctx)
+        self.option_name = option_name
+
+
+class BadArgumentUsage(UsageError):
+=======
+    option_name: t.Final[str]
+    error_code: t.ClassVar[str] = "bad_option_usage"
+
+    def __init__(
+        self, option_name: str, message: str, ctx: Context | None = None
+    ) -> None:
+        super().__init__(message, ctx)
+        self.option_name = option_name
+
+    def to_dict(self) -> dict[str, t.Any]:
+        rv = super().to_dict()
+        rv["option_name"] = self.option_name
+        return rv
+
+
+class BadArgumentUsage(UsageError):
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    .. versionadded:: 6.0
+    """
+
+
+class NoArgsIsHelpError(UsageError):
+=======
+    .. versionadded:: 6.0
+    """
+
+    error_code: t.ClassVar[str] = "bad_argument_usage"
+
+
+class NoArgsIsHelpError(UsageError):
+>>>>>>> REPLACE
+
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+class NoArgsIsHelpError(UsageError):
+    ctx: Context
+
+    def __init__(self, ctx: Context) -> None:
+=======
+class NoArgsIsHelpError(UsageError):
+    ctx: Context
+    error_code: t.ClassVar[str] = "no_args_is_help"
+
+    def __init__(self, ctx: Context) -> None:
+>>>>>>> REPLACE

@@ -1,0 +1,186 @@
+diff --git a/src/click/exceptions.py b/src/click/exceptions.py
+index 6272c38..df6c451 100644
+--- a/src/click/exceptions.py
++++ b/src/click/exceptions.py
+@@ -1,6 +1,7 @@
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
++import json
+ import typing as t
+ from gettext import gettext as _
+ from gettext import ngettext
+@@ -75,6 +76,7 @@ class UsageError(ClickException):
+     """
+ 
+     exit_code: t.ClassVar[int] = 2
++    error_code: t.ClassVar[str] = "usage_error"
+ 
+     ctx: Context | None
+     cmd: t.Final[Command | None]
+@@ -84,6 +86,33 @@ class UsageError(ClickException):
+         self.ctx = ctx
+         self.cmd = self.ctx.command if self.ctx else None
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        ctx = self.ctx
++        help_option = None
++
++        if ctx is not None and ctx.command.get_help_option(ctx) is not None:
++            help_option = max(ctx.command.get_help_option_names(ctx), key=len)
++
++        return {
++            "error": self.error_code,
++            "message": self.format_message(),
++            "exit_code": self.exit_code,
++            "command_path": ctx.command_path if ctx is not None else None,
++            "usage": ctx.get_usage() if ctx is not None else None,
++            "help_option": help_option,
++            "param_hint": None,
++            "param_type": None,
++            "possibilities": None,
++            "option_name": None,
++            "command_name": None,
++        }
++
++    def show_json(self, file: t.IO[t.Any] | None = None) -> None:
++        if file is None:
++            file = get_text_stderr()
++
++        echo(json.dumps(self.to_dict(), sort_keys=True), file=file, color=False)
++
+     def show(self, file: t.IO[t.Any] | None = None) -> None:
+         if file is None:
+             file = get_text_stderr()
+@@ -131,6 +160,7 @@ class BadParameter(UsageError):
+ 
+     param: Parameter | None
+     param_hint: cabc.Sequence[str] | str | None
++    error_code: t.ClassVar[str] = "bad_parameter"
+ 
+     def __init__(
+         self,
+@@ -155,6 +185,19 @@ class BadParameter(UsageError):
+             param_hint=_join_param_hints(param_hint), message=self.message
+         )
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++
++        if self.param_hint is not None:
++            param_hint = self.param_hint
++        elif self.param is not None:
++            param_hint = self.param.get_error_hint(self.ctx)
++        else:
++            param_hint = None
++
++        rv["param_hint"] = _join_param_hints(param_hint)
++        return rv
++
+ 
+ class MissingParameter(BadParameter):
+     """Raised if click required an option or argument but it was not
+@@ -169,6 +212,7 @@ class MissingParameter(BadParameter):
+     """
+ 
+     param_type: t.Final[str | None]
++    error_code: t.ClassVar[str] = "missing_parameter"
+ 
+     def __init__(
+         self,
+@@ -221,6 +265,16 @@ class MissingParameter(BadParameter):
+ 
+         return f"{missing}{param_hint}.{msg}"
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        param_type = self.param_type
++
++        if param_type is None and self.param is not None:
++            param_type = self.param.param_type_name
++
++        rv["param_type"] = param_type
++        return rv
++
+     def __str__(self) -> str:
+         if not self.message:
+             param_name = self.param.name if self.param else None
+@@ -237,6 +291,7 @@ class NoSuchOption(UsageError):
+ 
+     option_name: t.Final[str]
+     possibilities: t.Final[list[str] | None]
++    error_code: t.ClassVar[str] = "no_such_option"
+ 
+     def __init__(
+         self,
+@@ -264,6 +319,14 @@ class NoSuchOption(UsageError):
+             return self.message
+         return f"{self.message} {_format_possibilities(self.possibilities)}"
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        rv["option_name"] = self.option_name
++        rv["possibilities"] = (
++            list(self.possibilities) if self.possibilities is not None else None
++        )
++        return rv
++
+ 
+ class NoSuchCommand(UsageError):
+     """Raised if Click attempted to handle a command that does not exist.
+@@ -273,6 +336,7 @@ class NoSuchCommand(UsageError):
+ 
+     command_name: t.Final[str]
+     possibilities: t.Final[list[str] | None]
++    error_code: t.ClassVar[str] = "no_such_command"
+ 
+     def __init__(
+         self,
+@@ -300,6 +364,14 @@ class NoSuchCommand(UsageError):
+             return self.message
+         return f"{self.message} {_format_possibilities(self.possibilities)}"
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        rv["command_name"] = self.command_name
++        rv["possibilities"] = (
++            list(self.possibilities) if self.possibilities is not None else None
++        )
++        return rv
++
+ 
+ class BadOptionUsage(UsageError):
+     """Raised if an option is generally supplied but the use of the option
+@@ -312,6 +384,7 @@ class BadOptionUsage(UsageError):
+     """
+ 
+     option_name: t.Final[str]
++    error_code: t.ClassVar[str] = "bad_option_usage"
+ 
+     def __init__(
+         self, option_name: str, message: str, ctx: Context | None = None
+@@ -319,6 +392,11 @@ class BadOptionUsage(UsageError):
+         super().__init__(message, ctx)
+         self.option_name = option_name
+ 
++    def to_dict(self) -> dict[str, t.Any]:
++        rv = super().to_dict()
++        rv["option_name"] = self.option_name
++        return rv
++
+ 
+ class BadArgumentUsage(UsageError):
+     """Raised if an argument is generally supplied but the use of the argument
+@@ -328,9 +406,12 @@ class BadArgumentUsage(UsageError):
+     .. versionadded:: 6.0
+     """
+ 
++    error_code: t.ClassVar[str] = "bad_argument_usage"
++
+ 
+ class NoArgsIsHelpError(UsageError):
+     ctx: Context
++    error_code: t.ClassVar[str] = "no_args_is_help"
+ 
+     def __init__(self, ctx: Context) -> None:
+         super().__init__(ctx.get_help(), ctx=ctx)
