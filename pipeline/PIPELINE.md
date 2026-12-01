@@ -5,7 +5,7 @@
 ## Stages
 
 1. **Base check**: every test must pass in Docker on the unchanged base commit.
-2. **Plan**: one call drafts a specification for one source area. Each accepted
+2. **Plan**: one call drafts a specification for one source area. In one run, each accepted
    task uses a different area. A word-overlap screen rejects close duplicates.
 3. **Tests**: a separate call sees the instruction and the original source,
    never the solution. A static screen rejects tests that read docstrings,

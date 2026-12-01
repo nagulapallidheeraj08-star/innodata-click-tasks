@@ -1,0 +1,136 @@
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+_ansi_reset_all = "\033[0m"
+
+
+_HIDDEN_INPUT_MASK = "'***'"
+=======
+_ansi_reset_all = "\033[0m"
+_osc8_open = "\033]8;;{}\033\\"
+_osc8_close = "\033]8;;\033\\"
+_osc8_re = re.compile(r"\x1b]8;[^\x1b\x07]*(?:\x1b\\|\x07)")
+
+
+_HIDDEN_INPUT_MASK = "'***'"
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    strikethrough: bool | None = None,
+    reset: bool = True,
+) -> str:
+    """Styles a text with ANSI styles and returns the new string.  By
+=======
+    strikethrough: bool | None = None,
+    reset: bool = True,
+    link: str | None = None,
+) -> str:
+    """Styles a text with ANSI styles and returns the new string.  By
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    :param reset: by default a reset-all code is added at the end of the
+                  string which means that styles do not carry over.  This
+                  can be disabled to compose styles.
+
+    .. versionchanged:: 8.5.0
+        All invalid color values raise :exc:`ValueError`. 256-color index
+        ``0`` is no longer ignored.
+=======
+    :param reset: by default a reset-all code is added at the end of the
+                  string which means that styles do not carry over.  This
+                  can be disabled to compose styles.
+    :param link: if provided, wrap the text in an OSC 8 hyperlink.  The
+                 link must not be empty or contain ESC, BEL, CR, or LF.
+
+    .. versionchanged:: 8.5.0
+        Added the ``link`` parameter.
+
+    .. versionchanged:: 8.5.0
+        All invalid color values raise :exc:`ValueError`. 256-color index
+        ``0`` is no longer ignored.
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    if not isinstance(text, str):
+        text = str(text)
+
+    bits = []
+
+    if fg is not None:
+=======
+    if not isinstance(text, str):
+        text = str(text)
+
+    if link is not None:
+        if not link:
+            raise ValueError(_("Link must not be empty."))
+
+        if any(char in link for char in "\033\a\r\n"):
+            raise ValueError(_("Link must not contain control characters."))
+
+    bits = []
+
+    if fg is not None:
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+    if strikethrough is not None:
+        bits.append(f"\033[{9 if strikethrough else 29}m")
+    bits.append(text)
+    if reset:
+        bits.append(_ansi_reset_all)
+    return "".join(bits)
+=======
+    if strikethrough is not None:
+        bits.append(f"\033[{9 if strikethrough else 29}m")
+
+    if link is not None:
+        bits.append(_osc8_open.format(link))
+
+    bits.append(text)
+
+    if link is not None:
+        bits.append(_osc8_close)
+
+    if reset:
+        bits.append(_ansi_reset_all)
+
+    return "".join(bits)
+>>>>>>> REPLACE
+
+=== FILE src/click/termui.py
+<<<<<<< SEARCH
+def unstyle(text: str) -> str:
+    """Removes ANSI styling information from a string.  Usually it's not
+    necessary to use this function as Click's echo function will
+    automatically remove styling if necessary.
+
+    .. versionadded:: 2.0
+
+    :param text: the text to remove style information from.
+    """
+    return strip_ansi(text)
+=======
+def unstyle(text: str, strip_links: bool = False) -> str:
+    """Removes ANSI styling information from a string.  Usually it's not
+    necessary to use this function as Click's echo function will
+    automatically remove styling if necessary.
+
+    .. versionchanged:: 8.5.0
+        Added the ``strip_links`` parameter.
+
+    .. versionadded:: 2.0
+
+    :param text: the text to remove style information from.
+    :param strip_links: if set to `True`, OSC 8 hyperlink sequences are
+        removed as well.
+    """
+    if strip_links:
+        text = _osc8_re.sub("", text)
+
+    return strip_ansi(text)
+>>>>>>> REPLACE

@@ -1,0 +1,245 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 34 items
+
+../tests/test_feature_osc8_hyperlink_styling.py::test_r1_style_link_with_no_other_styles FAILED [  2%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r2_style_link_places_osc8_after_sgr_and_before_reset FAILED [  5%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r2_all_style_codes_precede_osc8_open FAILED [  8%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r3_secho_link_writes_styled_text_to_stdout FAILED [ 11%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r3_secho_link_err_writes_styled_text_to_stderr FAILED [ 14%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_links_from_styled_text FAILED [ 17%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_bel_terminated_link_sequences FAILED [ 20%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_mixed_link_sequences_and_keep_other_text FAILED [ 23%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_independent_open_and_close_sequences FAILED [ 26%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_without_strip_links_keeps_link_sequences FAILED [ 29%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[] FAILED [ 32%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\x1b] FAILED [ 35%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x1b] FAILED [ 38%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\x07] FAILED [ 41%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x07] FAILED [ 44%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\r] FAILED [ 47%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\r] FAILED [ 50%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\n] FAILED [ 52%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\n] FAILED [ 55%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x1b\x07\r\n] FAILED [ 58%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[] FAILED [ 61%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\x1b] FAILED [ 64%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b] FAILED [ 67%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\x07] FAILED [ 70%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x07] FAILED [ 73%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\r] FAILED [ 76%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\r] FAILED [ 79%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\n] FAILED [ 82%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\n] FAILED [ 85%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b\x07\r\n] FAILED [ 88%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_nonempty_link_is_inserted_verbatim FAILED [ 91%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_link_none_preserves_existing_style_output FAILED [ 94%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r6_style_without_link_is_unchanged PASSED [ 97%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r6_unstyle_without_strip_links_is_unchanged PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________ test_r1_style_link_with_no_other_styles ____________________
+/tests/test_feature_osc8_hyperlink_styling.py:26: in test_r1_style_link_with_no_other_styles
+    assert click.style("hi", link=LINK) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________ test_r2_style_link_places_osc8_after_sgr_and_before_reset ___________
+/tests/test_feature_osc8_hyperlink_styling.py:40: in test_r2_style_link_places_osc8_after_sgr_and_before_reset
+    assert click.style("hi", fg="red", bold=True, link=LINK) == expected
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________________ test_r2_all_style_codes_precede_osc8_open ___________________
+/tests/test_feature_osc8_hyperlink_styling.py:64: in test_r2_all_style_codes_precede_osc8_open
+    assert click.style(
+E   TypeError: style() got an unexpected keyword argument 'link'
+_______________ test_r3_secho_link_writes_styled_text_to_stdout ________________
+/tests/test_feature_osc8_hyperlink_styling.py:81: in test_r3_secho_link_writes_styled_text_to_stdout
+    expected = click.style("hi", link=LINK) + "\n"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r3_secho_link_err_writes_styled_text_to_stderr ______________
+/tests/test_feature_osc8_hyperlink_styling.py:89: in test_r3_secho_link_err_writes_styled_text_to_stderr
+    expected = click.style("hi", link=LINK) + "\n"
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________________ test_r4_unstyle_strip_links_from_styled_text _________________
+/tests/test_feature_osc8_hyperlink_styling.py:97: in test_r4_unstyle_strip_links_from_styled_text
+    styled = click.style("hi", fg="red", link=LINK)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r4_unstyle_strip_bel_terminated_link_sequences ______________
+/tests/test_feature_osc8_hyperlink_styling.py:103: in test_r4_unstyle_strip_bel_terminated_link_sequences
+    assert click.unstyle(text, strip_links=True) == "hi"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unstyle() got an unexpected keyword argument 'strip_links'
+________ test_r4_unstyle_strip_mixed_link_sequences_and_keep_other_text ________
+/tests/test_feature_osc8_hyperlink_styling.py:117: in test_r4_unstyle_strip_mixed_link_sequences_and_keep_other_text
+    assert click.unstyle(text, strip_links=True) == "abcd"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unstyle() got an unexpected keyword argument 'strip_links'
+__________ test_r4_unstyle_strip_independent_open_and_close_sequences __________
+/tests/test_feature_osc8_hyperlink_styling.py:131: in test_r4_unstyle_strip_independent_open_and_close_sequences
+    assert click.unstyle(text, strip_links=True) == "abcd"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: unstyle() got an unexpected keyword argument 'strip_links'
+___________ test_r4_unstyle_without_strip_links_keeps_link_sequences ___________
+/tests/test_feature_osc8_hyperlink_styling.py:135: in test_r4_unstyle_without_strip_links_keeps_link_sequences
+    styled = click.style("hi", fg="red", link=LINK)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________________ test_r5_style_rejects_invalid_link[] _____________________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+___________________ test_r5_style_rejects_invalid_link[\x1b] ___________________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________ test_r5_style_rejects_invalid_link[https://example.com/\x1b] _________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+___________________ test_r5_style_rejects_invalid_link[\x07] ___________________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_________ test_r5_style_rejects_invalid_link[https://example.com/\x07] _________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+____________________ test_r5_style_rejects_invalid_link[\r] ____________________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________ test_r5_style_rejects_invalid_link[https://example.com/\r] __________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+____________________ test_r5_style_rejects_invalid_link[\n] ____________________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________ test_r5_style_rejects_invalid_link[https://example.com/\n] __________
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____ test_r5_style_rejects_invalid_link[https://example.com/\x1b\x07\r\n] _____
+/tests/test_feature_osc8_hyperlink_styling.py:158: in test_r5_style_rejects_invalid_link
+    click.style("hi", link=link)
+E   TypeError: style() got an unexpected keyword argument 'link'
+_____________ test_r5_secho_rejects_invalid_link_before_writing[] ______________
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+___________ test_r5_secho_rejects_invalid_link_before_writing[\x1b] ____________
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_ test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b] __
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+___________ test_r5_secho_rejects_invalid_link_before_writing[\x07] ____________
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_ test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x07] __
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+____________ test_r5_secho_rejects_invalid_link_before_writing[\r] _____________
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__ test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\r] ___
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+____________ test_r5_secho_rejects_invalid_link_before_writing[\n] _____________
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__ test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\n] ___
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+_ test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b\x07\r\n] _
+/tests/test_feature_osc8_hyperlink_styling.py:164: in test_r5_secho_rejects_invalid_link_before_writing
+    click.secho("hi", link=link, color=True)
+src/click/termui.py:809: in secho
+    message = style(message, **styles)
+              ^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+__________________ test_r5_nonempty_link_is_inserted_verbatim __________________
+/tests/test_feature_osc8_hyperlink_styling.py:173: in test_r5_nonempty_link_is_inserted_verbatim
+    assert click.style("hi", link=link) == (
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+______________ test_r5_link_none_preserves_existing_style_output _______________
+/tests/test_feature_osc8_hyperlink_styling.py:179: in test_r5_link_none_preserves_existing_style_output
+    assert click.style("hi", link=None) == "hi" + RESET
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: style() got an unexpected keyword argument 'link'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r1_style_link_with_no_other_styles
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r2_style_link_places_osc8_after_sgr_and_before_reset
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r2_all_style_codes_precede_osc8_open
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r3_secho_link_writes_styled_text_to_stdout
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r3_secho_link_err_writes_styled_text_to_stderr
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_links_from_styled_text
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_bel_terminated_link_sequences
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_mixed_link_sequences_and_keep_other_text
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_independent_open_and_close_sequences
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_without_strip_links_keeps_link_sequences
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\x1b]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x1b]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\x07]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x07]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\r]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\r]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\n]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\n]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x1b\x07\r\n]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\x1b]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\x07]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x07]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\r]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\r]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\n]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\n]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b\x07\r\n]
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_nonempty_link_is_inserted_verbatim
+FAILED ../tests/test_feature_osc8_hyperlink_styling.py::test_r5_link_none_preserves_existing_style_output
+========================= 32 failed, 2 passed in 0.20s =========================

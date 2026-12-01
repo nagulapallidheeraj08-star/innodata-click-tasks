@@ -1,0 +1,42 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 34 items
+
+../tests/test_feature_osc8_hyperlink_styling.py::test_r1_style_link_with_no_other_styles PASSED [  2%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r2_style_link_places_osc8_after_sgr_and_before_reset PASSED [  5%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r2_all_style_codes_precede_osc8_open PASSED [  8%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r3_secho_link_writes_styled_text_to_stdout PASSED [ 11%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r3_secho_link_err_writes_styled_text_to_stderr PASSED [ 14%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_links_from_styled_text PASSED [ 17%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_bel_terminated_link_sequences PASSED [ 20%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_mixed_link_sequences_and_keep_other_text PASSED [ 23%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_strip_independent_open_and_close_sequences PASSED [ 26%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r4_unstyle_without_strip_links_keeps_link_sequences PASSED [ 29%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[] PASSED [ 32%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\x1b] PASSED [ 35%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x1b] PASSED [ 38%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\x07] PASSED [ 41%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x07] PASSED [ 44%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\r] PASSED [ 47%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\r] PASSED [ 50%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[\n] PASSED [ 52%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\n] PASSED [ 55%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_style_rejects_invalid_link[https://example.com/\x1b\x07\r\n] PASSED [ 58%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[] PASSED [ 61%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\x1b] PASSED [ 64%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b] PASSED [ 67%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\x07] PASSED [ 70%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x07] PASSED [ 73%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\r] PASSED [ 76%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\r] PASSED [ 79%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[\n] PASSED [ 82%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\n] PASSED [ 85%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_secho_rejects_invalid_link_before_writing[https://example.com/\x1b\x07\r\n] PASSED [ 88%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_nonempty_link_is_inserted_verbatim PASSED [ 91%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r5_link_none_preserves_existing_style_output PASSED [ 94%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r6_style_without_link_is_unchanged PASSED [ 97%]
+../tests/test_feature_osc8_hyperlink_styling.py::test_r6_unstyle_without_strip_links_is_unchanged PASSED [100%]
+
+============================== 34 passed in 0.07s ==============================
