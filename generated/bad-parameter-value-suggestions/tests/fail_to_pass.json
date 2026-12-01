@@ -1,0 +1,13 @@
+[
+ "test_feature_bad_parameter_value_suggestions.py::test_r1_explicit_none_arguments_are_accepted",
+ "test_feature_bad_parameter_value_suggestions.py::test_r1_new_arguments_default_to_none_and_are_keyword_only",
+ "test_feature_bad_parameter_value_suggestions.py::test_r2_single_close_match_is_appended",
+ "test_feature_bad_parameter_value_suggestions.py::test_r2_zero_value_is_matched_as_a_string",
+ "test_feature_bad_parameter_value_suggestions.py::test_r3_at_most_three_close_matches_are_suggested",
+ "test_feature_bad_parameter_value_suggestions.py::test_r3_three_close_matches_are_sorted_lexicographically",
+ "test_feature_bad_parameter_value_suggestions.py::test_r3_two_close_matches_use_plural_form",
+ "test_feature_bad_parameter_value_suggestions.py::test_r4_empty_possibilities_skip_matching",
+ "test_feature_bad_parameter_value_suggestions.py::test_r4_no_close_match_adds_no_suggestion",
+ "test_feature_bad_parameter_value_suggestions.py::test_r4_none_value_skips_matching",
+ "test_feature_bad_parameter_value_suggestions.py::test_r4_omitted_possibilities_skip_matching"
+]

@@ -1,0 +1,21 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 13 items
+
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r1_new_arguments_default_to_none_and_are_keyword_only PASSED [  7%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r1_explicit_none_arguments_are_accepted PASSED [ 15%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r2_single_close_match_is_appended PASSED [ 23%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r2_zero_value_is_matched_as_a_string PASSED [ 30%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_two_close_matches_use_plural_form PASSED [ 38%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_three_close_matches_are_sorted_lexicographically PASSED [ 46%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_at_most_three_close_matches_are_suggested PASSED [ 53%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_no_close_match_adds_no_suggestion PASSED [ 61%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_none_value_skips_matching PASSED [ 69%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_empty_possibilities_skip_matching PASSED [ 76%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_omitted_possibilities_skip_matching PASSED [ 84%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r5_existing_bad_parameter_output_is_unchanged PASSED [ 92%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r5_existing_missing_parameter_output_is_unchanged PASSED [100%]
+
+============================== 13 passed in 0.06s ==============================

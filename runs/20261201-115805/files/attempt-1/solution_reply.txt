@@ -1,0 +1,153 @@
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+def echo(
+    message: object = None,
+    file: t.IO[t.Any] | None = None,
+    nl: bool = True,
+    err: bool = False,
+    color: bool | None = None,
+) -> None:
+=======
+def _format_echo(
+    text: str,
+    width: int | None,
+    initial_indent: str,
+    subsequent_indent: str,
+) -> str:
+    lines: list[str] = []
+    first = True
+
+    for logical_line in text.split("\n"):
+        if not logical_line.strip():
+            lines.append("")
+            first = False
+            continue
+
+        if width is None:
+            indent = initial_indent if first else subsequent_indent
+            lines.append(f"{indent}{logical_line}")
+            first = False
+            continue
+
+        words = logical_line.split()
+        indent = initial_indent if first else subsequent_indent
+        current = f"{indent}{words[0]}"
+
+        for word in words[1:]:
+            candidate = f"{current} {word}"
+
+            if len(candidate) <= width:
+                current = candidate
+            else:
+                lines.append(current)
+                first = False
+                indent = subsequent_indent
+                current = f"{indent}{word}"
+
+        lines.append(current)
+        first = False
+
+    return "\n".join(lines)
+
+
+def echo(
+    message: object = None,
+    file: t.IO[t.Any] | None = None,
+    nl: bool = True,
+    err: bool = False,
+    color: bool | None = None,
+    *,
+    width: int | None = None,
+    initial_indent: str = "",
+    subsequent_indent: str = "",
+) -> None:
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    :param color: Force showing or hiding colors and other styles. By
+        default Click will remove color if the output does not look like
+        an interactive terminal.
+
+    .. versionchanged:: 8.5.0
+        Colorama is no longer used for color on Windows.
+=======
+    :param color: Force showing or hiding colors and other styles. By
+        default Click will remove color if the output does not look like
+        an interactive terminal.
+    :param width: The maximum line width, including indentation. If not
+        set, the message is not wrapped.
+    :param initial_indent: String prepended to the first output line.
+    :param subsequent_indent: String prepended to every output line after
+        the first.
+
+    .. versionadded:: 8.6.0
+        Added the ``width``, ``initial_indent``, and ``subsequent_indent``
+        parameters.
+
+    .. versionchanged:: 8.5.0
+        Colorama is no longer used for color on Windows.
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+        Support colors on Windows if colorama is installed.
+    """
+    if file is None:
+        if err:
+=======
+        Support colors on Windows if colorama is installed.
+    """
+    if not isinstance(initial_indent, str):
+        raise TypeError("'initial_indent' must be a string.")
+
+    if not isinstance(subsequent_indent, str):
+        raise TypeError("'subsequent_indent' must be a string.")
+
+    if "\n" in initial_indent:
+        raise ValueError("'initial_indent' must not contain a newline.")
+
+    if "\n" in subsequent_indent:
+        raise ValueError("'subsequent_indent' must not contain a newline.")
+
+    if width is not None and width < 1:
+        raise ValueError("'width' must be at least 1.")
+
+    format_message = (
+        width is not None or initial_indent != "" or subsequent_indent != ""
+    )
+
+    if format_message and isinstance(message, (bytes, bytearray)):
+        raise TypeError("Formatting options cannot be used with bytes.")
+
+    if file is None:
+        if err:
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    match message:
+        case str() | bytes() | bytearray():
+            out = message
+        case None:
+            out = ""
+        case _:
+            out = str(message)
+
+    if nl:
+=======
+    match message:
+        case str() | bytes() | bytearray():
+            out = message
+        case None:
+            out = ""
+        case _:
+            out = str(message)
+
+    if format_message:
+        out = _format_echo(
+            t.cast(str, out), width, initial_indent, subsequent_indent
+        )
+
+    if nl:
+>>>>>>> REPLACE

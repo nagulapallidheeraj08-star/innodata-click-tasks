@@ -1,0 +1,10 @@
+feature_fail: test_feature_record_prompt_interactions.py::test_r1_confirm_records_raw_entered_value
+E       AttributeError: testing
+test_feature_record_prompt_interactions.py::test_r1_none_prompt_is_normalized_to_empty_string
+E       AttributeError: testing
+test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\n]
+E       AttributeError: testing
+test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\r\n]
+E       AttributeError: testing
+test_feature_record_prompt_interactions.py::test_r1_record_prompts_uses_truthiness
+E       AttributeError: testing

@@ -1,0 +1,81 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 13 items
+
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r1_new_arguments_default_to_none_and_are_keyword_only FAILED [  7%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r1_explicit_none_arguments_are_accepted FAILED [ 15%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r2_single_close_match_is_appended FAILED [ 23%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r2_zero_value_is_matched_as_a_string FAILED [ 30%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_two_close_matches_use_plural_form FAILED [ 38%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_three_close_matches_are_sorted_lexicographically FAILED [ 46%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_at_most_three_close_matches_are_suggested FAILED [ 53%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_no_close_match_adds_no_suggestion FAILED [ 61%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_none_value_skips_matching FAILED [ 69%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_empty_possibilities_skip_matching FAILED [ 76%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_omitted_possibilities_skip_matching FAILED [ 84%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r5_existing_bad_parameter_output_is_unchanged PASSED [ 92%]
+../tests/test_feature_bad_parameter_value_suggestions.py::test_r5_existing_missing_parameter_output_is_unchanged PASSED [100%]
+
+=================================== FAILURES ===================================
+__________ test_r1_new_arguments_default_to_none_and_are_keyword_only __________
+/tests/test_feature_bad_parameter_value_suggestions.py:7: in test_r1_new_arguments_default_to_none_and_are_keyword_only
+    assert exc.value is None
+           ^^^^^^^^^
+E   AttributeError: 'BadParameter' object has no attribute 'value'
+_________________ test_r1_explicit_none_arguments_are_accepted _________________
+/tests/test_feature_bad_parameter_value_suggestions.py:21: in test_r1_explicit_none_arguments_are_accepted
+    exc = click.BadParameter("oops", value=None, possibilities=None)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+____________________ test_r2_single_close_match_is_appended ____________________
+/tests/test_feature_bad_parameter_value_suggestions.py:28: in test_r2_single_close_match_is_appended
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+__________________ test_r2_zero_value_is_matched_as_a_string ___________________
+/tests/test_feature_bad_parameter_value_suggestions.py:44: in test_r2_zero_value_is_matched_as_a_string
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+__________________ test_r3_two_close_matches_use_plural_form ___________________
+/tests/test_feature_bad_parameter_value_suggestions.py:55: in test_r3_two_close_matches_use_plural_form
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+___________ test_r3_three_close_matches_are_sorted_lexicographically ___________
+/tests/test_feature_bad_parameter_value_suggestions.py:69: in test_r3_three_close_matches_are_sorted_lexicographically
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+______________ test_r3_at_most_three_close_matches_are_suggested _______________
+/tests/test_feature_bad_parameter_value_suggestions.py:82: in test_r3_at_most_three_close_matches_are_suggested
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+__________________ test_r4_no_close_match_adds_no_suggestion ___________________
+/tests/test_feature_bad_parameter_value_suggestions.py:104: in test_r4_no_close_match_adds_no_suggestion
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+______________________ test_r4_none_value_skips_matching _______________________
+/tests/test_feature_bad_parameter_value_suggestions.py:115: in test_r4_none_value_skips_matching
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+__________________ test_r4_empty_possibilities_skip_matching ___________________
+/tests/test_feature_bad_parameter_value_suggestions.py:126: in test_r4_empty_possibilities_skip_matching
+    exc = click.BadParameter(
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+_________________ test_r4_omitted_possibilities_skip_matching __________________
+/tests/test_feature_bad_parameter_value_suggestions.py:137: in test_r4_omitted_possibilities_skip_matching
+    exc = click.BadParameter("bad json", value="json")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: BadParameter.__init__() got an unexpected keyword argument 'value'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r1_new_arguments_default_to_none_and_are_keyword_only
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r1_explicit_none_arguments_are_accepted
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r2_single_close_match_is_appended
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r2_zero_value_is_matched_as_a_string
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_two_close_matches_use_plural_form
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_three_close_matches_are_sorted_lexicographically
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r3_at_most_three_close_matches_are_suggested
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_no_close_match_adds_no_suggestion
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_none_value_skips_matching
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_empty_possibilities_skip_matching
+FAILED ../tests/test_feature_bad_parameter_value_suggestions.py::test_r4_omitted_possibilities_skip_matching
+========================= 11 failed, 2 passed in 0.09s =========================

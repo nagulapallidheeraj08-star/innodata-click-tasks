@@ -1,0 +1,119 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 19 items
+
+../tests/test_feature_record_prompt_interactions.py::test_r1_visible_prompts_record_exact_prompt_and_value FAILED [  5%]
+../tests/test_feature_record_prompt_interactions.py::test_r1_confirm_records_raw_entered_value FAILED [ 10%]
+../tests/test_feature_record_prompt_interactions.py::test_r1_none_prompt_is_normalized_to_empty_string FAILED [ 15%]
+../tests/test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\n] FAILED [ 21%]
+../tests/test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\r\n] FAILED [ 26%]
+../tests/test_feature_record_prompt_interactions.py::test_r1_value_keeps_surrounding_spaces FAILED [ 31%]
+../tests/test_feature_record_prompt_interactions.py::test_r1_record_prompts_uses_truthiness_and_default_is_disabled FAILED [ 36%]
+../tests/test_feature_record_prompt_interactions.py::test_r2_hidden_prompt_records_hidden_and_hides_input FAILED [ 42%]
+../tests/test_feature_record_prompt_interactions.py::test_r2_password_option_records_hidden_prompts FAILED [ 47%]
+../tests/test_feature_record_prompt_interactions.py::test_r3_mixed_prompts_are_recorded_in_call_order FAILED [ 52%]
+../tests/test_feature_record_prompt_interactions.py::test_r3_direct_stdin_read_does_not_create_a_record FAILED [ 57%]
+../tests/test_feature_record_prompt_interactions.py::test_r3_prompt_records_are_tuple_and_prompt_record_is_frozen FAILED [ 63%]
+../tests/test_feature_record_prompt_interactions.py::test_r4_exhausted_stdin_contributes_no_record[False] FAILED [ 68%]
+../tests/test_feature_record_prompt_interactions.py::test_r4_exhausted_stdin_contributes_no_record[True] FAILED [ 73%]
+../tests/test_feature_record_prompt_interactions.py::test_r4_earlier_records_survive_later_exhaustion FAILED [ 78%]
+../tests/test_feature_record_prompt_interactions.py::test_r5_default_runner_prompt_output_is_unchanged PASSED [ 84%]
+../tests/test_feature_record_prompt_interactions.py::test_r5_echo_stdin_still_echoes_stdin PASSED [ 89%]
+../tests/test_feature_record_prompt_interactions.py::test_r6_cli_runner_positional_parameters_keep_their_meaning PASSED [ 94%]
+../tests/test_feature_record_prompt_interactions.py::test_r6_result_positional_arguments_keep_their_meaning PASSED [100%]
+
+=================================== FAILURES ===================================
+____________ test_r1_visible_prompts_record_exact_prompt_and_value _____________
+/tests/test_feature_record_prompt_interactions.py:19: in test_r1_visible_prompts_record_exact_prompt_and_value
+    result = CliRunner(record_prompts=True).invoke(cli, input="Alice\ny\n")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+__________________ test_r1_confirm_records_raw_entered_value ___________________
+/tests/test_feature_record_prompt_interactions.py:33: in test_r1_confirm_records_raw_entered_value
+    result = CliRunner(record_prompts=True).invoke(cli, input="n\n")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+______________ test_r1_none_prompt_is_normalized_to_empty_string _______________
+/tests/test_feature_record_prompt_interactions.py:49: in test_r1_none_prompt_is_normalized_to_empty_string
+    result = CliRunner(record_prompts=True).invoke(cli, input="abc\n")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+_________________ test_r1_one_trailing_newline_is_removed[\n] __________________
+/tests/test_feature_record_prompt_interactions.py:63: in test_r1_one_trailing_newline_is_removed
+    result = CliRunner(record_prompts=True).invoke(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+________________ test_r1_one_trailing_newline_is_removed[\r\n] _________________
+/tests/test_feature_record_prompt_interactions.py:63: in test_r1_one_trailing_newline_is_removed
+    result = CliRunner(record_prompts=True).invoke(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+____________________ test_r1_value_keeps_surrounding_spaces ____________________
+/tests/test_feature_record_prompt_interactions.py:78: in test_r1_value_keeps_surrounding_spaces
+    result = CliRunner(record_prompts=True).invoke(cli, input="  padded  \n")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+________ test_r1_record_prompts_uses_truthiness_and_default_is_disabled ________
+/tests/test_feature_record_prompt_interactions.py:91: in test_r1_record_prompts_uses_truthiness_and_default_is_disabled
+    runner = CliRunner(record_prompts=1)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+_____________ test_r2_hidden_prompt_records_hidden_and_hides_input _____________
+/tests/test_feature_record_prompt_interactions.py:114: in test_r2_hidden_prompt_records_hidden_and_hides_input
+    result = CliRunner(record_prompts=True).invoke(cli, input="s3cret\n")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+________________ test_r2_password_option_records_hidden_prompts ________________
+/tests/test_feature_record_prompt_interactions.py:131: in test_r2_password_option_records_hidden_prompts
+    result = CliRunner(record_prompts=True).invoke(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+_______________ test_r3_mixed_prompts_are_recorded_in_call_order _______________
+/tests/test_feature_record_prompt_interactions.py:157: in test_r3_mixed_prompts_are_recorded_in_call_order
+    result = CliRunner(record_prompts=True).invoke(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+______________ test_r3_direct_stdin_read_does_not_create_a_record ______________
+/tests/test_feature_record_prompt_interactions.py:179: in test_r3_direct_stdin_read_does_not_create_a_record
+    result = CliRunner(record_prompts=True).invoke(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+_________ test_r3_prompt_records_are_tuple_and_prompt_record_is_frozen _________
+/tests/test_feature_record_prompt_interactions.py:190: in test_r3_prompt_records_are_tuple_and_prompt_record_is_frozen
+    record = click.testing.PromptRecord("Prompt", "value")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'click.testing' has no attribute 'PromptRecord'
+_____________ test_r4_exhausted_stdin_contributes_no_record[False] _____________
+/tests/test_feature_record_prompt_interactions.py:216: in test_r4_exhausted_stdin_contributes_no_record
+    result = CliRunner(record_prompts=True).invoke(cli, input="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+_____________ test_r4_exhausted_stdin_contributes_no_record[True] ______________
+/tests/test_feature_record_prompt_interactions.py:216: in test_r4_exhausted_stdin_contributes_no_record
+    result = CliRunner(record_prompts=True).invoke(cli, input="")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+_______________ test_r4_earlier_records_survive_later_exhaustion _______________
+/tests/test_feature_record_prompt_interactions.py:230: in test_r4_earlier_records_survive_later_exhaustion
+    result = CliRunner(record_prompts=True).invoke(cli, input="one\n")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   TypeError: CliRunner.__init__() got an unexpected keyword argument 'record_prompts'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_visible_prompts_record_exact_prompt_and_value
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_confirm_records_raw_entered_value
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_none_prompt_is_normalized_to_empty_string
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\n]
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\r\n]
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_value_keeps_surrounding_spaces
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r1_record_prompts_uses_truthiness_and_default_is_disabled
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r2_hidden_prompt_records_hidden_and_hides_input
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r2_password_option_records_hidden_prompts
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r3_mixed_prompts_are_recorded_in_call_order
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r3_direct_stdin_read_does_not_create_a_record
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r3_prompt_records_are_tuple_and_prompt_record_is_frozen
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r4_exhausted_stdin_contributes_no_record[False]
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r4_exhausted_stdin_contributes_no_record[True]
+FAILED ../tests/test_feature_record_prompt_interactions.py::test_r4_earlier_records_survive_later_exhaustion
+========================= 15 failed, 4 passed in 0.21s =========================

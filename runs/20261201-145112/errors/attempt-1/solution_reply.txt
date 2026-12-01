@@ -1,0 +1,78 @@
+=== FILE src/click/exceptions.py
+<<<<<<< SEARCH
+    param: Parameter | None
+    param_hint: cabc.Sequence[str] | str | None
+
+    def __init__(
+        self,
+        message: str,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+    ) -> None:
+        super().__init__(message, ctx)
+        self.param = param
+        self.param_hint = param_hint
+
+    def format_message(self) -> str:
+        if self.param_hint is not None:
+            param_hint = self.param_hint
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)
+        else:
+            return _("Invalid value: {message}").format(message=self.message)
+
+        return _("Invalid value for {param_hint}: {message}").format(
+            param_hint=_join_param_hints(param_hint), message=self.message
+        )
+=======
+    param: Parameter | None
+    param_hint: cabc.Sequence[str] | str | None
+    value: object | None
+    possibilities: list[str] | None
+
+    def __init__(
+        self,
+        message: str,
+        ctx: Context | None = None,
+        param: Parameter | None = None,
+        param_hint: cabc.Sequence[str] | str | None = None,
+        *,
+        value: object | None = None,
+        possibilities: cabc.Iterable[str] | None = None,
+    ) -> None:
+        super().__init__(message, ctx)
+        self.param = param
+        self.param_hint = param_hint
+        self.value = value
+
+        if value is not None and possibilities:
+            from difflib import get_close_matches
+
+            possibilities_ = get_close_matches(
+                str(value), [str(p) for p in possibilities], n=3
+            )
+        else:
+            possibilities_ = None
+
+        self.possibilities = possibilities_ or None
+
+    def format_message(self) -> str:
+        if self.param_hint is not None:
+            param_hint = self.param_hint
+            message = _("Invalid value for {param_hint}: {message}").format(
+                param_hint=_join_param_hints(param_hint), message=self.message
+            )
+        elif self.param is not None:
+            param_hint = self.param.get_error_hint(self.ctx)
+            message = _("Invalid value for {param_hint}: {message}").format(
+                param_hint=_join_param_hints(param_hint), message=self.message
+            )
+        else:
+            message = _("Invalid value: {message}").format(message=self.message)
+
+        if self.possibilities:
+            message = f"{message} {_format_possibilities(self.possibilities)}"
+
+        return message
+>>>>>>> REPLACE

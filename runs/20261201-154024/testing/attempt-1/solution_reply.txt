@@ -1,0 +1,313 @@
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+
+
+class EchoingStdin:
+=======
+ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+
+
+class OutputChunk(t.NamedTuple):
+    """A chunk of output captured from a single stream.
+
+    .. versionadded:: 8.5.0
+    """
+
+    stream: t.Literal["stdout", "stderr"]
+    data: bytes
+
+
+class EchoingStdin:
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+class BytesIOCopy(io.BytesIO):
+    """Patch ``io.BytesIO`` to let the written stream be copied to another.
+
+    .. versionadded:: 8.2
+    """
+
+    copy_to: io.BytesIO
+
+    def __init__(self, copy_to: io.BytesIO) -> None:
+        super().__init__()
+        self.copy_to = copy_to
+
+    def flush(self) -> None:
+        super().flush()
+        self.copy_to.flush()
+
+    def write(self, b: ReadableBuffer) -> int:
+        self.copy_to.write(b)
+        return super().write(b)
+=======
+class BytesIOCopy(io.BytesIO):
+    """Patch ``io.BytesIO`` to let the written stream be copied to another.
+
+    .. versionadded:: 8.2
+    """
+
+    copy_to: io.BytesIO
+    stream: t.Literal["stdout", "stderr"] | None
+    chunks: list[OutputChunk] | None
+
+    def __init__(
+        self,
+        copy_to: io.BytesIO,
+        stream: t.Literal["stdout", "stderr"] | None = None,
+        chunks: list[OutputChunk] | None = None,
+    ) -> None:
+        super().__init__()
+        self.copy_to = copy_to
+        self.stream = stream
+        self.chunks = chunks
+
+    def flush(self) -> None:
+        super().flush()
+        self.copy_to.flush()
+
+    def write(self, b: ReadableBuffer) -> int:
+        self.copy_to.write(b)
+        written = super().write(b)
+
+        if self.chunks is not None and self.stream is not None and b:
+            self.chunks.append(OutputChunk(self.stream, bytes(b)))
+
+        return written
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+class StreamMixer:
+    """Mixes `<stdout>` and `<stderr>` streams.
+
+    The result is available in the ``output`` attribute.
+
+    .. versionadded:: 8.2
+    """
+
+    output: io.BytesIO
+    stdout: BytesIOCopy
+    stderr: BytesIOCopy
+
+    def __init__(self) -> None:
+        self.output = io.BytesIO()
+        self.stdout = BytesIOCopy(copy_to=self.output)
+        self.stderr = BytesIOCopy(copy_to=self.output)
+=======
+class StreamMixer:
+    """Mixes `<stdout>` and `<stderr>` streams.
+
+    The result is available in the ``output`` attribute.
+
+    .. versionadded:: 8.2
+    """
+
+    output: io.BytesIO
+    stdout: BytesIOCopy
+    stderr: BytesIOCopy
+    chunks: list[OutputChunk] | None
+
+    def __init__(self, *, record_chunks: bool = False) -> None:
+        self.output = io.BytesIO()
+        self.chunks = [] if record_chunks else None
+        self.stdout = BytesIOCopy(
+            copy_to=self.output, stream="stdout", chunks=self.chunks
+        )
+        self.stderr = BytesIOCopy(
+            copy_to=self.output, stream="stderr", chunks=self.chunks
+        )
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    :param exc_info: Exception information (exception type, exception instance,
+        traceback type).
+
+    .. versionchanged:: 8.2
+=======
+    :param exc_info: Exception information (exception type, exception instance,
+        traceback type).
+    :param output_chunks: The output chunks recorded for each write, if
+        recording was enabled.
+
+    .. versionchanged:: 8.2
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    runner: CliRunner
+    stdout_bytes: bytes
+    stderr_bytes: bytes
+    output_bytes: bytes
+    return_value: t.Any
+    exit_code: int
+    exception: BaseException | None
+    exc_info: ExceptionInfo | None
+
+    def __init__(
+        self,
+        runner: CliRunner,
+        stdout_bytes: bytes,
+        stderr_bytes: bytes,
+        output_bytes: bytes,
+        return_value: t.Any,
+        exit_code: int,
+        exception: BaseException | None,
+        exc_info: ExceptionInfo | None = None,
+    ) -> None:
+        self.runner = runner
+        self.stdout_bytes = stdout_bytes
+        self.stderr_bytes = stderr_bytes
+        self.output_bytes = output_bytes
+        self.return_value = return_value
+        self.exit_code = exit_code
+        self.exception = exception
+        self.exc_info = exc_info
+=======
+    runner: CliRunner
+    stdout_bytes: bytes
+    stderr_bytes: bytes
+    output_bytes: bytes
+    return_value: t.Any
+    exit_code: int
+    exception: BaseException | None
+    exc_info: ExceptionInfo | None
+    _output_chunks: tuple[OutputChunk, ...]
+
+    def __init__(
+        self,
+        runner: CliRunner,
+        stdout_bytes: bytes,
+        stderr_bytes: bytes,
+        output_bytes: bytes,
+        return_value: t.Any,
+        exit_code: int,
+        exception: BaseException | None,
+        exc_info: ExceptionInfo | None = None,
+        output_chunks: tuple[OutputChunk, ...] = (),
+    ) -> None:
+        self.runner = runner
+        self.stdout_bytes = stdout_bytes
+        self.stderr_bytes = stderr_bytes
+        self.output_bytes = output_bytes
+        self.return_value = return_value
+        self.exit_code = exit_code
+        self.exception = exception
+        self.exc_info = exc_info
+        self._output_chunks = output_chunks
+
+    @property
+    def output_chunks(self) -> tuple[OutputChunk, ...]:
+        """The captured output chunks in the order they were written.
+
+        Returns an empty tuple when output chunk recording was not enabled.
+
+        .. versionadded:: 8.5.0
+        """
+        return self._output_chunks
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        ``fd`` is not supported on Windows.
+
+    .. versionchanged:: 8.4.0
+=======
+        ``fd`` is not supported on Windows.
+    :param record_output_chunks: If ``True``, retain each write to captured
+        stdout and stderr as an :class:`OutputChunk`, available from
+        :attr:`Result.output_chunks`. Defaults to ``False``.
+
+    .. versionchanged:: 8.4.0
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    charset: str
+    env: cabc.Mapping[str, str | None]
+    echo_stdin: bool
+    catch_exceptions: bool
+    capture: CaptureMode
+
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: cabc.Mapping[str, str | None] | None = None,
+        echo_stdin: bool = False,
+        catch_exceptions: bool = True,
+        capture: CaptureMode = "sys",
+    ) -> None:
+=======
+    charset: str
+    env: cabc.Mapping[str, str | None]
+    echo_stdin: bool
+    catch_exceptions: bool
+    capture: CaptureMode
+    record_output_chunks: bool
+
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: cabc.Mapping[str, str | None] | None = None,
+        echo_stdin: bool = False,
+        catch_exceptions: bool = True,
+        capture: CaptureMode = "sys",
+        *,
+        record_output_chunks: bool = False,
+    ) -> None:
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        self.catch_exceptions = catch_exceptions
+        self.capture = capture
+=======
+        self.catch_exceptions = catch_exceptions
+        self.capture = capture
+        self.record_output_chunks = record_output_chunks
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        stream_mixer = StreamMixer()
+=======
+        stream_mixer = StreamMixer(record_chunks=self.record_output_chunks)
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+                stdout = outstreams[0].getvalue()
+                stderr = outstreams[1].getvalue()
+                output = outstreams[2].getvalue()
+
+        return Result(
+            runner=self,
+            stdout_bytes=stdout,
+            stderr_bytes=stderr,
+            output_bytes=output,
+            return_value=return_value,
+            exit_code=exit_code,
+            exception=exception,
+            exc_info=exc_info,  # type: ignore
+        )
+=======
+                stdout = outstreams[0].getvalue()
+                stderr = outstreams[1].getvalue()
+                output = outstreams[2].getvalue()
+                chunks = tuple(getattr(outstreams[0], "chunks", None) or ())
+
+        return Result(
+            runner=self,
+            stdout_bytes=stdout,
+            stderr_bytes=stderr,
+            output_bytes=output,
+            return_value=return_value,
+            exit_code=exit_code,
+            exception=exception,
+            exc_info=exc_info,  # type: ignore
+            output_chunks=chunks,
+        )
+>>>>>>> REPLACE

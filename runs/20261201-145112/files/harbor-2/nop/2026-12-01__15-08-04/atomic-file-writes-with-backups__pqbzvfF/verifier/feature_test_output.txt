@@ -1,0 +1,113 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 18 items
+
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_import_and_write FAILED [  5%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_pathlike_filename_and_default_mode FAILED [ 11%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_encoding_parameter_is_honored FAILED [ 16%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_binary_write_mode FAILED [ 22%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[r] FAILED [ 27%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[rb] FAILED [ 33%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[a] FAILED [ 38%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[ab] FAILED [ 44%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[a+] FAILED [ 50%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_filesystem_errors_propagate_as_oserror FAILED [ 55%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r2_existing_file_backup_content_and_mode FAILED [ 61%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r2_existing_backup_is_overwritten_with_original FAILED [ 66%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r3_missing_target_creates_no_backup FAILED [ 72%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r3_dash_filename_does_not_create_backup FAILED [ 77%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r4_custom_backup_suffix FAILED [ 83%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r5_empty_suffix_raises_and_preserves_target FAILED [ 88%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r5_empty_suffix_checked_before_filesystem_access FAILED [ 94%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r6_open_file_atomic_has_no_backup PASSED [100%]
+
+=================================== FAILURES ===================================
+___________________________ test_r1_import_and_write ___________________________
+/tests/test_feature_atomic_file_writes_with_backups.py:9: in test_r1_import_and_write
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+__________________ test_r1_pathlike_filename_and_default_mode __________________
+/tests/test_feature_atomic_file_writes_with_backups.py:20: in test_r1_pathlike_filename_and_default_mode
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+____________________ test_r1_encoding_parameter_is_honored _____________________
+/tests/test_feature_atomic_file_writes_with_backups.py:30: in test_r1_encoding_parameter_is_honored
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+__________________________ test_r1_binary_write_mode ___________________________
+/tests/test_feature_atomic_file_writes_with_backups.py:40: in test_r1_binary_write_mode
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+___________ test_r1_read_only_and_append_modes_raise_value_error[r] ____________
+/tests/test_feature_atomic_file_writes_with_backups.py:51: in test_r1_read_only_and_append_modes_raise_value_error
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+___________ test_r1_read_only_and_append_modes_raise_value_error[rb] ___________
+/tests/test_feature_atomic_file_writes_with_backups.py:51: in test_r1_read_only_and_append_modes_raise_value_error
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+___________ test_r1_read_only_and_append_modes_raise_value_error[a] ____________
+/tests/test_feature_atomic_file_writes_with_backups.py:51: in test_r1_read_only_and_append_modes_raise_value_error
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+___________ test_r1_read_only_and_append_modes_raise_value_error[ab] ___________
+/tests/test_feature_atomic_file_writes_with_backups.py:51: in test_r1_read_only_and_append_modes_raise_value_error
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+___________ test_r1_read_only_and_append_modes_raise_value_error[a+] ___________
+/tests/test_feature_atomic_file_writes_with_backups.py:51: in test_r1_read_only_and_append_modes_raise_value_error
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+________________ test_r1_filesystem_errors_propagate_as_oserror ________________
+/tests/test_feature_atomic_file_writes_with_backups.py:58: in test_r1_filesystem_errors_propagate_as_oserror
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+________________ test_r2_existing_file_backup_content_and_mode _________________
+/tests/test_feature_atomic_file_writes_with_backups.py:68: in test_r2_existing_file_backup_content_and_mode
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+_____________ test_r2_existing_backup_is_overwritten_with_original _____________
+/tests/test_feature_atomic_file_writes_with_backups.py:85: in test_r2_existing_backup_is_overwritten_with_original
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+___________________ test_r3_missing_target_creates_no_backup ___________________
+/tests/test_feature_atomic_file_writes_with_backups.py:105: in test_r3_missing_target_creates_no_backup
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+_________________ test_r3_dash_filename_does_not_create_backup _________________
+/tests/test_feature_atomic_file_writes_with_backups.py:117: in test_r3_dash_filename_does_not_create_backup
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+_________________________ test_r4_custom_backup_suffix _________________________
+/tests/test_feature_atomic_file_writes_with_backups.py:131: in test_r4_custom_backup_suffix
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+_______________ test_r5_empty_suffix_raises_and_preserves_target _______________
+/tests/test_feature_atomic_file_writes_with_backups.py:147: in test_r5_empty_suffix_raises_and_preserves_target
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+____________ test_r5_empty_suffix_checked_before_filesystem_access _____________
+/tests/test_feature_atomic_file_writes_with_backups.py:163: in test_r5_empty_suffix_checked_before_filesystem_access
+    from click.utils import open_file_with_backup
+E   ImportError: cannot import name 'open_file_with_backup' from 'click.utils' (/click/src/click/utils.py)
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_import_and_write
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_pathlike_filename_and_default_mode
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_encoding_parameter_is_honored
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_binary_write_mode
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[r]
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[rb]
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[a]
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[ab]
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[a+]
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_filesystem_errors_propagate_as_oserror
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r2_existing_file_backup_content_and_mode
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r2_existing_backup_is_overwritten_with_original
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r3_missing_target_creates_no_backup
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r3_dash_filename_does_not_create_backup
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r4_custom_backup_suffix
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r5_empty_suffix_raises_and_preserves_target
+FAILED ../tests/test_feature_atomic_file_writes_with_backups.py::test_r5_empty_suffix_checked_before_filesystem_access
+========================= 17 failed, 1 passed in 0.12s =========================

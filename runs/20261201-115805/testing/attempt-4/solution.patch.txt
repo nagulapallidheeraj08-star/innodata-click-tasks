@@ -1,0 +1,163 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..1c420d4 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -2,6 +2,7 @@ from __future__ import annotations
+ 
+ import collections.abc as cabc
+ import contextlib
++import dataclasses
+ import io
+ import os
+ import pdb
+@@ -228,6 +229,20 @@ def make_input_stream(
+     return io.BytesIO(input)
+ 
+ 
++@dataclasses.dataclass(frozen=True)
++class PromptRecord:
++    """A record of an interactive prompt answered during an invocation.
++
++    :param prompt: The prompt text shown to the user.
++    :param value: The value entered by the user.
++    :param hidden: Whether the input was hidden, such as a password.
++    """
++
++    prompt: str
++    value: str
++    hidden: bool = False
++
++
+ class Result:
+     """Holds the captured result of an invoked CLI script.
+ 
+@@ -241,6 +256,7 @@ class Result:
+     :param exception: The exception that happened if one did.
+     :param exc_info: Exception information (exception type, exception instance,
+         traceback type).
++    :param prompt_records: Records of prompts answered during the invocation.
+ 
+     .. versionchanged:: 8.2
+         ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+@@ -258,6 +274,7 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    prompt_records: tuple[PromptRecord, ...]
+ 
+     def __init__(
+         self,
+@@ -269,6 +286,8 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        *,
++        prompt_records: cabc.Sequence[PromptRecord] = (),
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +297,7 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self.prompt_records = tuple(prompt_records)
+ 
+     @property
+     def output(self) -> str:
+@@ -336,6 +356,8 @@ class CliRunner:
+         ``1`` and ``2`` via :func:`os.dup2` to a temporary file, also catching
+         output from stale stream references, C extensions, and subprocesses.
+         ``fd`` is not supported on Windows.
++    :param record_prompts: If true, record prompts answered during an
++        invocation on :attr:`Result.prompt_records`.
+ 
+     .. versionchanged:: 8.4.0
+         Added the ``capture`` parameter. The default ``sys`` mode no longer exposes the
+@@ -355,6 +377,8 @@ class CliRunner:
+     echo_stdin: bool
+     catch_exceptions: bool
+     capture: CaptureMode
++    record_prompts: bool
++    _prompt_records: list[PromptRecord] | None
+ 
+     def __init__(
+         self,
+@@ -363,6 +387,8 @@ class CliRunner:
+         echo_stdin: bool = False,
+         catch_exceptions: bool = True,
+         capture: CaptureMode = "sys",
++        *,
++        record_prompts: bool = False,
+     ) -> None:
+         if capture not in {"sys", "fd"}:
+             raise ValueError(
+@@ -377,6 +403,8 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self.record_prompts = record_prompts
++        self._prompt_records: list[PromptRecord] | None = None
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -437,6 +465,15 @@ class CliRunner:
+         old_forced_width = formatting.FORCED_WIDTH
+         formatting.FORCED_WIDTH = 80
+ 
++        prompt_records: list[PromptRecord] | None
++        if self.record_prompts:
++            prompt_records = self._prompt_records
++            if prompt_records is None:
++                prompt_records = []
++                self._prompt_records = prompt_records
++        else:
++            prompt_records = None
++
+         env = self.make_env(env)
+ 
+         stream_mixer = StreamMixer()
+@@ -479,6 +516,8 @@ class CliRunner:
+                 raise EOFError() from e
+             sys.stdout.write(f"{val}\n")
+             sys.stdout.flush()
++            if prompt_records is not None:
++                prompt_records.append(PromptRecord(prompt or "", val))
+             return val
+ 
+         @_pause_echo(echo_input)  # type: ignore
+@@ -486,9 +525,12 @@ class CliRunner:
+             sys.stdout.write(f"{prompt or ''}\n")
+             sys.stdout.flush()
+             try:
+-                return next(text_input).rstrip("\r\n")
++                val = next(text_input).rstrip("\r\n")
+             except StopIteration as e:
+                 raise EOFError() from e
++            if prompt_records is not None:
++                prompt_records.append(PromptRecord(prompt or "", val, True))
++            return val
+ 
+         @_pause_echo(echo_input)  # type: ignore
+         def _getchar(echo: bool) -> str:
+@@ -662,6 +704,13 @@ class CliRunner:
+             except OSError:
+                 cap_out = cap_err = None
+ 
++        prompt_records: list[PromptRecord] | None = None
++        if self.record_prompts:
++            prompt_records = []
++            self._prompt_records = prompt_records
++        else:
++            self._prompt_records = None
++
+         with self.isolation(input=input, env=env, color=color) as outstreams:
+             # Point the captured streams' fileno() at the saved (original)
+             # fd so that C-level consumers like faulthandler keep working
+@@ -735,6 +784,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            prompt_records=prompt_records or (),
+         )
+ 
+     @contextlib.contextmanager

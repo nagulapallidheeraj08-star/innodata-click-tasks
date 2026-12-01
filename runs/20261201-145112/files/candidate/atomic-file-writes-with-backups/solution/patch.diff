@@ -1,0 +1,48 @@
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 617ff5e..0cbddd5 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -427,6 +427,43 @@ def open_file(
+     return f
+ 
+ 
++def open_file_with_backup(
++    filename: str | os.PathLike[str],
++    mode: str = "w",
++    encoding: str | None = None,
++    errors: str | None = "strict",
++    backup_suffix: str = ".bak",
++) -> t.IO[t.Any]:
++    """Open a file atomically, backing up an existing file first.
++
++    If ``filename`` is not ``'-'`` and refers to an existing regular file,
++    its contents and metadata are copied to ``filename + backup_suffix``
++    before the atomic stream is opened. Otherwise no backup is created.
++
++    :param filename: The name or Path of the file to open, or ``'-'`` for
++        ``stdout``.
++    :param mode: The mode in which to open the file.
++    :param encoding: The encoding to decode or encode a file opened in
++        text mode.
++    :param errors: The error handling mode.
++    :param backup_suffix: The suffix appended to the filename for the
++        backup copy. Must not be empty.
++
++    .. versionadded:: 8.5.0
++    """
++    if not backup_suffix:
++        raise ValueError("backup_suffix must not be empty")
++
++    name = os.fspath(filename)
++
++    if name != "-" and os.path.isfile(name):
++        import shutil
++
++        shutil.copy2(name, name + backup_suffix)
++
++    return open_file(filename, mode, encoding, errors, atomic=True)
++
++
+ def format_filename(
+     filename: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+     shorten: bool = False,

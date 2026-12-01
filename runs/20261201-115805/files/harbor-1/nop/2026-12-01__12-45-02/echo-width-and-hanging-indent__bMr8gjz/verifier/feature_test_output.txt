@@ -1,0 +1,151 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 41 items
+
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_indent_without_wrapping FAILED [  2%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_no_reflow_when_width_is_none FAILED [  4%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_initial_indent_only_applies_to_first_line FAILED [  7%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_subsequent_indent_applies_to_later_lines FAILED [  9%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r2_wraps_at_whitespace FAILED [ 12%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r2_non_blank_lines_fit_within_width FAILED [ 14%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r2_long_words_are_not_split FAILED [ 17%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r3_hanging_indent_wraps_exactly FAILED [ 19%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r3_width_includes_indentation FAILED [ 21%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r4_explicit_newlines_wrap_independently FAILED [ 24%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r4_whitespace_only_lines_have_no_indent FAILED [ 26%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r4_trailing_newline_creates_unindented_blank_line FAILED [ 29%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_width_less_than_one_raises_before_output[0] FAILED [ 31%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_width_less_than_one_raises_before_output[-1] FAILED [ 34%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_width_less_than_one_raises_before_output[-5] FAILED [ 36%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs0] FAILED [ 39%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs1] FAILED [ 41%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs2] FAILED [ 43%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs3] FAILED [ 46%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_non_str_indent_raises_before_output[kwargs0] PASSED [ 48%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_non_str_indent_raises_before_output[kwargs1] PASSED [ 51%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_non_str_indent_raises_before_output[kwargs2] PASSED [ 53%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_non_str_indent_raises_before_output[kwargs3] PASSED [ 56%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_non_str_indent_raises_before_output[kwargs4] PASSED [ 58%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs0-hello] PASSED [ 60%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs0-message1] PASSED [ 63%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs1-hello] PASSED [ 65%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs1-message1] PASSED [ 68%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs2-hello] PASSED [ 70%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs2-message1] PASSED [ 73%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs3-hello] PASSED [ 75%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_formatting_raises_before_output[kwargs3-message1] PASSED [ 78%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_empty_indents_and_no_width_is_allowed FAILED [ 80%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_text_default_newline_and_flush PASSED [ 82%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_text_nl_true_appends_exactly_one_newline PASSED [ 85%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_text_nl_false_has_no_added_newline PASSED [ 87%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_bytes_default_newline_and_flush PASSED [ 90%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_bytes_nl_false_has_no_added_newline PASSED [ 92%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_err_selects_stderr PASSED [ 95%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_ansi_codes_stripped_for_non_terminal_output PASSED [ 97%]
+../tests/test_feature_echo_width_and_hanging_indent.py::test_r6_color_true_keeps_ansi_codes PASSED [100%]
+
+=================================== FAILURES ===================================
+_______________________ test_r1_indent_without_wrapping ________________________
+/tests/test_feature_echo_width_and_hanging_indent.py:31: in test_r1_indent_without_wrapping
+    result = click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'initial_indent'
+_____________________ test_r1_no_reflow_when_width_is_none _____________________
+/tests/test_feature_echo_width_and_hanging_indent.py:45: in test_r1_no_reflow_when_width_is_none
+    click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'width'
+______________ test_r1_initial_indent_only_applies_to_first_line _______________
+/tests/test_feature_echo_width_and_hanging_indent.py:59: in test_r1_initial_indent_only_applies_to_first_line
+    click.echo("a\nb\nc", file=buf, initial_indent="*> ")
+E   TypeError: echo() got an unexpected keyword argument 'initial_indent'
+_______________ test_r1_subsequent_indent_applies_to_later_lines _______________
+/tests/test_feature_echo_width_and_hanging_indent.py:67: in test_r1_subsequent_indent_applies_to_later_lines
+    click.echo("a\nb\nc", file=buf, subsequent_indent=".. ")
+E   TypeError: echo() got an unexpected keyword argument 'subsequent_indent'
+_________________________ test_r2_wraps_at_whitespace __________________________
+/tests/test_feature_echo_width_and_hanging_indent.py:75: in test_r2_wraps_at_whitespace
+    click.echo("alpha beta gamma", file=buf, width=12)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+___________________ test_r2_non_blank_lines_fit_within_width ___________________
+/tests/test_feature_echo_width_and_hanging_indent.py:83: in test_r2_non_blank_lines_fit_within_width
+    click.echo("aa bb cc dd ee", file=buf, width=5)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+_______________________ test_r2_long_words_are_not_split _______________________
+/tests/test_feature_echo_width_and_hanging_indent.py:95: in test_r2_long_words_are_not_split
+    click.echo("a extraordinarily end", file=buf, width=5)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+_____________________ test_r3_hanging_indent_wraps_exactly _____________________
+/tests/test_feature_echo_width_and_hanging_indent.py:103: in test_r3_hanging_indent_wraps_exactly
+    click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'width'
+______________________ test_r3_width_includes_indentation ______________________
+/tests/test_feature_echo_width_and_hanging_indent.py:117: in test_r3_width_includes_indentation
+    click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'width'
+_________________ test_r4_explicit_newlines_wrap_independently _________________
+/tests/test_feature_echo_width_and_hanging_indent.py:135: in test_r4_explicit_newlines_wrap_independently
+    click.echo("one two three\n\nfour five", file=buf, width=7)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+_________________ test_r4_whitespace_only_lines_have_no_indent _________________
+/tests/test_feature_echo_width_and_hanging_indent.py:143: in test_r4_whitespace_only_lines_have_no_indent
+    click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'width'
+____________ test_r4_trailing_newline_creates_unindented_blank_line ____________
+/tests/test_feature_echo_width_and_hanging_indent.py:157: in test_r4_trailing_newline_creates_unindented_blank_line
+    click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'initial_indent'
+_____________ test_r5_width_less_than_one_raises_before_output[0] ______________
+/tests/test_feature_echo_width_and_hanging_indent.py:172: in test_r5_width_less_than_one_raises_before_output
+    click.echo("hello", file=buf, width=width)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+_____________ test_r5_width_less_than_one_raises_before_output[-1] _____________
+/tests/test_feature_echo_width_and_hanging_indent.py:172: in test_r5_width_less_than_one_raises_before_output
+    click.echo("hello", file=buf, width=width)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+_____________ test_r5_width_less_than_one_raises_before_output[-5] _____________
+/tests/test_feature_echo_width_and_hanging_indent.py:172: in test_r5_width_less_than_one_raises_before_output
+    click.echo("hello", file=buf, width=width)
+E   TypeError: echo() got an unexpected keyword argument 'width'
+__________ test_r5_indent_with_newline_raises_before_output[kwargs0] ___________
+/tests/test_feature_echo_width_and_hanging_indent.py:191: in test_r5_indent_with_newline_raises_before_output
+    click.echo("hello", file=buf, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'initial_indent'
+__________ test_r5_indent_with_newline_raises_before_output[kwargs1] ___________
+/tests/test_feature_echo_width_and_hanging_indent.py:191: in test_r5_indent_with_newline_raises_before_output
+    click.echo("hello", file=buf, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'initial_indent'
+__________ test_r5_indent_with_newline_raises_before_output[kwargs2] ___________
+/tests/test_feature_echo_width_and_hanging_indent.py:191: in test_r5_indent_with_newline_raises_before_output
+    click.echo("hello", file=buf, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'subsequent_indent'
+__________ test_r5_indent_with_newline_raises_before_output[kwargs3] ___________
+/tests/test_feature_echo_width_and_hanging_indent.py:191: in test_r5_indent_with_newline_raises_before_output
+    click.echo("hello", file=buf, **kwargs)
+E   TypeError: echo() got an unexpected keyword argument 'subsequent_indent'
+___________ test_r5_bytes_with_empty_indents_and_no_width_is_allowed ___________
+/tests/test_feature_echo_width_and_hanging_indent.py:240: in test_r5_bytes_with_empty_indents_and_no_width_is_allowed
+    result = click.echo(
+E   TypeError: echo() got an unexpected keyword argument 'width'
+=========================== short test summary info ============================
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_indent_without_wrapping
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_no_reflow_when_width_is_none
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_initial_indent_only_applies_to_first_line
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r1_subsequent_indent_applies_to_later_lines
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r2_wraps_at_whitespace
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r2_non_blank_lines_fit_within_width
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r2_long_words_are_not_split
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r3_hanging_indent_wraps_exactly
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r3_width_includes_indentation
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r4_explicit_newlines_wrap_independently
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r4_whitespace_only_lines_have_no_indent
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r4_trailing_newline_creates_unindented_blank_line
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_width_less_than_one_raises_before_output[0]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_width_less_than_one_raises_before_output[-1]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_width_less_than_one_raises_before_output[-5]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs0]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs1]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs2]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_indent_with_newline_raises_before_output[kwargs3]
+FAILED ../tests/test_feature_echo_width_and_hanging_indent.py::test_r5_bytes_with_empty_indents_and_no_width_is_allowed
+======================== 20 failed, 21 passed in 0.21s =========================

@@ -1,0 +1,25 @@
+schema_version = "1.4"
+
+[task]
+name = "click/atomic-file-writes-with-backups"
+description = "Atomic file writes with opt-in backups"
+
+[metadata]
+category = "programming"
+area = "files"
+repo = "https://github.com/pallets/click"
+license = "BSD-3-Clause"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+generated_by_model = "opencode/deepseek-v4.1-flash-free"
+
+[verifier]
+timeout_sec = 300.0
+
+[agent]
+timeout_sec = 900.0
+
+[environment]
+network_mode = "no-network"
+cpus = 2
+memory_mb = 2048
+storage_mb = 5120

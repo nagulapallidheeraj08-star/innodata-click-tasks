@@ -1,0 +1,62 @@
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+import re
+import sys
+=======
+import re
+import shutil
+import sys
+>>>>>>> REPLACE
+
+=== FILE src/click/utils.py
+<<<<<<< SEARCH
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+
+
+def format_filename(
+=======
+    if not should_close:
+        f = t.cast("t.IO[t.Any]", _KeepOpenFile(f))
+
+    return f
+
+
+def open_file_with_backup(
+    filename: str | os.PathLike[str],
+    mode: str = "w",
+    encoding: str | None = None,
+    errors: str | None = "strict",
+    backup_suffix: str = ".bak",
+) -> t.IO[t.Any]:
+    """Open a file atomically, copying an existing file to a backup first.
+
+    The file is opened using :func:`open_file` with ``atomic=True``. If
+    the target is an existing regular file and is not ``'-'``, it is
+    copied to ``os.fspath(filename) + backup_suffix`` before opening.
+
+    :param filename: The name or Path of the file to open, or ``'-'`` for
+        ``stdout``.
+    :param mode: The mode in which to open the file. Only modes supported
+        by atomic writes are allowed.
+    :param encoding: The encoding to decode or encode a file opened in
+        text mode.
+    :param errors: The error handling mode.
+    :param backup_suffix: The suffix appended to the filename for the
+        backup. Must not be empty.
+    """
+    if not backup_suffix:
+        raise ValueError("backup_suffix must not be empty")
+
+    target = os.fspath(filename)
+
+    if target != "-" and os.path.isfile(target):
+        shutil.copy2(target, target + backup_suffix)
+
+    return open_file(filename, mode, encoding, errors, atomic=True)
+
+
+def format_filename(
+>>>>>>> REPLACE

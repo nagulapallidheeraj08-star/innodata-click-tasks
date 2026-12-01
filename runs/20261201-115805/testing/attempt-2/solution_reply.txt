@@ -1,0 +1,290 @@
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+import contextlib
+import io
+=======
+import contextlib
+import dataclasses
+import io
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+class Result:
+    """Holds the captured result of an invoked CLI script.
+=======
+@dataclasses.dataclass(frozen=True)
+class PromptRecord:
+    """A record of an interactive prompt answered during an invocation.
+
+    :param prompt: The prompt text shown to the user.
+    :param value: The value entered by the user.
+    :param hidden: Whether the input was hidden, such as a password.
+    """
+
+    prompt: str
+    value: str
+    hidden: bool = False
+
+
+class Result:
+    """Holds the captured result of an invoked CLI script.
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    :param exc_info: Exception information (exception type, exception instance,
+        traceback type).
+
+    .. versionchanged:: 8.2
+=======
+    :param exc_info: Exception information (exception type, exception instance,
+        traceback type).
+    :param prompt_records: Records of prompts answered during the invocation.
+
+    .. versionchanged:: 8.2
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    exception: BaseException | None
+    exc_info: ExceptionInfo | None
+
+    def __init__(
+=======
+    exception: BaseException | None
+    exc_info: ExceptionInfo | None
+    prompt_records: tuple[PromptRecord, ...]
+
+    def __init__(
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        runner: CliRunner,
+        stdout_bytes: bytes,
+        stderr_bytes: bytes,
+        output_bytes: bytes,
+        return_value: t.Any,
+        exit_code: int,
+        exception: BaseException | None,
+        exc_info: ExceptionInfo | None = None,
+    ) -> None:
+        self.runner = runner
+        self.stdout_bytes = stdout_bytes
+        self.stderr_bytes = stderr_bytes
+        self.output_bytes = output_bytes
+        self.return_value = return_value
+        self.exit_code = exit_code
+        self.exception = exception
+        self.exc_info = exc_info
+=======
+    def __init__(
+        self,
+        runner: CliRunner,
+        stdout_bytes: bytes,
+        stderr_bytes: bytes,
+        output_bytes: bytes,
+        return_value: t.Any,
+        exit_code: int,
+        exception: BaseException | None,
+        exc_info: ExceptionInfo | None = None,
+        *,
+        prompt_records: cabc.Sequence[PromptRecord] = (),
+    ) -> None:
+        self.runner = runner
+        self.stdout_bytes = stdout_bytes
+        self.stderr_bytes = stderr_bytes
+        self.output_bytes = output_bytes
+        self.return_value = return_value
+        self.exit_code = exit_code
+        self.exception = exception
+        self.exc_info = exc_info
+        self.prompt_records = tuple(prompt_records)
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    catch_exceptions: bool
+    capture: CaptureMode
+
+    def __init__(
+=======
+    catch_exceptions: bool
+    capture: CaptureMode
+    record_prompts: bool
+    _prompt_records: list[PromptRecord] | None
+
+    def __init__(
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        ``fd`` is not supported on Windows.
+
+    .. versionchanged:: 8.4.0
+=======
+        ``fd`` is not supported on Windows.
+    :param record_prompts: If true, record prompts answered during an
+        invocation on :attr:`Result.prompt_records`.
+
+    .. versionchanged:: 8.4.0
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: cabc.Mapping[str, str | None] | None = None,
+        echo_stdin: bool = False,
+        catch_exceptions: bool = True,
+        capture: CaptureMode = "sys",
+    ) -> None:
+        if capture not in {"sys", "fd"}:
+            raise ValueError(
+                f"capture={capture!r} is not valid. Choose from 'sys' or 'fd'."
+            )
+        if capture == "fd" and sys.platform == "win32":
+            raise ValueError(
+                f"capture={capture!r} is not supported on Windows. Use 'sys'."
+            )
+        self.charset = charset
+        self.env = env or {}
+        self.echo_stdin = echo_stdin
+        self.catch_exceptions = catch_exceptions
+        self.capture = capture
+=======
+    def __init__(
+        self,
+        charset: str = "utf-8",
+        env: cabc.Mapping[str, str | None] | None = None,
+        echo_stdin: bool = False,
+        catch_exceptions: bool = True,
+        capture: CaptureMode = "sys",
+        *,
+        record_prompts: bool = False,
+    ) -> None:
+        if capture not in {"sys", "fd"}:
+            raise ValueError(
+                f"capture={capture!r} is not valid. Choose from 'sys' or 'fd'."
+            )
+        if capture == "fd" and sys.platform == "win32":
+            raise ValueError(
+                f"capture={capture!r} is not supported on Windows. Use 'sys'."
+            )
+        self.charset = charset
+        self.env = env or {}
+        self.echo_stdin = echo_stdin
+        self.catch_exceptions = catch_exceptions
+        self.capture = capture
+        self.record_prompts = record_prompts
+        self._prompt_records: list[PromptRecord] | None = None
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        old_forced_width = formatting.FORCED_WIDTH
+        formatting.FORCED_WIDTH = 80
+
+        env = self.make_env(env)
+=======
+        old_forced_width = formatting.FORCED_WIDTH
+        formatting.FORCED_WIDTH = 80
+
+        prompt_records: list[PromptRecord] | None
+        if self.record_prompts:
+            prompt_records = self._prompt_records
+            if prompt_records is None:
+                prompt_records = []
+                self._prompt_records = prompt_records
+        else:
+            prompt_records = None
+
+        env = self.make_env(env)
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        @_pause_echo(echo_input)  # type: ignore
+        def visible_input(prompt: str | None = None) -> str:
+            sys.stdout.write(prompt or "")
+            try:
+                val = next(text_input).rstrip("\r\n")
+            except StopIteration as e:
+                raise EOFError() from e
+            sys.stdout.write(f"{val}\n")
+            sys.stdout.flush()
+            return val
+=======
+        @_pause_echo(echo_input)  # type: ignore
+        def visible_input(prompt: str | None = None) -> str:
+            sys.stdout.write(prompt or "")
+            try:
+                val = next(text_input).rstrip("\r\n")
+            except StopIteration as e:
+                raise EOFError() from e
+            sys.stdout.write(f"{val}\n")
+            sys.stdout.flush()
+            if prompt_records is not None:
+                prompt_records.append(PromptRecord(prompt or "", val))
+            return val
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+        @_pause_echo(echo_input)  # type: ignore
+        def hidden_input(prompt: str | None = None) -> str:
+            sys.stdout.write(f"{prompt or ''}\n")
+            sys.stdout.flush()
+            try:
+                return next(text_input).rstrip("\r\n")
+            except StopIteration as e:
+                raise EOFError() from e
+=======
+        @_pause_echo(echo_input)  # type: ignore
+        def hidden_input(prompt: str | None = None) -> str:
+            sys.stdout.write(f"{prompt or ''}\n")
+            sys.stdout.flush()
+            try:
+                val = next(text_input).rstrip("\r\n")
+            except StopIteration as e:
+                raise EOFError() from e
+            if prompt_records is not None:
+                prompt_records.append(PromptRecord(prompt or "", val, True))
+            return val
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+            except OSError:
+                cap_out = cap_err = None
+
+        with self.isolation(input=input, env=env, color=color) as outstreams:
+=======
+            except OSError:
+                cap_out = cap_err = None
+
+        prompt_records: list[PromptRecord] | None = None
+        if self.record_prompts:
+            prompt_records = []
+            self._prompt_records = prompt_records
+        else:
+            self._prompt_records = None
+
+        with self.isolation(input=input, env=env, color=color) as outstreams:
+>>>>>>> REPLACE
+
+=== FILE src/click/testing.py
+<<<<<<< SEARCH
+            exception=exception,
+            exc_info=exc_info,  # type: ignore
+        )
+=======
+            exception=exception,
+            exc_info=exc_info,  # type: ignore
+            prompt_records=prompt_records or (),
+        )
+>>>>>>> REPLACE

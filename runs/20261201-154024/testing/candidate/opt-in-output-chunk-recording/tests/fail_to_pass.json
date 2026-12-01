@@ -1,0 +1,8 @@
+[
+ "test_feature_opt_in_output_chunk_recording.py::test_r1_record_output_chunks_is_keyword_only",
+ "test_feature_opt_in_output_chunk_recording.py::test_r1_record_output_chunks_omitted_or_false_is_empty_tuple",
+ "test_feature_opt_in_output_chunk_recording.py::test_r2_chunks_tag_streams_and_preserve_write_order",
+ "test_feature_opt_in_output_chunk_recording.py::test_r3_chunk_bytes_are_exact_and_not_normalized",
+ "test_feature_opt_in_output_chunk_recording.py::test_r4_fd_capture_appends_recovered_bytes_as_trailing_chunks",
+ "test_feature_opt_in_output_chunk_recording.py::test_r4_fd_capture_records_recovered_bytes"
+]

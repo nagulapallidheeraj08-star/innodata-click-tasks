@@ -1,0 +1,17 @@
+[
+ "test_feature_record_prompt_interactions.py::test_r1_confirm_records_raw_entered_value",
+ "test_feature_record_prompt_interactions.py::test_r1_none_prompt_is_normalized_to_empty_string",
+ "test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\\n]",
+ "test_feature_record_prompt_interactions.py::test_r1_one_trailing_newline_is_removed[\\r\\n]",
+ "test_feature_record_prompt_interactions.py::test_r1_record_prompts_uses_truthiness_and_default_is_disabled",
+ "test_feature_record_prompt_interactions.py::test_r1_value_keeps_surrounding_spaces",
+ "test_feature_record_prompt_interactions.py::test_r1_visible_prompts_record_exact_prompt_and_value",
+ "test_feature_record_prompt_interactions.py::test_r2_hidden_prompt_records_hidden_and_hides_input",
+ "test_feature_record_prompt_interactions.py::test_r2_password_option_records_hidden_prompts",
+ "test_feature_record_prompt_interactions.py::test_r3_direct_stdin_read_does_not_create_a_record",
+ "test_feature_record_prompt_interactions.py::test_r3_mixed_prompts_are_recorded_in_call_order",
+ "test_feature_record_prompt_interactions.py::test_r3_prompt_records_are_tuple_and_prompt_record_is_frozen",
+ "test_feature_record_prompt_interactions.py::test_r4_earlier_records_survive_later_exhaustion",
+ "test_feature_record_prompt_interactions.py::test_r4_exhausted_stdin_contributes_no_record[False]",
+ "test_feature_record_prompt_interactions.py::test_r4_exhausted_stdin_contributes_no_record[True]"
+]

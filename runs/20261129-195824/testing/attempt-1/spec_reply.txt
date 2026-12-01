@@ -1,0 +1,12 @@
+{"slug": "structured-output-parsing",
+  "title": "Opt-in structured output parsing in CliRunner.invoke",
+  "summary": "Add optional automatic parsing of JSON, YAML, or TOML output from CLI invocations. Users can request parsing via a new `parse_output` parameter on `invoke()`, and the parsed object is exposed on the Result as `parsed_output` with any parsing error in `parse_error`. This eliminates boilerplate `json.loads(result.stdout)` in tests and supports custom callables for other formats.",
+  "interface": "CliRunner.invoke gains two new optional parameters:\n- parse_output: Literal['json', 'yaml', 'toml', 'auto'] | Callable[[str], Any] | None = None\n- parse_output_stream: Literal['stdout', 'stderr', 'output'] = 'stdout'\n\nResult gains two new read-only attributes:\n- parsed_output: Any | None  -- the successfully parsed object, or None if parsing not requested or failed\n- parse_error: Exception | None  -- the exception raised during parsing, or None if parsing succeeded or not requested\n\nNo changes to existing parameters, defaults, or Result properties.",
+  "requirements": [
+    {"id": "R1", "type": "new", "text": "invoke() accepts parse_output parameter with values 'json', 'yaml', 'toml', 'auto', a callable, or None (default). When not None, the selected stream is parsed after the command completes."},
+    {"id": "R2", "type": "new", "text": "invoke() accepts parse_output_stream parameter selecting which captured stream to parse: 'stdout' (default), 'stderr', or 'output' (mixed)."},
+    {"id": "R3", "type": "new", "text": "Result.parsed_output returns the parsed object on success, or None if parse_output was None or parsing raised an exception."},
+    {"id": "R4", "type": "new", "text": "Result.parse_error returns the Exception instance if parsing raised, or None if parsing succeeded or was not requested."},
+    {"id": "R5", "type": "unchanged", "text": "Calling invoke() without parse_output (or with None) leaves Result.parsed_output as None and Result.parse_error as None, with all existing behavior preserved."},
+    {"id": "R6", "type": "unchanged", "text": "Result.output, Result.stdout, Result.stderr, Result.output_bytes, Result.stdout_bytes, Result.stderr_bytes, Result.exit_code, Result.exception, and Result.exc_info are unchanged."}
+  ]}

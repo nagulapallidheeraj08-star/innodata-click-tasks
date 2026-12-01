@@ -1,0 +1,180 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index 58696e9..0e9ec85 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -29,6 +29,16 @@ else:
+ ExceptionInfo: t.TypeAlias = tuple[type[BaseException], BaseException, TracebackType]
+ 
+ 
++class OutputChunk(t.NamedTuple):
++    """A chunk of output captured from a single stream.
++
++    .. versionadded:: 8.5.0
++    """
++
++    stream: t.Literal["stdout", "stderr"]
++    data: bytes
++
++
+ class EchoingStdin:
+     _input: t.BinaryIO
+     _output: t.BinaryIO
+@@ -121,10 +131,19 @@ class BytesIOCopy(io.BytesIO):
+     """
+ 
+     copy_to: io.BytesIO
++    stream: t.Literal["stdout", "stderr"] | None
++    chunks: list[OutputChunk] | None
+ 
+-    def __init__(self, copy_to: io.BytesIO) -> None:
++    def __init__(
++        self,
++        copy_to: io.BytesIO,
++        stream: t.Literal["stdout", "stderr"] | None = None,
++        chunks: list[OutputChunk] | None = None,
++    ) -> None:
+         super().__init__()
+         self.copy_to = copy_to
++        self.stream = stream
++        self.chunks = chunks
+ 
+     def flush(self) -> None:
+         super().flush()
+@@ -132,7 +151,12 @@ class BytesIOCopy(io.BytesIO):
+ 
+     def write(self, b: ReadableBuffer) -> int:
+         self.copy_to.write(b)
+-        return super().write(b)
++        written = super().write(b)
++
++        if self.chunks is not None and self.stream is not None and b:
++            self.chunks.append(OutputChunk(self.stream, bytes(b)))
++
++        return written
+ 
+ 
+ class StreamMixer:
+@@ -146,11 +170,17 @@ class StreamMixer:
+     output: io.BytesIO
+     stdout: BytesIOCopy
+     stderr: BytesIOCopy
++    chunks: list[OutputChunk] | None
+ 
+-    def __init__(self) -> None:
++    def __init__(self, *, record_chunks: bool = False) -> None:
+         self.output = io.BytesIO()
+-        self.stdout = BytesIOCopy(copy_to=self.output)
+-        self.stderr = BytesIOCopy(copy_to=self.output)
++        self.chunks = [] if record_chunks else None
++        self.stdout = BytesIOCopy(
++            copy_to=self.output, stream="stdout", chunks=self.chunks
++        )
++        self.stderr = BytesIOCopy(
++            copy_to=self.output, stream="stderr", chunks=self.chunks
++        )
+ 
+ 
+ class _NamedTextIOWrapper(io.TextIOWrapper):
+@@ -241,6 +271,8 @@ class Result:
+     :param exception: The exception that happened if one did.
+     :param exc_info: Exception information (exception type, exception instance,
+         traceback type).
++    :param output_chunks: The output chunks recorded for each write, if
++        recording was enabled.
+ 
+     .. versionchanged:: 8.2
+         ``stderr_bytes`` no longer optional, ``output_bytes`` introduced and
+@@ -258,6 +290,7 @@ class Result:
+     exit_code: int
+     exception: BaseException | None
+     exc_info: ExceptionInfo | None
++    _output_chunks: tuple[OutputChunk, ...]
+ 
+     def __init__(
+         self,
+@@ -269,6 +302,7 @@ class Result:
+         exit_code: int,
+         exception: BaseException | None,
+         exc_info: ExceptionInfo | None = None,
++        output_chunks: tuple[OutputChunk, ...] = (),
+     ) -> None:
+         self.runner = runner
+         self.stdout_bytes = stdout_bytes
+@@ -278,6 +312,17 @@ class Result:
+         self.exit_code = exit_code
+         self.exception = exception
+         self.exc_info = exc_info
++        self._output_chunks = output_chunks
++
++    @property
++    def output_chunks(self) -> tuple[OutputChunk, ...]:
++        """The captured output chunks in the order they were written.
++
++        Returns an empty tuple when output chunk recording was not enabled.
++
++        .. versionadded:: 8.5.0
++        """
++        return self._output_chunks
+ 
+     @property
+     def output(self) -> str:
+@@ -336,6 +381,9 @@ class CliRunner:
+         ``1`` and ``2`` via :func:`os.dup2` to a temporary file, also catching
+         output from stale stream references, C extensions, and subprocesses.
+         ``fd`` is not supported on Windows.
++    :param record_output_chunks: If ``True``, retain each write to captured
++        stdout and stderr as an :class:`OutputChunk`, available from
++        :attr:`Result.output_chunks`. Defaults to ``False``.
+ 
+     .. versionchanged:: 8.4.0
+         Added the ``capture`` parameter. The default ``sys`` mode no longer exposes the
+@@ -355,6 +403,7 @@ class CliRunner:
+     echo_stdin: bool
+     catch_exceptions: bool
+     capture: CaptureMode
++    record_output_chunks: bool
+ 
+     def __init__(
+         self,
+@@ -363,6 +412,8 @@ class CliRunner:
+         echo_stdin: bool = False,
+         catch_exceptions: bool = True,
+         capture: CaptureMode = "sys",
++        *,
++        record_output_chunks: bool = False,
+     ) -> None:
+         if capture not in {"sys", "fd"}:
+             raise ValueError(
+@@ -377,6 +428,7 @@ class CliRunner:
+         self.echo_stdin = echo_stdin
+         self.catch_exceptions = catch_exceptions
+         self.capture = capture
++        self.record_output_chunks = record_output_chunks
+ 
+     def get_default_prog_name(self, cli: Command) -> str:
+         """Given a command object it will return the default program name
+@@ -439,7 +491,7 @@ class CliRunner:
+ 
+         env = self.make_env(env)
+ 
+-        stream_mixer = StreamMixer()
++        stream_mixer = StreamMixer(record_chunks=self.record_output_chunks)
+ 
+         if self.echo_stdin:
+             bytes_input = echo_input = t.cast(
+@@ -725,6 +777,7 @@ class CliRunner:
+                 stdout = outstreams[0].getvalue()
+                 stderr = outstreams[1].getvalue()
+                 output = outstreams[2].getvalue()
++                chunks = tuple(getattr(outstreams[0], "chunks", None) or ())
+ 
+         return Result(
+             runner=self,
+@@ -735,6 +788,7 @@ class CliRunner:
+             exit_code=exit_code,
+             exception=exception,
+             exc_info=exc_info,  # type: ignore
++            output_chunks=chunks,
+         )
+ 
+     @contextlib.contextmanager

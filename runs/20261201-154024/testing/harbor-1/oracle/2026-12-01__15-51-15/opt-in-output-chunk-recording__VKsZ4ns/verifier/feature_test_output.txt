@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 8 items
+
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r1_record_output_chunks_omitted_or_false_is_empty_tuple PASSED [ 12%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r1_record_output_chunks_is_keyword_only PASSED [ 25%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r2_chunks_tag_streams_and_preserve_write_order PASSED [ 37%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r3_chunk_bytes_are_exact_and_not_normalized PASSED [ 50%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r4_fd_capture_records_recovered_bytes PASSED [ 62%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r4_fd_capture_appends_recovered_bytes_as_trailing_chunks PASSED [ 75%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r5_default_result_bytes_text_and_order_unchanged PASSED [ 87%]
+../tests/test_feature_opt_in_output_chunk_recording.py::test_r5_capture_validation_unchanged PASSED [100%]
+
+============================== 8 passed in 0.07s ===============================

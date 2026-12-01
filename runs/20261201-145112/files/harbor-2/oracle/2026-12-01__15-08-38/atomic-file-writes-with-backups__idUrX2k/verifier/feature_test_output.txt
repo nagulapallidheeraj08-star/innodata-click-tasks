@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python
+cachedir: .pytest_cache
+rootdir: /tests
+collecting ... collected 18 items
+
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_import_and_write PASSED [  5%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_pathlike_filename_and_default_mode PASSED [ 11%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_encoding_parameter_is_honored PASSED [ 16%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_binary_write_mode PASSED [ 22%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[r] PASSED [ 27%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[rb] PASSED [ 33%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[a] PASSED [ 38%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[ab] PASSED [ 44%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_read_only_and_append_modes_raise_value_error[a+] PASSED [ 50%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r1_filesystem_errors_propagate_as_oserror PASSED [ 55%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r2_existing_file_backup_content_and_mode PASSED [ 61%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r2_existing_backup_is_overwritten_with_original PASSED [ 66%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r3_missing_target_creates_no_backup PASSED [ 72%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r3_dash_filename_does_not_create_backup PASSED [ 77%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r4_custom_backup_suffix PASSED [ 83%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r5_empty_suffix_raises_and_preserves_target PASSED [ 88%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r5_empty_suffix_checked_before_filesystem_access PASSED [ 94%]
+../tests/test_feature_atomic_file_writes_with_backups.py::test_r6_open_file_atomic_has_no_backup PASSED [100%]
+
+============================== 18 passed in 0.07s ==============================
